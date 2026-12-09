@@ -485,3 +485,55 @@ The original wording of sections 1–14 (titles, paragraphs, card text, swatch n
 values, feature names) is needed to reproduce the content faithfully. It cannot be read
 from the screenshot and must not be guessed. Needed from the owner: the text itself, a
 full-resolution screenshot, or a link to the original page.
+
+## Rebuilt in the original sequence (owner decisions, December 2026)
+
+Owner decisions: remove the standalone "Tested with both audiences" section; keep the six later
+screens inside the sections they illustrate (no new sections); Image 3 stays the source of
+structure and copy; never guess missing copy, flag it.
+
+### Section, image and copy source
+
+| #   | Section (as on the page) | Images                                                                          | Copy used                                                     |
+| --- | ------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1   | Opening ("bubblr")       | Approved artwork (owner instruction), then `Hero and lifestyle photographs.jpg` | Legacy description                                            |
+| 2   | Details row              | —                                                                               | Existing 3 facts                                              |
+| 3   | The challenge            | `The challenge.jpg`                                                             | Legacy "challenge"                                            |
+| 4   | Problem statement        | `Problem statement.jpg`                                                         | Legacy "Context" paragraph                                    |
+| 5   | Research                 | —                                                                               | Legacy research paragraph and its 4 points                    |
+| 6   | Typography and colour    | —                                                                               | Legacy "Visual identity" paragraph and points                 |
+| 7   | Splash and onboarding    | `Splash and Onboarding - 1`, plus `- 02`, `- 03` (supplementary)                | Sign-up sentences from the legacy IA paragraph                |
+| 8   | Home page                | `Home page - 01`, plus `- 03`, `- 02` (supplementary)                           | Legacy Strategy / Interaction sentences about Home and videos |
+| 9   | Full-width photo         | Plane mockup                                                                    | —                                                             |
+| 10  | Explore page             | `Explore page - 01`, plus `- 02`, `- 03` (supplementary)                        | Legacy Strategy sentences about Explore and spaces            |
+| 11  | Full-width photo         | `Frame 2147239888.png`                                                          | —                                                             |
+| 12  | Profile                  | `Profile.png`                                                                   | None (see below)                                              |
+| 13  | Parental control         | `Frame 1686552977.png`, female-hand Parental Control mockup                     | Parental Control settings as shown in the screen              |
+| 14  | Closing statement        | `clean_bright_image_865x750 1.jpg`                                              | Existing summary (mentions 8–12) and legacy "solution"        |
+| 15  | Next project: MSC        | —                                                                               | Unchanged                                                     |
+
+Removed: the eight numbered chapters, their legacy titles and index, the "Tested with both
+audiences" section and its unverified results, and the legacy "Design system" paragraph (no
+matching section in Image 3; it also claimed an unverified outcome).
+
+Section labels "Problem statement", "Splash and onboarding", "Home page", "Explore page",
+"Profile" and "The challenge" follow the owner's file names; "Research" and "Typography and
+colour" describe what the original section shows. All labels are provisional until the original
+wording is supplied.
+
+### Unrecoverable original copy
+
+Left out rather than written from scratch. Needed from the owner to complete the page:
+
+- Opening: the original description wording, the white pill button (label and link) and the small
+  link at the right.
+- Details row: all four original labels and values (the page shows three existing facts).
+- The wording of every section paragraph (sections 3–8, 10, 12–14); the copy shown is the legacy
+  text listed above.
+- Research: the five cards (titles and bullet points).
+- Typography and colour: the sub-heading, typeface name and weights for the "Aa" specimen, the
+  text card, the nine swatch names and values, and the caption.
+- Profile: the intro lines and the two headed text blocks.
+- Parental control: the original heading and paragraph.
+- Closing: the original statement, the four features (icons, titles, descriptions) and the
+  section label.

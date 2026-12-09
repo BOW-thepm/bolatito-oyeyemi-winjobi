@@ -118,24 +118,29 @@ test("case studies link to the next project in sequence", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Medicare Supply Chain (MSC)");
 });
 
-test("Bubblr case study tells all eight chapters with the original assets", async ({ page }) => {
+test("Bubblr case study follows the original sequence with the original assets", async ({
+  page,
+}) => {
   await page.goto("/projects/bubblr");
   const main = page.getByRole("main");
   await expect(main.locator("h1")).toHaveText("Bubblr");
-  for (const title of [
-    "A social app that has to earn a parent's trust first",
-    "What kids want, what parents fear",
-    "Creators and spaces, chosen for their age",
-    "One app, two audiences",
-    "Reactions instead of free text",
-    "Playful, but never noisy",
-    "A foundation for what ships next",
-    "Tested with both audiences",
-  ]) {
-    await expect(main.getByRole("heading", { level: 2, name: title })).toBeVisible();
-  }
-  // Unverified test results are kept, and labelled as such.
-  await expect(main.getByRole("heading", { name: /Awaiting confirmation/ })).toBeVisible();
+  const sections = [
+    "The challenge",
+    "Problem statement",
+    "Research",
+    "Typography and colour",
+    "Splash and onboarding",
+    "Home page",
+    "Explore page",
+    "Profile",
+    "Parental control",
+  ];
+  const headings = await main.getByRole("heading", { level: 2 }).allTextContents();
+  // In the original order, followed by the closing statement.
+  expect(headings.slice(0, sections.length)).toEqual(sections);
+  expect(headings[sections.length]).toMatch(/aged 8 to 12/);
+  // The standalone testing section is not part of the original case study.
+  await expect(main.getByText("Tested with both audiences")).toHaveCount(0);
   // The approved artwork plus the 18 original assets; no placeholder frames.
   const images = main.locator("img");
   await expect(images).toHaveCount(19);

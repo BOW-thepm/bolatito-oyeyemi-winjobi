@@ -93,6 +93,11 @@ approval.
 - Bubblr has its own layout (`app/components/case-study/bubblr/`); other case studies keep
   the shared one. Age range 8–12 (from the screens). Missing visuals are omitted, never
   replaced by placeholders. Unverified test results stay under "Awaiting confirmation".
+- The page follows the original case study's sequence (owner's Image 3): opening, details,
+  challenge, problem statement, research, typography and colour, splash and onboarding, home,
+  explore, profile, parental control, closing. Later screens go inside those sections; no extra
+  chapters and no standalone testing section. Original copy that can't be recovered is left out
+  and listed, never written from scratch.
 - Copy changes and open questions: `portfolio/docs/bubblr-asset-checklist.md`.
 
 ## Content and assets

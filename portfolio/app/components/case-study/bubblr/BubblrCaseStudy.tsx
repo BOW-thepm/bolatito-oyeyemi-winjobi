@@ -2,14 +2,20 @@ import { ArrowLeft } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import { Container } from "~/components/layout/Container";
-import { bubblrChapters, bubblrStory as story, type Shot } from "~/content/case-studies/bubblr";
+import {
+  bubblrSections,
+  bubblrStory as story,
+  type BubblrSectionId,
+  type Shot,
+} from "~/content/case-studies/bubblr";
 import { cn } from "~/lib/cn";
 import { useReveal } from "~/lib/useReveal";
 
 /**
- * Bubblr's own editorial case-study layout. It uses the shared tokens, header, footer and
- * next-project link, but composes its sections freely: an oversized opening, alternating
- * text and image rows, full-width product stages and a clearly marked validation section.
+ * Bubblr's own editorial case-study layout. It follows the original case study's sequence
+ * section by section (opening, details, challenge, problem statement, research, typography and
+ * colour, splash and onboarding, home, explore, profile, parental control, closing) and
+ * re-presents it: alternating text and image rows, full-width product stages and photographs.
  * Images are never cropped or enlarged past their pixel size.
  */
 export function BubblrCaseStudy({ title }: { title: string }) {
@@ -18,15 +24,17 @@ export function BubblrCaseStudy({ title }: { title: string }) {
   return (
     <article style={{ "--tone": story.tone } as CSSProperties} className="overflow-x-clip">
       <Opening title={title} />
-      <Overview />
-      <Context />
+      <Challenge />
+      <Problem />
       <Research />
-      <Strategy />
-      <Architecture />
-      <Interaction />
       <Identity />
-      <System />
-      <Validation />
+      <Onboarding />
+      <Home />
+      <FullPhoto shot={story.onTheGo} label="Bubblr on the go" />
+      <Explore />
+      <FullPhoto shot={story.reactions} label="Bubblr reactions" />
+      <Profile />
+      <Parental />
       <Closing />
     </article>
   );
@@ -77,40 +85,17 @@ function Glow({ className }: { className?: string }) {
   );
 }
 
-function chapterNumber(id: string) {
-  return String(bubblrChapters.findIndex((c) => c.id === id) + 1).padStart(2, "0");
+function labelOf(id: BubblrSectionId) {
+  return bubblrSections.find((s) => s.id === id)!.label;
 }
 
-/** Numbered chapter heading: oversized index, label, then the original section title. */
-function ChapterHead({ id, className }: { id: string; className?: string }) {
-  const chapter = bubblrChapters.find((c) => c.id === id)!;
-  return (
-    <header data-reveal className={className}>
-      <p className="flex items-baseline gap-4">
-        <span
-          aria-hidden
-          className="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em] text-(--tone) tabular-nums"
-        >
-          {chapterNumber(id)}
-        </span>
-        <span className="text-label font-medium tracking-[0.08em] text-fg-muted uppercase">
-          <span className="sr-only">Chapter {chapterNumber(id)}: </span>
-          {chapter.label}
-        </span>
-      </p>
-      <h2 id={`${id}-heading`} className="mt-6 max-w-[20ch] text-h1 text-balance">
-        {chapter.title}
-      </h2>
-    </header>
-  );
-}
-
-function Chapter({
+/** A section of the original case study: anchor, accessible name and vertical rhythm. */
+function Section({
   id,
   children,
   className,
 }: {
-  id: string;
+  id: BubblrSectionId;
   children: ReactNode;
   className?: string;
 }) {
@@ -125,15 +110,72 @@ function Chapter({
   );
 }
 
-function Prose({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("max-w-reading text-lead text-fg-muted", className)}>{children}</p>;
+/** The original's section label: a tone dot and a short name. */
+function Label({ id, className }: { id: BubblrSectionId; className?: string }) {
+  return (
+    <h2
+      id={`${id}-heading`}
+      className={cn(
+        "flex items-center gap-3 text-label font-medium tracking-[0.08em] text-fg-muted uppercase",
+        className,
+      )}
+    >
+      <span aria-hidden className="size-2 rounded-pill bg-(--tone)" />
+      {labelOf(id)}
+    </h2>
+  );
+}
+
+/** Section text, set large: the original reads as a statement under each label. */
+function Statement({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p
+      className={cn(
+        "mt-6 font-display text-[clamp(1.25rem,1.1rem+0.7vw,1.75rem)] leading-[1.45] text-pretty text-fg",
+        className,
+      )}
+    >
+      {children}
+    </p>
+  );
 }
 
 function Dot() {
   return <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-pill bg-(--tone)" />;
 }
 
-/* ---------------------------------------------------------------- opening */
+/** A dark panel that presents a product render, with the screen's name as a small tag. */
+function Stage({
+  shot,
+  caption,
+  className,
+  eager,
+}: {
+  shot: Shot;
+  caption: string;
+  className?: string;
+  eager?: boolean;
+}) {
+  return (
+    <figure
+      data-reveal
+      className={cn(
+        "relative isolate flex flex-col overflow-hidden rounded-[28px] border border-line bg-[linear-gradient(180deg,color-mix(in_oklab,var(--tone)_7%,var(--color-surface)),var(--color-canvas))] px-5 pt-14 pb-8 md:px-10 md:pt-16 md:pb-12",
+        className,
+      )}
+    >
+      <figcaption className="absolute top-4 left-4 rounded-pill border border-line-strong bg-canvas/60 px-3 py-1 text-caption text-fg-muted md:top-5 md:left-5">
+        {caption}
+      </figcaption>
+      <div className="relative isolate my-auto">
+        <Glow />
+        <ShotImage shot={shot} eager={eager} />
+      </div>
+    </figure>
+  );
+}
+
+/* ---------------------------------------------------------------- opening and details */
 
 function Opening({ title }: { title: string }) {
   return (
@@ -157,151 +199,101 @@ function Opening({ title }: { title: string }) {
           <span aria-hidden className="size-2 rounded-pill bg-(--tone)" />
           Case study
         </p>
-        <h1 className="rise mt-4 font-display text-[clamp(5.5rem,1rem+19vw,17rem)] leading-[0.82] font-semibold tracking-[-0.055em] text-fg [--rise-delay:80ms]">
+        {/* Lower case, as in the original case study and the product's wordmark. */}
+        <h1 className="rise mt-4 font-display text-[clamp(5.5rem,1rem+19vw,17rem)] leading-[0.82] font-semibold tracking-[-0.055em] text-fg lowercase [--rise-delay:80ms]">
           {title}
         </h1>
 
         {/* Owner-approved artwork, shown whole and at its own proportions. */}
         <figure className="rise relative isolate mt-10 [--rise-delay:140ms] lg:mt-14">
           <Glow className="scale-110" />
-          <ShotImage shot={story.hero} eager className="shadow-black/50 shadow-2xl" />
+          <ShotImage shot={story.artwork} eager className="shadow-black/50 shadow-2xl" />
         </figure>
 
         <div data-reveal className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14">
-          <p className="text-[clamp(1.25rem,1.05rem+0.9vw,1.875rem)] leading-[1.4] text-balance text-fg lg:col-span-7">
-            {story.summary}
+          <p className="text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] leading-[1.55] text-pretty text-fg lg:col-span-8">
+            {story.description}
           </p>
-          <dl className="grid content-start gap-6 border-t border-line pt-6 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-            {story.facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-eyebrow">{f.label}</dt>
-                <dd className="mt-1.5 text-body text-fg">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <nav aria-label="Case study chapters" className="mt-14 border-t border-line pt-6">
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-            {bubblrChapters.map((c, i) => (
-              <li key={c.id}>
-                <a
-                  href={`#${c.id}`}
-                  className="group flex gap-3 text-small text-fg-muted transition-colors hover:text-fg"
-                >
-                  <span className="font-display text-(--tone) tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="group-hover:underline group-hover:underline-offset-4">
-                    {c.label}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {/* The original opening photograph. */}
+        <figure data-reveal className="mt-block">
+          <ShotImage shot={story.lifestyle} />
+        </figure>
+
+        {/* Details row. */}
+        <dl
+          data-reveal
+          className="mt-10 grid gap-6 border-y border-line py-8 sm:grid-cols-3 md:mt-12"
+        >
+          {story.facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-eyebrow">{f.label}</dt>
+              <dd className="mt-1.5 text-body text-fg">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </header>
   );
 }
 
-/* ---------------------------------------------------------------- overview */
+/* ---------------------------------------------------------------- the original sections */
 
-function Overview() {
+function Challenge() {
+  const c = story.challenge;
   return (
-    <section aria-labelledby="overview-heading" className="pt-section">
-      <Container size="wide">
-        <div data-reveal className="grid gap-6 lg:grid-cols-12 lg:gap-14">
-          <h2
-            id="overview-heading"
-            className="text-label font-medium tracking-[0.08em] text-fg-muted uppercase lg:col-span-3"
-          >
-            Overview
-          </h2>
-          <p className="font-display text-h3 leading-[1.45] text-fg lg:col-span-9">
-            {story.description}
-          </p>
-        </div>
-
-        <figure data-reveal className="mt-block">
-          <ShotImage shot={story.lifestyle} />
-        </figure>
-
-        <div className="mt-section grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div data-reveal className="space-y-12 lg:col-span-6">
-            <div>
-              <h3 className="flex items-center gap-3 font-display text-h3 text-fg">
-                <span aria-hidden className="h-px w-8 bg-(--tone)" />
-                The challenge
-              </h3>
-              <p className="mt-4 text-body text-fg-muted">{story.challenge}</p>
-            </div>
-            <div>
-              <h3 className="flex items-center gap-3 font-display text-h3 text-fg">
-                <span aria-hidden className="h-px w-8 bg-(--tone)" />
-                The solution
-              </h3>
-              <p className="mt-4 text-body text-fg-muted">{story.solution}</p>
-            </div>
-          </div>
-          <div data-reveal className="lg:col-span-6">
-            <ShotImage shot={story.challengeShot} />
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- 01–08 */
-
-function Context() {
-  const c = story.context;
-  return (
-    <Chapter id="context">
+    <Section id="challenge">
       <Container size="wide" className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-6">
-          <ChapterHead id="context" />
-          <Prose className="mt-8">{c.body}</Prose>
+        <div data-reveal className="lg:col-span-5">
+          <Label id="challenge" />
+          <Statement>{c.body}</Statement>
         </div>
-        <div data-reveal className="relative isolate py-8 lg:col-span-6">
-          <Glow />
+        <div data-reveal className="lg:col-span-7">
           <ShotImage shot={c.shot} />
         </div>
       </Container>
-    </Chapter>
+    </Section>
+  );
+}
+
+function Problem() {
+  const p = story.problem;
+  return (
+    <Section id="problem">
+      <Container size="wide">
+        <figure data-reveal>
+          <ShotImage shot={p.shot} />
+        </figure>
+        <div data-reveal className="mt-block grid gap-6 lg:grid-cols-12 lg:gap-14">
+          <Label id="problem" className="self-start lg:col-span-4 lg:mt-3" />
+          <Statement className="mt-0 lg:col-span-8">{p.body}</Statement>
+        </div>
+      </Container>
+    </Section>
   );
 }
 
 function Research() {
   const r = story.research;
-  const [wide, inset] = r.shots;
   return (
-    <Chapter id="research">
-      <Container size="wide">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
-          <ChapterHead id="research" className="lg:col-span-6" />
-          <Prose className="lg:col-span-6 lg:self-end">{r.body}</Prose>
-        </div>
-
-        <div className="mt-block grid items-end gap-6 md:grid-cols-12">
-          <div data-reveal className="md:col-span-8">
-            <ShotImage shot={wide} />
-          </div>
-          <div data-reveal className="[--reveal-delay:120] md:col-span-4">
-            <ShotImage shot={inset} />
+    <Section id="research">
+      <Container size="wide" className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div data-reveal className="lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
+            <Label id="research" />
+            <Statement>{r.body}</Statement>
           </div>
         </div>
-
-        <ol className="mt-block grid gap-4 sm:grid-cols-2">
+        <ol className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-7">
           {r.points.map((point, i) => (
             <li
               key={point}
               data-reveal
               style={{ "--reveal-delay": i * 80 } as CSSProperties}
-              className="flex gap-5 card border-[color-mix(in_oklab,var(--tone)_24%,transparent)] bg-[color-mix(in_oklab,var(--tone)_5%,var(--color-surface))] p-6 md:p-8"
+              className="flex flex-col gap-6 card border-[color-mix(in_oklab,var(--tone)_24%,transparent)] bg-[color-mix(in_oklab,var(--tone)_5%,var(--color-surface))] p-6 md:p-8"
             >
-              <span className="font-display text-h3 text-(--tone) tabular-nums">
+              <span className="font-display text-h2 text-(--tone) tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <p className="text-body text-fg">{point}</p>
@@ -309,219 +301,190 @@ function Research() {
           ))}
         </ol>
       </Container>
-    </Chapter>
-  );
-}
-
-function Strategy() {
-  const s = story.strategy;
-  return (
-    <Chapter id="strategy">
-      <Container size="wide">
-        <ChapterHead id="strategy" />
-        <p
-          data-reveal
-          className="mt-block max-w-[28ch] font-display text-h2 text-balance text-fg md:max-w-[34ch]"
-        >
-          {s.statement}
-        </p>
-        <div className="mt-block grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div data-reveal className="relative isolate py-8 lg:col-span-5">
-            <Glow />
-            <ShotImage shot={s.shot} />
-          </div>
-          <Prose className="lg:col-span-6 lg:col-start-7">{s.body}</Prose>
-        </div>
-      </Container>
-    </Chapter>
-  );
-}
-
-function Architecture() {
-  const a = story.architecture;
-  return (
-    <Chapter id="architecture">
-      <Container size="wide">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
-          <ChapterHead id="architecture" className="lg:col-span-5" />
-          <Prose className="lg:col-span-7 lg:self-end">{a.body}</Prose>
-        </div>
-
-        <ul className="mt-block grid gap-4 md:grid-cols-3">
-          {a.cards.map((card, i) => (
-            <li
-              key={card.title}
-              data-reveal
-              style={{ "--reveal-delay": i * 80 } as CSSProperties}
-              className="card p-6 md:p-7"
-            >
-              <h3 className="font-display text-h3 text-fg">{card.title}</h3>
-              <p className="mt-3 text-small text-fg-muted">{card.body}</p>
-              {"points" in card && (
-                <ul className="mt-4 space-y-2 text-small text-fg-muted">
-                  {card.points.map((pt) => (
-                    <li key={pt} className="flex gap-3">
-                      <Dot />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        <div className="relative isolate mt-block grid items-end gap-10 rounded-[28px] border border-line bg-[linear-gradient(180deg,color-mix(in_oklab,var(--tone)_7%,var(--color-surface)),var(--color-canvas))] px-6 py-10 sm:grid-cols-[1.2fr_0.7fr_1fr] md:px-10 md:py-14">
-          {a.shots.map((shot, i) => (
-            <div key={shot.src} data-reveal style={{ "--reveal-delay": i * 100 } as CSSProperties}>
-              <ShotImage shot={shot} />
-            </div>
-          ))}
-        </div>
-      </Container>
-    </Chapter>
-  );
-}
-
-function Interaction() {
-  const x = story.interaction;
-  return (
-    <Chapter id="interaction">
-      <Container size="wide">
-        <ChapterHead id="interaction" />
-        <div className="relative isolate mt-block grid items-end gap-10 rounded-[28px] border border-line bg-[radial-gradient(70%_80%_at_50%_100%,color-mix(in_oklab,var(--tone)_16%,transparent),transparent_75%)] px-6 py-10 sm:grid-cols-[0.8fr_1fr_1.35fr] md:px-10 md:py-14">
-          {x.shots.map((shot, i) => (
-            <div key={shot.src} data-reveal style={{ "--reveal-delay": i * 100 } as CSSProperties}>
-              <ShotImage shot={shot} />
-            </div>
-          ))}
-        </div>
-        <div className="mt-block grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <Prose className="lg:col-span-5">{x.body}</Prose>
-          <div data-reveal className="relative isolate py-6 lg:col-span-7">
-            <Glow />
-            <ShotImage shot={x.profiles} />
-          </div>
-        </div>
-      </Container>
-    </Chapter>
+    </Section>
   );
 }
 
 function Identity() {
   const v = story.identity;
-  const [profile, photo] = v.shots;
   return (
-    <Chapter id="identity">
-      <Container size="wide" className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        <div data-reveal className="relative isolate order-2 py-8 lg:order-1 lg:col-span-4">
-          <Glow />
-          <ShotImage shot={profile} />
+    <Section id="identity">
+      <Container size="wide">
+        <div
+          data-reveal
+          className="relative isolate overflow-hidden rounded-[28px] border border-line bg-[radial-gradient(80%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_16%,transparent),transparent_70%),var(--color-surface)] px-6 py-12 md:px-12 md:py-16"
+        >
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <Label id="identity" />
+              <Statement>{v.body}</Statement>
+            </div>
+            <ul className="grid content-end gap-3 lg:col-span-5">
+              {v.points.map((pt) => (
+                <li
+                  key={pt}
+                  className="flex gap-3 rounded-card border border-line bg-canvas/50 px-5 py-4 text-body text-fg"
+                >
+                  <Dot />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="order-1 lg:order-2 lg:col-span-7 lg:col-start-6">
-          <ChapterHead id="identity" />
-          <Prose className="mt-8">{v.body}</Prose>
+      </Container>
+    </Section>
+  );
+}
+
+function Onboarding() {
+  const o = story.onboarding;
+  return (
+    <Section id="onboarding">
+      <Container size="wide">
+        <div data-reveal className="grid gap-6 lg:grid-cols-12 lg:gap-14">
+          <Label id="onboarding" className="self-start lg:col-span-4 lg:mt-3" />
+          <Statement className="mt-0 lg:col-span-8">{o.body}</Statement>
+        </div>
+        <Stage shot={o.shot} caption={o.caption} className="mt-block" />
+        <div className="mt-4 grid items-stretch gap-4 md:grid-cols-[1.6fr_1fr]">
+          {o.more.map((m) => (
+            <Stage key={m.caption} shot={m.shot} caption={m.caption} />
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Home() {
+  const h = story.home;
+  const [videos, profiles] = h.more;
+  return (
+    <Section id="home">
+      <Container size="wide">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div data-reveal className="lg:col-span-5">
+            <Label id="home" />
+            <Statement>{h.body}</Statement>
+          </div>
+          <Stage shot={h.shot} caption={h.caption} className="lg:col-span-7" />
+        </div>
+        <div className="mt-4 grid items-stretch gap-4 md:grid-cols-[1fr_1.5fr]">
+          <Stage shot={videos.shot} caption={videos.caption} />
+          <Stage shot={profiles.shot} caption={profiles.caption} />
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/** One of the original full-width photographs between the product sections. */
+function FullPhoto({ shot, label }: { shot: Shot; label: string }) {
+  return (
+    <section aria-label={label} className="pt-section">
+      <Container size="wide">
+        <figure data-reveal>
+          <ShotImage shot={shot} />
+        </figure>
+      </Container>
+    </section>
+  );
+}
+
+function Explore() {
+  const e = story.explore;
+  const [spaces, live] = e.more;
+  return (
+    <Section id="explore">
+      <Container size="wide">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <Stage shot={e.shot} caption={e.caption} className="order-2 lg:order-1 lg:col-span-7" />
+          <div data-reveal className="order-1 lg:order-2 lg:col-span-5">
+            <Label id="explore" />
+            <Statement>{e.body}</Statement>
+          </div>
+        </div>
+        <Stage shot={spaces.shot} caption={spaces.caption} className="mt-4" />
+        <Stage shot={live.shot} caption={live.caption} className="mt-4" />
+      </Container>
+    </Section>
+  );
+}
+
+function Profile() {
+  const p = story.profile;
+  return (
+    <Section id="profile">
+      <Container size="wide" className="grid items-center gap-10 md:grid-cols-12 lg:gap-14">
+        <Stage shot={p.shot} caption={p.caption} className="md:col-span-6 lg:col-span-5" />
+        <div data-reveal className="md:col-span-6 lg:col-span-6 lg:col-start-7">
+          {/* The original Profile text cannot be recovered, so the section shows its name only. */}
+          <span aria-hidden className="block size-2 rounded-pill bg-(--tone)" />
+          <h2
+            id="profile-heading"
+            className="mt-6 font-display text-[clamp(3rem,2rem+4vw,6rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-fg"
+          >
+            {labelOf("profile")}
+          </h2>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Parental() {
+  const p = story.parental;
+  return (
+    <Section id="parental-control">
+      <Container size="wide" className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div data-reveal className="lg:col-span-6">
+          <Label id="parental-control" />
+          <Statement>{p.body}</Statement>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {v.points.map((pt) => (
+            {p.points.map((pt) => (
               <li key={pt} className="flex gap-3 text-body text-fg">
                 <Dot />
                 {pt}
               </li>
             ))}
           </ul>
-          <div data-reveal className="mt-10 max-w-md">
-            <ShotImage shot={photo} className="mx-0" />
+          <div className="mt-10">
+            <ShotImage shot={p.photo} className="mx-0" />
           </div>
         </div>
-      </Container>
-    </Chapter>
-  );
-}
-
-function System() {
-  const s = story.system;
-  return (
-    <Chapter id="system">
-      <Container size="wide">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
-          <ChapterHead id="system" className="lg:col-span-5" />
-          <Prose className="lg:col-span-7 lg:self-end">{s.body}</Prose>
-        </div>
-        <div
-          data-reveal
-          className="relative isolate mt-block rounded-[28px] border border-line bg-[linear-gradient(180deg,var(--color-surface),var(--color-canvas))] px-4 py-10 md:px-10 md:py-16"
-        >
-          <Glow />
-          <ShotImage shot={s.shot} />
+        <div data-reveal className="lg:col-span-6">
+          <ShotImage shot={p.shot} />
         </div>
       </Container>
-    </Chapter>
-  );
-}
-
-function Validation() {
-  const v = story.validation;
-  return (
-    <Chapter id="validation">
-      <Container size="wide" className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-6">
-          <ChapterHead id="validation" />
-          <Prose className="mt-8">{v.body}</Prose>
-
-          <div data-reveal className="mt-10 space-y-4">
-            <div className="card p-6">
-              <h3 className="font-display text-h3 text-fg">Verified findings</h3>
-              {v.verified.length > 0 ? (
-                <ul className="mt-4 space-y-3 text-body text-fg-muted">
-                  {v.verified.map((f) => (
-                    <li key={f} className="flex gap-3">
-                      <Dot />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-small text-fg-muted">None confirmed yet.</p>
-              )}
-            </div>
-
-            <div className="rounded-card border border-dashed border-line-strong p-6">
-              <h3 className="flex flex-wrap items-center gap-3 font-display text-h3 text-fg">
-                Awaiting confirmation
-                <span className="rounded-pill border border-line-strong px-2.5 py-0.5 font-sans text-caption tracking-[0.06em] text-fg-muted uppercase">
-                  Not yet verified
-                </span>
-              </h3>
-              <ul className="mt-4 space-y-3 text-body text-fg-muted">
-                {v.awaiting.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <span
-                      aria-hidden
-                      className="mt-2 size-2 shrink-0 rounded-pill border border-fg-subtle"
-                    />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div data-reveal className="lg:col-span-6 lg:self-center">
-          <ShotImage shot={v.shot} />
-        </div>
-      </Container>
-    </Chapter>
+    </Section>
   );
 }
 
 function Closing() {
+  const c = story.closing;
   return (
-    <section aria-label="Bubblr in use" className="pt-section pb-section">
+    <section
+      id="closing"
+      aria-labelledby="closing-heading"
+      className="scroll-mt-[calc(var(--header-height)+2rem)] pt-section pb-section"
+    >
       <Container size="wide">
-        <figure data-reveal className="relative isolate py-6">
-          <Glow className="scale-110" />
-          <ShotImage shot={story.closing} className="shadow-black/50 shadow-2xl" />
-        </figure>
+        <h2
+          id="closing-heading"
+          data-reveal
+          className="max-w-[26ch] font-display text-h1 text-balance text-fg"
+        >
+          {story.summary}
+        </h2>
+        <div className="mt-block grid items-stretch gap-4 lg:grid-cols-12">
+          <div data-reveal className="card p-6 md:p-10 lg:col-span-6">
+            <p className="text-lead text-fg-muted">{c.body}</p>
+          </div>
+          <figure data-reveal className="flex items-center lg:col-span-6">
+            <ShotImage shot={c.shot} />
+          </figure>
+        </div>
       </Container>
     </section>
   );

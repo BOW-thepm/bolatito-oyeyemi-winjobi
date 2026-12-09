@@ -30,12 +30,16 @@ import type { CaseStudy } from "./types";
  * original pixel size (scripts/bubblr_presentation.py); the parental-approval export has the
  * guardian's email address removed.
  *
- * Copy: the original chapters (legacy src/data/projects.ts), kept verbatim where they agree with
- * the final screens and revised only where the earlier private-bubbles concept conflicts with
- * them. Every revised statement describes something visible in the screens. The age range (8 to
- * 12) comes from two final screens: Parental Control ("ages 8–12") and the creator profile
- * ("Approved for ages 8–12"). Test results are kept but marked as awaiting confirmation.
- * Change log: docs/bubblr-asset-checklist.md, "Copy revised for the final product".
+ * Structure and image placement: the original Bubblr case study (the owner's "Image 3"), section
+ * by section. The six screens supplied later (Home, Explore, Splash and Onboarding 02 and 03)
+ * sit in the sections they belong to; they add no sections.
+ *
+ * Copy: the original wording of Image 3 cannot be read from the screenshot, so each section uses
+ * the existing wording available for it (legacy src/data/projects.ts, revised earlier only where
+ * it conflicted with the final screens). Nothing is written to fill a gap: copy that cannot be
+ * recovered (the research cards, type specimen and swatches, the Profile text, the closing
+ * features, the opening button) is left out and listed in docs/bubblr-asset-checklist.md,
+ * "Unrecoverable original copy". The age range (8 to 12) comes from the final screens.
  */
 
 /** How an image sits on the dark page. */
@@ -193,6 +197,7 @@ const shots = {
 
 export const bubblrStory = {
   tone: "#8f8cff",
+  /** Page summary (meta description) and the closing statement. */
   summary:
     "A safe, playful social media app for children aged 8 to 12 — creators, interest-based spaces and live events made for them, with guardrails parents can trust.",
   description:
@@ -203,20 +208,18 @@ export const bubblrStory = {
     { label: "Disciplines", value: "UX/UI · Kids safety" },
   ],
   /** Owner-approved artwork, used exactly as supplied (also the project's carousel card). */
-  hero: shots.artwork,
+  artwork: shots.artwork,
+  /** The original opening image. */
   lifestyle: shots.heroLifestyle,
-  challenge:
-    "Mainstream social platforms are built for adults: open feeds, vanity metrics, and strangers one tap away. Kids still want to share their world, and parents still want them to — but not on those terms. The design problem was to keep the joy of sharing while removing the exposure.",
-  solution:
-    "Bubblr is built around creators whose content is approved for ages 8 to 12 and interest-based spaces that children join. A grown-up is looped in by email while the account waits for their approval, chooses what the child can explore, and holds the Parental Control settings — a daily screen-time limit, a strict content filter and approval before joining new spaces — behind a passcode. Children respond with a fixed set of reactions, and the visual language — rounded forms, one clear accent and plain, friendly copy — was tuned for young readers.",
-  challengeShot: shots.theChallenge,
-  context: {
-    title: "A social app that has to earn a parent's trust first",
+  challenge: {
+    body: "Mainstream social platforms are built for adults: open feeds, vanity metrics, and strangers one tap away. Kids still want to share their world, and parents still want them to — but not on those terms. The design problem was to keep the joy of sharing while removing the exposure.",
+    shot: shots.theChallenge,
+  },
+  problem: {
     body: "Bubblr set out to give children aged 8 to 12 a social space of their own: videos from creators, interest-based spaces to join and live events to take part in. Every decision had to satisfy two users at once: the child using the app daily, and the guardian who decides whether it stays installed. That dual mandate shaped the brief — playful enough for a child to love, legible enough for a parent to audit in seconds.",
-    shot: shots.splash1,
+    shot: shots.problemStatement,
   },
   research: {
-    title: "What kids want, what parents fear",
     body: "Conversations with parents and observation sessions with children surfaced a consistent split. Children described sharing as a way to be seen by a handful of people — cousins, best friends, a grandparent. Parents described their anxiety in terms of reach: who can see this, who can contact my child, and what happens when I'm not looking.",
     points: [
       "Kids don't want followers; they want a small, familiar audience.",
@@ -224,46 +227,8 @@ export const bubblrStory = {
       "Public metrics (likes, follower counts) create pressure children aren't equipped for.",
       "Reading levels vary widely — copy has to work for a hesitant reader.",
     ],
-    shots: [shots.problemStatement, shots.parentAndChild],
-  },
-  strategy: {
-    title: "Creators and spaces, chosen for their age",
-    statement:
-      "Bubblr is organised around creators approved for ages 8 to 12 and spaces built around children's interests.",
-    body: "On Home, children see a row of creators and watch their videos. From Explore they discover spaces — communities such as STEM Explorers, Art Buds and Culture Quest — each with its own page, members, posts under For you and scheduled activities under Events. Every creator profile states its content review: “Approved for ages 8–12”. Joining a new space can be set to need a grown-up's approval, so a child's world grows with their guardian's knowledge.",
-    shot: shots.explore1,
-  },
-  architecture: {
-    title: "One app, two audiences",
-    body: "The child's experience is organised around four destinations: Home, Explore, Search and Profile. The guardian's role is built into the same app. During sign-up the child loops in a grown-up, who gets an email to say it's okay while the account waits for approval; the grown-up then chooses what the child can explore, from Science Experiments to Calm & Focus Time; and the Parental Control settings sit behind a grown-up's passcode.",
-    cards: [
-      { title: "Child", body: "Home, Explore, Search and Profile." },
-      {
-        title: "Grown-up at sign-up",
-        body: "Email approval, then at least three interests chosen for the child to explore.",
-      },
-      {
-        title: "Parental Control",
-        body: "Behind a grown-up's passcode:",
-        points: [
-          "Daily screen-time limit",
-          "Strict content filter for ages 8–12",
-          "Approval before joining new spaces",
-          "Notifications about upcoming live events",
-          "Bubble Pattern Lock to log back in",
-        ],
-      },
-    ],
-    shots: [shots.splash2, shots.splash3, shots.parentalControl],
-  },
-  interaction: {
-    title: "Reactions instead of free text",
-    body: "Videos play full screen, with the creator and actions alongside. Comments are replaced by a fixed set of reactions — on posts and during live events such as Rocket Build Hour — which removes the free-text risk without removing the feeling of a response. Creator profiles show who is behind every video: their videos, when they post, followers, how long they have been on Bubblr, and their content review.",
-    shots: [shots.home1, shots.home3, shots.explore3],
-    profiles: shots.home2,
   },
   identity: {
-    title: "Playful, but never noisy",
     body: "Soft, rounded forms carry the brand across cards, chips, avatars and buttons. The interface is dark and calm, and one violet-to-blue gradient is kept for the actions that matter — Join, Continue, All set. Each space has its own icon and illustrated banner, so children can recognise a space before they read its name. Every label uses plain, short, friendly language: “Now let's loop in a grown-up”, “Hang tight — this usually takes a few minutes”.",
     points: [
       "Rounded, bubble-derived shape language across all components.",
@@ -271,40 +236,73 @@ export const bubblrStory = {
       "An icon and illustrated banner for every space.",
       "Plain, friendly copy written for young readers.",
     ],
-    shots: [shots.profile, shots.children],
   },
-  system: {
-    title: "A foundation for what ships next",
-    body: "Tokens for colour, type, spacing, radius and elevation feed a component library covering navigation, cards, sheets, forms and the approval patterns unique to Bubblr. Documented states — default, pressed, disabled, loading, empty and error — meant engineering could build screens that weren't drawn, and future surfaces inherit the same behaviour for free.",
-    shot: shots.explore2,
-  },
-  validation: {
-    title: "Tested with both audiences",
-    body: "The original case study reported the results below. They have not yet been confirmed against the final product, so they are marked as awaiting confirmation. Verified findings will be shown separately once confirmed.",
-    verified: [] as readonly string[],
-    awaiting: [
-      "Sessions were run with children and, separately, with their guardians.",
-      "Children completed a post in under three taps without prompting and understood bubble colour as an identifier immediately.",
-      "Guardians could state exactly who could see a given post, which was the single clearest signal that the privacy model was reading correctly.",
-      "Remaining friction sat in bubble creation, which was simplified into a named, colour-picked flow.",
-      "The design system shipped as a reusable foundation for future Bubblr surfaces.",
+  onboarding: {
+    body: "During sign-up the child loops in a grown-up, who gets an email to say it's okay while the account waits for approval. The grown-up then chooses what the child can explore, from Science Experiments to Calm & Focus Time.",
+    shot: shots.splash1,
+    caption: "Splash and Onboarding — 01",
+    more: [
+      { shot: shots.splash2, caption: "Splash and Onboarding — 02" },
+      { shot: shots.splash3, caption: "Splash and Onboarding — 03" },
     ],
-    shot: shots.liveReactions,
   },
-  closing: shots.spacesOnTheGo,
+  home: {
+    body: "On Home, children see a row of creators and watch their videos. Videos play full screen, with the creator and actions alongside. Comments are replaced by a fixed set of reactions, which removes the free-text risk without removing the feeling of a response. Creator profiles show who is behind every video: their videos, followers, how long they have been on Bubblr, and their content review — “Approved for ages 8–12”.",
+    shot: shots.home1,
+    caption: "Home page — 01",
+    more: [
+      { shot: shots.home3, caption: "Home page — 03" },
+      { shot: shots.home2, caption: "Home page — 02" },
+    ],
+  },
+  /** The original full-width photograph between Home and Explore. */
+  onTheGo: shots.spacesOnTheGo,
+  explore: {
+    body: "From Explore, children discover spaces — communities such as STEM Explorers, Art Buds and Culture Quest — each with its own page, members, posts under For you and scheduled activities under Events, such as the live Rocket Build Hour. Joining a new space can be set to need a grown-up's approval, so a child's world grows with their guardian's knowledge.",
+    shot: shots.explore1,
+    caption: "Explore page — 01",
+    more: [
+      { shot: shots.explore2, caption: "Explore page — 02" },
+      { shot: shots.explore3, caption: "Explore page — 03" },
+    ],
+  },
+  /** The original full-width photograph after Explore. */
+  reactions: shots.liveReactions,
+  profile: { shot: shots.profile, caption: "Profile" },
+  parental: {
+    body: "The guardian's role is built into the same app. The Parental Control settings sit behind a grown-up's passcode:",
+    points: [
+      "Daily screen-time limit",
+      "Strict content filter for ages 8–12",
+      "Approval before joining new spaces",
+      "Notifications about upcoming live events",
+      "Bubble Pattern Lock to log back in",
+    ],
+    photo: shots.parentAndChild,
+    shot: shots.parentalControl,
+  },
+  closing: {
+    body: "Bubblr is built around creators whose content is approved for ages 8 to 12 and interest-based spaces that children join. A grown-up is looped in by email while the account waits for their approval, chooses what the child can explore, and holds the Parental Control settings — a daily screen-time limit, a strict content filter and approval before joining new spaces — behind a passcode. Children respond with a fixed set of reactions, and the visual language — rounded forms, one clear accent and plain, friendly copy — was tuned for young readers.",
+    shot: shots.children,
+  },
 } as const;
 
-/** Chapter index: the eight original storytelling sections, in order. */
-export const bubblrChapters = [
-  { id: "context", label: "Context", title: bubblrStory.context.title },
-  { id: "research", label: "Research", title: bubblrStory.research.title },
-  { id: "strategy", label: "Strategy", title: bubblrStory.strategy.title },
-  { id: "architecture", label: "Information architecture", title: bubblrStory.architecture.title },
-  { id: "interaction", label: "Interaction design", title: bubblrStory.interaction.title },
-  { id: "identity", label: "Visual identity", title: bubblrStory.identity.title },
-  { id: "system", label: "Design system", title: bubblrStory.system.title },
-  { id: "validation", label: "Validation", title: bubblrStory.validation.title },
+/** The original case study's sections, in order (labels from the original page and file names). */
+export const bubblrSections = [
+  { id: "challenge", label: "The challenge" },
+  { id: "problem", label: "Problem statement" },
+  { id: "research", label: "Research" },
+  { id: "identity", label: "Typography and colour" },
+  { id: "onboarding", label: "Splash and onboarding" },
+  { id: "home", label: "Home page" },
+  { id: "explore", label: "Explore page" },
+  { id: "profile", label: "Profile" },
+  { id: "parental-control", label: "Parental control" },
+  // The closing section's label cannot be read in the original; its statement is its heading.
+  { id: "closing", label: "Closing statement" },
 ] as const;
+
+export type BubblrSectionId = (typeof bubblrSections)[number]["id"];
 
 /** Shared case-study record (page metadata and content checks). Bubblr renders its own view. */
 export const bubblr: CaseStudy = {
@@ -312,10 +310,5 @@ export const bubblr: CaseStudy = {
   tone: bubblrStory.tone,
   hero: { variant: "editorial", summary: bubblrStory.summary },
   facts: bubblrStory.facts,
-  sections: bubblrChapters.map((c, i) => ({
-    id: c.id,
-    label: `${String(i + 1).padStart(2, "0")} — ${c.label}`,
-    title: c.title,
-    blocks: [],
-  })),
+  sections: bubblrSections.map((s) => ({ id: s.id, label: s.label, title: s.label, blocks: [] })),
 };
