@@ -152,7 +152,7 @@ function Opening({ title }: { title: string }) {
         </Link>
       </Container>
 
-      <Container size="wide" className="pt-[calc(var(--spacing-section)*0.7)]">
+      <Container size="wide" className="pt-[calc(var(--spacing-section)*0.45)]">
         <p className="rise flex items-center gap-3 text-label font-medium text-fg-muted">
           <span aria-hidden className="size-2 rounded-pill bg-(--tone)" />
           Case study
@@ -161,11 +161,17 @@ function Opening({ title }: { title: string }) {
           {title}
         </h1>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
-          <p className="rise text-[clamp(1.25rem,1.05rem+0.9vw,1.875rem)] leading-[1.4] text-balance text-fg [--rise-delay:160ms] lg:col-span-7">
+        {/* Owner-approved artwork, shown whole and at its own proportions. */}
+        <figure className="rise relative isolate mt-10 [--rise-delay:140ms] lg:mt-14">
+          <Glow className="scale-110" />
+          <ShotImage shot={story.hero} eager className="shadow-black/50 shadow-2xl" />
+        </figure>
+
+        <div data-reveal className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14">
+          <p className="text-[clamp(1.25rem,1.05rem+0.9vw,1.875rem)] leading-[1.4] text-balance text-fg lg:col-span-7">
             {story.summary}
           </p>
-          <dl className="rise grid content-start gap-6 border-t border-line pt-6 [--rise-delay:240ms] sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <dl className="grid content-start gap-6 border-t border-line pt-6 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             {story.facts.map((f) => (
               <div key={f.label}>
                 <dt className="text-eyebrow">{f.label}</dt>
@@ -195,13 +201,6 @@ function Opening({ title }: { title: string }) {
           </ol>
         </nav>
       </Container>
-
-      <Container size="wide" className="mt-block">
-        <figure data-reveal className="relative isolate rounded-[28px] py-6 md:py-10">
-          <Glow className="scale-125" />
-          <ShotImage shot={story.hero} eager className="shadow-black/50 shadow-2xl" />
-        </figure>
-      </Container>
     </header>
   );
 }
@@ -223,6 +222,10 @@ function Overview() {
             {story.description}
           </p>
         </div>
+
+        <figure data-reveal className="mt-block">
+          <ShotImage shot={story.lifestyle} />
+        </figure>
 
         <div className="mt-section grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div data-reveal className="space-y-12 lg:col-span-6">

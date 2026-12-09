@@ -8,6 +8,9 @@
 // - MSC keeps its genuine design export: msc-h5.webp scaled 120% and cropped to 4:3 around the two
 //   phones, with only its name set over a soft shade at the bottom.
 //
+// - Bubblr is not rendered: its card is the owner's approved artwork, used as supplied
+//   (app/assets/images/bubblr/TV - 1(1).webp, see app/content/carousel.ts).
+//
 // Product type and year are shown under the card by the page, not in the image.
 //
 // Usage (from portfolio/): node --experimental-strip-types scripts/render-carousel-covers.mjs
@@ -24,7 +27,6 @@ const H = 900;
 
 // Same tones as app/content/covers.ts. MSC's tone is its brand teal, taken from the export.
 const tones = {
-  bubblr: "#e87fb8",
   paydayhub: "#5b8def",
   "cosmic-defender": "#38d6e8",
   msc: "#2bb9a0",
@@ -93,6 +95,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: W, height: H } });
 for (const project of projects) {
+  if (project.slug === "bubblr") continue;
   await tab.setContent(page(project));
   await tab.evaluate(() => document.fonts.ready);
   await tab.waitForTimeout(100);

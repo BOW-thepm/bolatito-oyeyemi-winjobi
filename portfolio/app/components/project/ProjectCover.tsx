@@ -24,14 +24,20 @@ export function ProjectCover({
 
   if (cover.kind === "image") {
     return (
-      <div className={cn("relative overflow-hidden bg-raised", className)}>
+      <div
+        className={cn("relative overflow-hidden bg-raised", className)}
+        style={cover.contain ? { backgroundColor: cover.contain } : undefined}
+      >
         <img
           src={cover.src}
           alt=""
           loading={eager ? "eager" : "lazy"}
           decoding="async"
           draggable={false}
-          className="absolute inset-0 size-full object-cover"
+          className={cn(
+            "absolute inset-0 size-full",
+            cover.contain ? "object-contain" : "object-cover",
+          )}
           style={{ objectPosition: cover.position }}
         />
       </div>

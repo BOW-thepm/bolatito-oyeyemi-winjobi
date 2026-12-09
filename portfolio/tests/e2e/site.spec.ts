@@ -136,9 +136,9 @@ test("Bubblr case study tells all eight chapters with the original assets", asyn
   }
   // Unverified test results are kept, and labelled as such.
   await expect(main.getByRole("heading", { name: /Awaiting confirmation/ })).toBeVisible();
-  // Every image is one of the owner's files; no placeholder frames.
+  // The approved artwork plus the 18 original assets; no placeholder frames.
   const images = main.locator("img");
-  await expect(images).toHaveCount(18);
+  await expect(images).toHaveCount(19);
   for (const src of await images.evaluateAll((els) => els.map((e) => e.getAttribute("src"))))
     expect(src).toMatch(/\/assets\/.*\.webp$/);
   await expect(main.getByText("Image pending")).toHaveCount(0);

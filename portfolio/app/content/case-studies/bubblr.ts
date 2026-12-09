@@ -1,3 +1,4 @@
+import artwork from "~/assets/images/bubblr/TV - 1(1).webp";
 import children from "~/assets/images/bubblr-presentation/children-on-sofa.webp";
 import explore1 from "~/assets/images/bubblr-presentation/explore-1.webp";
 import explore2 from "~/assets/images/bubblr-presentation/explore-2.webp";
@@ -20,6 +21,9 @@ import type { CaseStudy } from "./types";
 
 /**
  * Bubblr case study.
+ *
+ * Opening and project card: the owner's approved artwork "TV - 1(1).webp", used as supplied
+ * (not re-encoded or cropped).
  *
  * Source of truth for the product: the owner's final screens (app/assets/images/bubblr/,
  * confirmed by the owner as the final product). Images are WebP copies of those files at their
@@ -52,6 +56,13 @@ export interface Shot {
 }
 
 const shots = {
+  artwork: {
+    src: artwork,
+    alt: "Bubblr: a smiling boy holds a phone out towards the camera, showing the Bubblr home screen with creators and a video post. Text: “A social media app, made for kids. Designed for ages 8–12, where kids can safely connect, learn, explore, and express themselves.” Credit: Bolatito Oyeyemi Winjobi (BOW).",
+    width: 1280,
+    height: 1024,
+    kind: "photo",
+  },
   heroLifestyle: {
     src: heroLifestyle,
     alt: "A smiling girl on a sofa in the evening, her face lit by the phone she is holding.",
@@ -191,7 +202,9 @@ export const bubblrStory = {
     { label: "Audience", value: "Children aged 8–12 and their grown-ups" },
     { label: "Disciplines", value: "UX/UI · Kids safety" },
   ],
-  hero: shots.heroLifestyle,
+  /** Owner-approved artwork, used exactly as supplied (also the project's carousel card). */
+  hero: shots.artwork,
+  lifestyle: shots.heroLifestyle,
   challenge:
     "Mainstream social platforms are built for adults: open feeds, vanity metrics, and strangers one tap away. Kids still want to share their world, and parents still want them to — but not on those terms. The design problem was to keep the joy of sharing while removing the exposure.",
   solution:

@@ -427,3 +427,21 @@ earlier copy's 7 to 12.
 - Ownership and licensing questions above (photos, Mockuuups templates, people in screens).
 - Higher-resolution exports.
 - Team, year and category (still hidden).
+
+## Approved artwork (owner, latest direction)
+
+`TV - 1(1).webp` (1280×1024, sha256 `cbba1934d703…`), supplied in the chat as the approved
+Bubblr artwork, is stored unchanged in `app/assets/images/bubblr/` and used directly, with no
+re-encoding (the built file is byte-identical):
+
+- **FlexCarousel card** (homepage Selected work and the Projects page). It replaces the
+  text-led Bubblr cover, which the renderer no longer makes. The card takes the image's own
+  5:4 proportions. Note: the React Bits component as supplied draws every card image about
+  8% larger than the card, for its movement effect, so roughly 4% of each edge sits outside
+  the card while it moves. The component source must not be edited; see the report for the
+  options.
+- **Non-WebGL fallback cover:** shown whole (`object-contain` on the artwork's own dark
+  blue), never zoomed.
+- **Case-study opening:** directly under the "Bubblr" title, whole, at no more than its
+  pixel width. `Hero and lifestyle photographs.jpg` moves to the overview, so all 18
+  original assets are still used.

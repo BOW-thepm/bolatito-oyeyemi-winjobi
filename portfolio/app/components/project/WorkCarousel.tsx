@@ -182,7 +182,10 @@ function Panel({
   const isCase = project.status === "case-study";
   const meta = displayMeta(project);
   const summary = isCase ? getCaseStudy(project.slug)?.hero.summary : undefined;
-  const hasImage = getCover(project.slug).kind === "image";
+  const cover = getCover(project.slug);
+  const hasImage = cover.kind === "image";
+  // Approved artwork is shown whole, so it is never zoomed (zooming would crop its edges).
+  const whole = cover.kind === "image" && Boolean(cover.contain);
 
   const body = (
     <>
@@ -192,7 +195,7 @@ function Panel({
         eager={index < 2}
         className={cn(
           "absolute inset-0 transition-transform duration-[1200ms] ease-(--ease-out)",
-          isActive ? "scale-100" : "scale-[1.08]",
+          isActive || whole ? "scale-100" : "scale-[1.08]",
         )}
       />
       {/* Legibility scrim; heavier on narrow panels and over photography */}

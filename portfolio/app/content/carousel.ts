@@ -1,4 +1,4 @@
-import bubblr from "~/assets/images/carousel/bubblr.webp";
+import bubblr from "~/assets/images/bubblr/TV - 1(1).webp";
 import cosmicDefender from "~/assets/images/carousel/cosmic-defender.webp";
 import feetz from "~/assets/images/carousel/feetz.webp";
 import jeangenie from "~/assets/images/carousel/jeangenie.webp";
@@ -9,9 +9,10 @@ import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
 
 /**
  * Card images for the homepage FlexCarousel, which draws images with WebGL.
- * MSC is a 4:3 crop of its genuine design export (msc-h5.webp). Every other project has a
- * text-led cover (owner-approved): its name and confirmed details on a tinted ground,
- * rendered by scripts/render-carousel-covers.mjs. None shows an interface.
+ * Bubblr uses the owner's approved artwork, "TV - 1(1).webp", exactly as supplied (the card
+ * takes the image's own 5:4 proportions). MSC is a 4:3 crop of its genuine design export
+ * (msc-h5.webp). Every other project has a text-led cover (owner-approved): its name and
+ * confirmed details on a tinted ground, rendered by scripts/render-carousel-covers.mjs.
  */
 export const carouselImages: Record<string, string> = {
   bubblr,

@@ -66,8 +66,8 @@ approval.
   Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
   Coming-soon projects never open the focus view or navigate. Card images
   (`scripts/render-carousel-covers.mjs`): each project's name appears once, inside its card
-  (MSC shown as "MSC"); MSC uses a crop of its genuine export, all others owner-approved
-  text-led covers. Under the card: product type · year only ("Case study" while a case
+  (MSC shown as "MSC"); Bubblr uses the owner's approved artwork as supplied, MSC a crop
+  of its genuine export, all others owner-approved text-led covers. Under the card: product type · year only ("Case study" while a case
   study's type and year are unconfirmed). The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
@@ -86,6 +86,9 @@ approval.
   authority for features and navigation (creators, spaces, Home / Explore / Search / Profile,
   video and reactions, parental control). Never edit those originals; web copies come from
   `portfolio/scripts/bubblr_presentation.py` (the guardian email is removed in the copy).
+- `bubblr/TV - 1(1).webp` is the owner-approved artwork: Bubblr's carousel card, fallback
+  cover and case-study opening. Use it exactly as supplied: never re-encode, crop,
+  recolour or recreate it, and always show it whole.
 - Bubblr has its own layout (`app/components/case-study/bubblr/`); other case studies keep
   the shared one. Age range 8–12 (from the screens). Missing visuals are omitted, never
   replaced by placeholders. Unverified test results stay under "Awaiting confirmation".
