@@ -21,6 +21,18 @@
    - Phones (under 640px): the box scales with the screen width so cards are not folded.
    - Without WebGL2: the accessible expanding-panel carousel is shown instead.
 
+Second round of refinements (owner's five references, implemented, awaiting review):
+
+5. **Contact:** social links removed from the Contact section; heading, copy, email and
+   Start a conversation kept. The `/contact` page is removed and redirects to `/#contact`.
+6. **Project cards:** the name appears once, inside the card (MSC as "MSC"); under the card
+   only product type · year. Case-study types and years are unconfirmed, so those cards
+   read "Case study" until the owner confirms them. Coming Soon badges stay on the cards.
+7. **Header:** Home and Projects only.
+8. **Projects page:** the same FlexCarousel as Selected work (replaces the circular ring).
+   `/projects#project-<slug>` brings that project to the centre.
+9. **About:** See more reveals the remaining original paragraphs; See less folds them.
+
 Review checkpoint: the homepage is shown to the owner (preview, desktop and mobile
 screenshots, carousel demonstration) before any other page or case study is changed.
 

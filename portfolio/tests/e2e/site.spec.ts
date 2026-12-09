@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // The splash plays once per session; skip it everywhere except in its own tests.
 test.beforeEach(async ({ page }, info) => {
@@ -12,7 +12,6 @@ const pages = [
   { path: "/", title: /Bolatito Oyeyemi Winjobi/ },
   { path: "/projects", title: /^Projects — / },
   { path: "/about", title: /^About — / },
-  { path: "/contact", title: /^Contact — / },
   { path: "/projects/bubblr", title: /^Bubblr — / },
   { path: "/projects/paydayhub", title: /^PaydayHub — / },
   { path: "/projects/cosmic-defender", title: /^Cosmic Defender — / },
@@ -60,40 +59,53 @@ test("unknown paths serve the 404 page", async ({ page }) => {
   await expect(page.getByRole("link", { name: "View projects" })).toBeVisible();
 });
 
+/** The carousel's spoken status (the wrapper's own live region). */
+const carouselStatus = (page: Page) => page.locator("p[aria-live]").filter({ hasText: / of 8$/ });
+
 test("coming-soon slugs redirect to their card on /projects", async ({ page }) => {
   await page.goto("/projects/feetz");
   await expect(page).toHaveURL(/\/projects#project-feetz$/);
-  // The carousel turns Feetz to the front.
-  await expect(page.locator("[aria-live]").filter({ hasText: /of 8/ })).toHaveText(
-    "Feetz, coming soon, 7 of 8",
-  );
+  // The carousel brings Feetz to the centre once its intro ends. The test browser draws
+  // WebGL in software, far slower than a real one, hence the longer wait.
+  await expect(carouselStatus(page)).toHaveText("Feetz, E-commerce · 2025, coming soon, 7 of 8", {
+    timeout: 20_000,
+  });
+});
+
+test("the removed Contact page leads to the homepage's Contact section", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.locator("#contact h2")).toBeVisible();
 });
 
 test.describe("projects carousel", () => {
-  test("shows all eight projects and only links case studies", async ({ page }) => {
+  test("uses the same FlexCarousel and only case studies lead to a page", async ({ page }) => {
     await page.goto("/projects");
-    const items = page.locator('li[aria-roledescription="slide"]');
-    await expect(items).toHaveCount(8);
-    for (const slug of ["todo-plus-plus", "jeangenie", "feetz", "refucare"]) {
-      await expect(page.locator(`#project-${slug} a`)).toHaveCount(0);
-    }
-    for (const slug of ["bubblr", "paydayhub", "cosmic-defender", "msc"]) {
-      await expect(page.locator(`#project-${slug} a`)).toHaveAttribute("href", `/projects/${slug}`);
-    }
-  });
-
-  test("turns with buttons and keys, and opens the front case study", async ({ page }) => {
-    await page.goto("/projects");
-    const live = page.locator("[aria-live]").filter({ hasText: /of 8/ });
-    await expect(live).toHaveText("Bubblr, 1 of 8");
+    const region = page.getByRole("region", { name: "Projects" });
+    await expect(region).toHaveAttribute("aria-roledescription", "carousel");
+    await expect(region.locator("canvas")).toHaveCount(1);
+    await expect(carouselStatus(page)).toHaveText("Bubblr, Case study, 1 of 8");
     const next = page.getByRole("button", { name: "Next project" });
     await next.click();
-    await expect(live).toHaveText("PaydayHub, 2 of 8");
-    await next.press("ArrowRight");
-    await expect(live).toHaveText("Cosmic Defender, 3 of 8");
-    await page.waitForTimeout(1000); // let the ring finish turning
-    await page.locator("#project-cosmic-defender a").click();
+    await next.click();
+    await expect(carouselStatus(page)).toHaveText("Cosmic Defender, Case study, 3 of 8");
+    await page.getByRole("link", { name: "View case study: Cosmic Defender" }).click();
     await expect(page).toHaveURL(/\/projects\/cosmic-defender$/);
+  });
+
+  test("coming-soon projects show their type and year and lead nowhere", async ({ page }) => {
+    await page.goto("/projects");
+    const region = page.getByRole("region", { name: "Projects" });
+    await expect(carouselStatus(page)).toHaveText(/^Bubblr/);
+    await region.focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
+    await expect(carouselStatus(page)).toHaveText(
+      "Todo++, Product Design / Hardware · 2024, coming soon, 5 of 8",
+    );
+    await expect(region.locator(".flex-carousel__title")).toHaveText(
+      "Product Design / Hardware · 2024",
+    );
+    await expect(page.getByRole("link", { name: /View case study/ })).toHaveCount(0);
   });
 });
 
@@ -203,22 +215,23 @@ test.describe("homepage", () => {
     const region = work.getByRole("region", { name: "Selected work" });
     await expect(region).toHaveAttribute("aria-roledescription", "carousel");
     await expect(region.locator("canvas")).toHaveCount(1);
-    const live = region.locator(".flex-carousel__live");
+    const live = carouselStatus(page);
     const focusOpen = region.locator(".flex-carousel__count[data-hidden]");
-    await expect(live).toHaveText("Bubblr, 1 of 8");
+    await expect(live).toHaveText("Bubblr, Case study, 1 of 8");
     await expect(work.getByRole("link", { name: "View case study: Bubblr" })).toHaveAttribute(
       "href",
       "/projects/bubblr",
     );
 
     await work.getByRole("button", { name: "Next project" }).click();
-    await expect(live).toHaveText("PaydayHub, 2 of 8");
+    await expect(live).toHaveText("PaydayHub, Case study, 2 of 8");
 
     // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
     await region.focus();
     await page.keyboard.press("End");
-    await expect(live).toHaveText("RefuCare, 8 of 8");
-    await expect(region.locator(".flex-carousel__subtitle")).toHaveText("Coming soon");
+    await expect(live).toHaveText("RefuCare, Healthcare · 2024, coming soon, 8 of 8");
+    // Under the card: product type and year only (the name is inside the card).
+    await expect(region.locator(".flex-carousel__title")).toHaveText("Healthcare · 2024");
     await expect(work.getByText("Coming soon", { exact: true }).last()).toBeVisible();
     await expect(work.getByRole("link", { name: /View case study/ })).toHaveCount(0);
     await page.keyboard.press("Enter");
@@ -227,7 +240,7 @@ test.describe("homepage", () => {
 
     // A case study enlarges on Enter (focusOnClick) and closes on Escape.
     await page.keyboard.press("Home");
-    await expect(live).toHaveText("Bubblr, 1 of 8");
+    await expect(live).toHaveText("Bubblr, Case study, 1 of 8");
     await page.waitForTimeout(800);
     await page.keyboard.press("Enter");
     await expect(focusOpen).toHaveCount(1);
@@ -261,13 +274,36 @@ test.describe("homepage", () => {
     const list = about.getByRole("tablist", { name: "About" });
     await expect(about.locator("img")).toHaveCount(0);
     await expect(about.getByText(/I didn't start my career as a Product Designer/)).toBeVisible();
+    // See more reveals the rest of the original text; See less folds it again.
+    const more = about.getByRole("button", { name: "See more" });
+    await expect(about.getByText(/I'm driven by curiosity/)).toBeHidden();
+    await more.click();
     await expect(about.getByText(/I'm driven by curiosity/)).toBeVisible();
+    await expect(about.getByText(/One of my favorite parts/)).toBeVisible();
+    const less = about.getByRole("button", { name: "See less" });
+    await expect(less).toHaveAttribute("aria-expanded", "true");
+    await less.click();
+    await expect(about.getByText(/I'm driven by curiosity/)).toBeHidden();
     await list.getByRole("tab", { name: /Education/ }).click();
     await expect(about.getByRole("heading", { name: "Formal Education" })).toBeVisible();
     await expect(about.getByText("B.Sc. Biotechnology — (IUSEBA)")).toBeVisible();
     await page.keyboard.press("ArrowUp");
     await expect(list.getByRole("tab", { name: /About/ })).toBeFocused();
     await expect(list.getByRole("tab", { name: /About/ })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("Contact keeps heading, copy, email and action, without profile links", async ({ page }) => {
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await expect(contact.getByRole("heading", { level: 2 })).toHaveText(/Let's build it/);
+    await expect(contact.getByRole("link", { name: "Start a conversation" })).toHaveAttribute(
+      "href",
+      /^mailto:/,
+    );
+    await expect(contact.locator('a[href^="mailto:"]')).toHaveCount(2);
+    for (const name of ["LinkedIn", "Behance", "X", "TikTok"]) {
+      await expect(contact.getByRole("link", { name, exact: true })).toHaveCount(0);
+    }
   });
 
   test("FAQ accordion opens one answer at a time", async ({ page }) => {
@@ -283,11 +319,15 @@ test.describe("homepage", () => {
     await expect(second).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("neither the header nor the footer links to About", async ({ page }) => {
+  test("the header shows only Home and Projects; the footer has no About", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name === "mobile", "The header links sit in the menu on phones");
     await page.goto("/");
-    await expect(
-      page.getByRole("banner").getByRole("link", { name: "About", exact: true }),
-    ).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
+      "Home",
+      "Projects",
+    ]);
     await expect(
       page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "About" }),
     ).toHaveCount(0);

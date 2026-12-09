@@ -22,10 +22,11 @@ owner approves the replacement.
 ## Phases and approval checkpoints
 
 1. Foundation (done)
-2. Design approval: homepage, circular Projects carousel, reusable case-study layout
+2. Design approval: homepage, Projects carousel (now the FlexCarousel), reusable
+   case-study layout
 3. Bubblr case study
 4. PaydayHub, Cosmic Defender, MSC
-5. Home, Projects, About, Contact
+5. Home, Projects, About (the Contact page was folded into the homepage)
 6. QA
 
 Do not start a phase, or skip an approval checkpoint, without the owner's explicit
@@ -63,14 +64,20 @@ approval.
   squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   `app/components/react-bits/FlexCarousel/` must not be edited (they are excluded from
   Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
-  Coming-soon projects never open the focus view or navigate. Card images: MSC is a crop
-  of its genuine export; all others are owner-approved text-led covers
-  (`scripts/render-carousel-covers.mjs`).
+  Coming-soon projects never open the focus view or navigate. Card images
+  (`scripts/render-carousel-covers.mjs`): each project's name appears once, inside its card
+  (MSC shown as "MSC"); MSC uses a crop of its genuine export, all others owner-approved
+  text-led covers. Under the card: product type · year only ("Case study" while a case
+  study's type and year are unconfirmed). The Projects page uses the same carousel
+  (owner revision: it replaces the circular ring).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
 - Smart cursor: fine pointers only, never replaces the native cursor.
-- Header: Projects and Contact only (no About). Footer: no About link either.
+- Header: Home and Projects only. Footer: no About link.
+- Contact: the homepage's closing section only (heading, copy, email, Start a
+  conversation; no social links). The standalone `/contact` page was removed and redirects
+  to `/#contact`.
 - About section: owner's editorial layout, no portrait (numbered About / Education list on
-  the left, the original text on the right).
+  the left, the original text on the right, with See more / See less for the rest).
 - The full revised plan is in `portfolio/docs/phase-2-plan.md`.
 
 ## Content and assets
