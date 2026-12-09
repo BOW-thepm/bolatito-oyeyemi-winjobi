@@ -8,16 +8,23 @@ function renderHeader() {
   const Stub = createRoutesStub([
     { path: "/", Component: SiteHeader },
     { path: "/projects", Component: SiteHeader },
-    { path: "/about", Component: SiteHeader },
-    { path: "/contact", Component: SiteHeader },
   ]);
   return render(<Stub initialEntries={["/"]} />);
 }
 
 describe("SiteHeader", () => {
+  it("shows only Home and Projects in the navigation", () => {
+    renderHeader();
+    const primary = screen.getByRole("navigation", { name: "Primary" });
+    const labels = Array.from(primary.querySelectorAll("a")).map((a) => a.textContent);
+    expect(labels).toEqual(["Home", "Projects"]);
+  });
+
   it("links the logo home with an accessible name", () => {
     renderHeader();
-    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
+    const links = screen.getAllByRole("link", { name: /home/i });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toHaveAttribute("href", "/");
   });
 
   it("opens and closes the mobile menu and reports its state", async () => {
@@ -43,7 +50,7 @@ describe("SiteHeader", () => {
     const toggle = screen.getByRole("button", { name: "Open menu" });
     await user.click(toggle);
     const mobile = screen.getByRole("navigation", { name: "Mobile" });
-    await user.click(mobile.querySelector('a[href="/about"]') as HTMLElement);
+    await user.click(mobile.querySelector('a[href="/projects"]') as HTMLElement);
     expect(screen.getByRole("button", { name: "Open menu" })).toHaveAttribute(
       "aria-expanded",
       "false",

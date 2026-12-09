@@ -5,7 +5,6 @@ export const prerenderPaths = [
   "/",
   "/projects",
   "/about",
-  "/contact",
   "/styleguide",
   "/404",
   ...caseStudies.map((p) => `/projects/${p.slug}`),

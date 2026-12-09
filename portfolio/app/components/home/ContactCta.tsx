@@ -1,11 +1,11 @@
-import { ArrowUpRight, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { Container } from "~/components/layout/Container";
 import { buttonStyles } from "~/components/ui/Button";
 import { contact } from "~/content/home";
 import { profile } from "~/content/profile";
 import { MixedTitle, SectionIndex } from "./SectionIndex";
 
-/** Former Contact call to action, concluding the page. Email and profiles, no form. */
+/** Former Contact call to action, concluding the page: heading, copy, email, one action. */
 export function ContactCta() {
   return (
     <section
@@ -42,22 +42,6 @@ export function ContactCta() {
               <Send aria-hidden className="size-4" />
               {contact.actionLabel}
             </a>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-small">
-              {profile.social.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-fg-muted transition-colors hover:text-fg"
-                  >
-                    {s.label}
-                    <ArrowUpRight aria-hidden className="size-3.5" />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Container>

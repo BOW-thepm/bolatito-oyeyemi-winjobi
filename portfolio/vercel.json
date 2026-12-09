@@ -8,11 +8,20 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
       "source": "/projects/todo-plus-plus",
       "destination": "/projects#project-todo-plus-plus",
       "permanent": false
     },
-    { "source": "/projects/feetz", "destination": "/projects#project-feetz", "permanent": false },
+    {
+      "source": "/projects/feetz",
+      "destination": "/projects#project-feetz",
+      "permanent": false
+    },
     {
       "source": "/projects/refucare",
       "destination": "/projects#project-refucare",

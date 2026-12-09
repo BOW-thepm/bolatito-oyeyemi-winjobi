@@ -52,7 +52,7 @@ export default function About() {
             <ButtonLink href={profile.resumeUrl} size="lg">
               View résumé
             </ButtonLink>
-            <ButtonLink href="/contact" variant="secondary" size="lg">
+            <ButtonLink href="/#contact" variant="secondary" size="lg">
               Get in touch
             </ButtonLink>
           </div>

@@ -46,7 +46,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-10 text-small">
             {primaryNav.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={linkStyles}>
+                <NavLink to={item.to} end={item.to === "/"} className={linkStyles}>
                   {item.label}
                 </NavLink>
               </li>
@@ -75,14 +75,13 @@ export function SiteHeader() {
       >
         <Container size="wide" className="pt-10">
           <ul className="flex flex-col gap-2">
-            <li>
-              <NavLink to="/" end className={(s) => cn(linkStyles(s), "block py-3 text-h2")}>
-                Home
-              </NavLink>
-            </li>
             {primaryNav.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={(s) => cn(linkStyles(s), "block py-3 text-h2")}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={(s) => cn(linkStyles(s), "block py-3 text-h2")}
+                >
                   {item.label}
                 </NavLink>
               </li>

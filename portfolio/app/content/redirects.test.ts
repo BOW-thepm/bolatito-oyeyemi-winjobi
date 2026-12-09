@@ -10,6 +10,14 @@ describe("vercel.json redirects", () => {
       permanent: false,
     }));
     expect(vercel.redirects).toEqual(expect.arrayContaining(expected));
-    expect(vercel.redirects).toHaveLength(expected.length);
+    expect(vercel.redirects).toHaveLength(expected.length + 1);
+  });
+
+  it("sends the removed Contact page to the homepage's Contact section", () => {
+    expect(vercel.redirects).toContainEqual({
+      source: "/contact",
+      destination: "/#contact",
+      permanent: false,
+    });
   });
 });
