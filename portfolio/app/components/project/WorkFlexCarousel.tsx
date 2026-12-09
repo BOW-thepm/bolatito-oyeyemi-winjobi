@@ -7,13 +7,7 @@ import FlexCarousel, {
 } from "~/components/react-bits/FlexCarousel/FlexCarousel";
 import { ComingSoonBadge } from "~/components/ui/StatusBadge";
 import { carouselImages } from "~/content/carousel";
-import { cardTitle, displayMeta, type Project } from "~/content/projects";
-
-/** Caption under a card: product type and year, or "Case study" while unconfirmed. */
-function caption(project: Project) {
-  const meta = displayMeta(project);
-  return meta ? `${meta.category} · ${meta.year}` : "Case study";
-}
+import { cardCaption, cardTitle, type Project } from "~/content/projects";
 import { cn } from "~/lib/cn";
 import { WorkCarousel } from "./WorkCarousel";
 
@@ -71,13 +65,12 @@ export function WorkFlexCarousel({
   const activeRef = useRef(0);
   const hintId = useId();
 
-  // The name is inside each card image; the caption under the card is the product type
-  // and year only (owner's direction). Case-study types and years are still unconfirmed,
-  // so those captions read "Case study" until the owner confirms them.
+  // The caption under each card is the project name and year (owner's direction); the
+  // year is left out while it is unconfirmed.
   const items: FlexCarouselItem[] = projects.map((p) => ({
     src: carouselImages[p.slug] ?? "",
-    alt: cardTitle(p),
-    title: caption(p),
+    alt: cardCaption(p),
+    title: cardCaption(p),
   }));
   const isSoon = (i: number) => projects[i]?.status === "coming-soon";
 
@@ -99,8 +92,8 @@ export function WorkFlexCarousel({
   }, [supported]);
 
   // Name the carousel region and point it at the instructions (the component labels
-  // itself "Image carousel"). Its own announcement reads the caption, which no longer
-  // holds the project name, so it is hidden and this wrapper announces instead. React
+  // itself "Image carousel"). Its own announcement reads only the caption, so it is
+  // hidden and this wrapper announces instead (adding "coming soon" and the position). React
   // leaves these attributes alone after mount, as the component's props never change.
   useEffect(() => {
     const region = rootRef.current?.querySelector(".flex-carousel");
@@ -174,7 +167,7 @@ export function WorkFlexCarousel({
     <div ref={rootRef}>
       <p aria-live="polite" aria-atomic="true" className="sr-only">
         {current &&
-          `${cardTitle(current)}, ${caption(current)}${current.status === "coming-soon" ? ", coming soon" : ""}, ${active + 1} of ${projects.length}`}
+          `${cardCaption(current).replace(" · ", ", ")}${current.status === "coming-soon" ? ", coming soon" : ""}, ${active + 1} of ${projects.length}`}
       </p>
       <p id={hintId} className="sr-only">
         Use the left and right arrow keys to move between projects. On a case study, press Enter to

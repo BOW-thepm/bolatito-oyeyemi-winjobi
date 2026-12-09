@@ -3,14 +3,15 @@ import cosmicDefender from "~/assets/images/carousel/cosmic-defender.webp";
 import feetz from "~/assets/images/carousel/feetz.webp";
 import jeangenie from "~/assets/images/carousel/jeangenie.webp";
 import msc from "~/assets/images/carousel/msc.webp";
-import paydayhub from "~/assets/images/carousel/paydayhub.webp";
+import paydayhub from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
 import refucare from "~/assets/images/carousel/refucare.webp";
 import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
 
 /**
  * Card images for the homepage FlexCarousel, which draws images with WebGL.
  * Bubblr uses the owner's approved artwork, "TV - 1(1).webp", exactly as supplied (the card
- * takes the image's own 5:4 proportions). MSC is a 4:3 crop of its genuine design export
+ * takes the image's own 5:4 proportions). PaydayHub uses the owner's thumbnail,
+ * paydayhub/paydayhub-thumbnail.webp, also as supplied (its own 1671:941 proportions). MSC is a 4:3 crop of its genuine design export
  * (msc-h5.webp). Every other project has a text-led cover (owner-approved): its name and
  * confirmed details on a tinted ground, rendered by scripts/render-carousel-covers.mjs.
  */

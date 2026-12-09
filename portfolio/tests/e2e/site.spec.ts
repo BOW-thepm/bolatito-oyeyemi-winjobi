@@ -67,7 +67,7 @@ test("coming-soon slugs redirect to their card on /projects", async ({ page }) =
   await expect(page).toHaveURL(/\/projects#project-feetz$/);
   // The carousel brings Feetz to the centre once its intro ends. The test browser draws
   // WebGL in software, far slower than a real one, hence the longer wait.
-  await expect(carouselStatus(page)).toHaveText("Feetz, E-commerce · 2025, coming soon, 7 of 8", {
+  await expect(carouselStatus(page)).toHaveText("Feetz, 2025, coming soon, 7 of 8", {
     timeout: 20_000,
   });
 });
@@ -84,27 +84,23 @@ test.describe("projects carousel", () => {
     const region = page.getByRole("region", { name: "Projects" });
     await expect(region).toHaveAttribute("aria-roledescription", "carousel");
     await expect(region.locator("canvas")).toHaveCount(1);
-    await expect(carouselStatus(page)).toHaveText("Bubblr, Case study, 1 of 8");
+    await expect(carouselStatus(page)).toHaveText("Bubblr, 2026, 1 of 8");
     const next = page.getByRole("button", { name: "Next project" });
     await next.click();
     await next.click();
-    await expect(carouselStatus(page)).toHaveText("Cosmic Defender, Case study, 3 of 8");
+    await expect(carouselStatus(page)).toHaveText("Cosmic Defender, 3 of 8");
     await page.getByRole("link", { name: "View case study: Cosmic Defender" }).click();
     await expect(page).toHaveURL(/\/projects\/cosmic-defender$/);
   });
 
-  test("coming-soon projects show their type and year and lead nowhere", async ({ page }) => {
+  test("coming-soon projects show their name and year and lead nowhere", async ({ page }) => {
     await page.goto("/projects");
     const region = page.getByRole("region", { name: "Projects" });
     await expect(carouselStatus(page)).toHaveText(/^Bubblr/);
     await region.focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
-    await expect(carouselStatus(page)).toHaveText(
-      "Todo++, Product Design / Hardware · 2024, coming soon, 5 of 8",
-    );
-    await expect(region.locator(".flex-carousel__title")).toHaveText(
-      "Product Design / Hardware · 2024",
-    );
+    await expect(carouselStatus(page)).toHaveText("Todo++, 2024, coming soon, 5 of 8");
+    await expect(region.locator(".flex-carousel__title")).toHaveText("Todo++ · 2024");
     await expect(page.getByRole("link", { name: /View case study/ })).toHaveCount(0);
   });
 });
@@ -151,7 +147,7 @@ test("Bubblr case study follows the original sequence with the original assets",
 
 test("case-study pages show no unconfirmed category or year", async ({ page }) => {
   for (const [path, words] of [
-    ["/projects/bubblr", ["Social", "2026"]],
+    ["/projects/bubblr", ["Social"]],
     ["/projects/paydayhub", ["Fintech", "2025"]],
     ["/projects/cosmic-defender", ["Web Game", "2026"]],
     ["/projects/msc", ["E-commerce", "2025"]],
@@ -248,21 +244,21 @@ test.describe("homepage", () => {
     await expect(region.locator("canvas")).toHaveCount(1);
     const live = carouselStatus(page);
     const focusOpen = region.locator(".flex-carousel__count[data-hidden]");
-    await expect(live).toHaveText("Bubblr, Case study, 1 of 8");
+    await expect(live).toHaveText("Bubblr, 2026, 1 of 8");
     await expect(work.getByRole("link", { name: "View case study: Bubblr" })).toHaveAttribute(
       "href",
       "/projects/bubblr",
     );
 
     await work.getByRole("button", { name: "Next project" }).click();
-    await expect(live).toHaveText("PaydayHub, Case study, 2 of 8");
+    await expect(live).toHaveText("PaydayHub, 2 of 8");
 
     // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
     await region.focus();
     await page.keyboard.press("End");
-    await expect(live).toHaveText("RefuCare, Healthcare · 2024, coming soon, 8 of 8");
-    // Under the card: product type and year only (the name is inside the card).
-    await expect(region.locator(".flex-carousel__title")).toHaveText("Healthcare · 2024");
+    await expect(live).toHaveText("RefuCare, 2024, coming soon, 8 of 8");
+    // Under the card: the project name and year.
+    await expect(region.locator(".flex-carousel__title")).toHaveText("RefuCare · 2024");
     await expect(work.getByText("Coming soon", { exact: true }).last()).toBeVisible();
     await expect(work.getByRole("link", { name: /View case study/ })).toHaveCount(0);
     await page.keyboard.press("Enter");
@@ -271,7 +267,8 @@ test.describe("homepage", () => {
 
     // A case study enlarges on Enter (focusOnClick) and closes on Escape.
     await page.keyboard.press("Home");
-    await expect(live).toHaveText("Bubblr, Case study, 1 of 8");
+    await expect(live).toHaveText("Bubblr, 2026, 1 of 8");
+    await expect(region.locator(".flex-carousel__title")).toHaveText("Bubblr · 2026");
     await page.waitForTimeout(800);
     await page.keyboard.press("Enter");
     await expect(focusOpen).toHaveCount(1);

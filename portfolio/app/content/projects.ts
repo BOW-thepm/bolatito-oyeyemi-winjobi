@@ -22,6 +22,8 @@ export interface UnconfirmedMeta {
   status: "unconfirmed";
   proposedCategory: string;
   proposedYear: string;
+  /** The year alone, where the owner has confirmed it but not the category. */
+  confirmedYear?: string;
 }
 
 export type ProjectMeta = ConfirmedMeta | UnconfirmedMeta;
@@ -56,7 +58,13 @@ export const projects: readonly Project[] = [
     slug: "bubblr",
     title: "Bubblr",
     status: "case-study",
-    meta: { status: "unconfirmed", proposedCategory: "Social", proposedYear: "2026" },
+    // Year confirmed by the owner (December 2026); the category is not.
+    meta: {
+      status: "unconfirmed",
+      proposedCategory: "Social",
+      proposedYear: "2026",
+      confirmedYear: "2026",
+    },
   },
   {
     slug: "paydayhub",
@@ -135,4 +143,20 @@ export function displayMeta(project: Project): { category: string; year: string 
   return project.meta.status === "confirmed"
     ? { category: project.meta.category, year: project.meta.year }
     : null;
+}
+
+/** The confirmed year, or null while it is unconfirmed. */
+export function displayYear(project: Project): string | null {
+  return project.meta.status === "confirmed"
+    ? project.meta.year
+    : (project.meta.confirmedYear ?? null);
+}
+
+/**
+ * Carousel caption under a card (owner's convention): project name and year, e.g.
+ * "Bubblr · 2026". The name alone while the year is unconfirmed.
+ */
+export function cardCaption(project: Project): string {
+  const year = displayYear(project);
+  return year ? `${cardTitle(project)} · ${year}` : cardTitle(project);
 }

@@ -1,11 +1,12 @@
 import bubblrArtwork from "~/assets/images/bubblr/TV - 1(1).webp";
 import mscH5 from "~/assets/images/msc-h5.webp";
+import paydayhubThumbnail from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
 
 /**
  * Project covers. Kept apart from projects.ts because react-router.config imports that
  * file at build time and cannot load images.
  *
- * Bubblr uses the owner's approved artwork and MSC a genuine design export. Every other
+ * Bubblr and PaydayHub use the owner's approved images and MSC a genuine design export. Every other
  * project uses a lettering-only cover: the name set large on a tinted ground. It shows no
  * interface, so nothing is fabricated.
  */
@@ -27,7 +28,13 @@ export const covers: Record<string, Cover> = {
     alt: "Bubblr artwork: a smiling boy holds out a phone showing the Bubblr home screen, under the line “A social media app, made for kids”.",
     contain: "#0b0e22",
   },
-  paydayhub: { kind: "type", tone: "#5b8def" },
+  paydayhub: {
+    kind: "image",
+    src: paydayhubThumbnail,
+    alt: "PaydayHub on a phone and a laptop: the loan dashboard and the website home page, “Get Loans Anytime, Anywhere with Low Interest”.",
+    // Fallback panels are narrower than the image: keep the laptop's website in view.
+    position: "64% 50%",
+  },
   "cosmic-defender": { kind: "type", tone: "#38d6e8" },
   msc: {
     kind: "image",

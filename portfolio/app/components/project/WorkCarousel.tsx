@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { ComingSoonBadge } from "~/components/ui/StatusBadge";
 import { getCaseStudy } from "~/content/case-studies";
 import { getCover } from "~/content/covers";
-import { displayMeta, type Project } from "~/content/projects";
+import { displayYear, type Project } from "~/content/projects";
 import { cn } from "~/lib/cn";
 import { ProjectCover } from "./ProjectCover";
 
@@ -180,7 +180,7 @@ function Panel({
   onActivate: () => void;
 }) {
   const isCase = project.status === "case-study";
-  const meta = displayMeta(project);
+  const year = displayYear(project);
   const summary = isCase ? getCaseStudy(project.slug)?.hero.summary : undefined;
   const cover = getCover(project.slug);
   const hasImage = cover.kind === "image";
@@ -251,11 +251,7 @@ function Panel({
                   {summary}
                 </p>
               )}
-              {meta && (
-                <p className="mt-3 text-small text-fg-muted">
-                  {meta.category} · {meta.year}
-                </p>
-              )}
+              {year && <p className="mt-3 text-small text-fg-muted">{year}</p>}
               {isCase && (
                 <span className="mt-5 inline-flex items-center gap-2 text-small font-medium text-fg">
                   View case study <ArrowRight aria-hidden className="size-4" />

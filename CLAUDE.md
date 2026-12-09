@@ -67,9 +67,11 @@ approval.
   Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
   Coming-soon projects never open the focus view or navigate. Card images
   (`scripts/render-carousel-covers.mjs`): each project's name appears once, inside its card
-  (MSC shown as "MSC"); Bubblr uses the owner's approved artwork as supplied, MSC a crop
-  of its genuine export, all others owner-approved text-led covers. Under the card: product type · year only ("Case study" while a case
-  study's type and year are unconfirmed). The Projects page uses the same carousel
+  (MSC shown as "MSC"); Bubblr and PaydayHub use the owner's approved images as supplied
+  (`bubblr/TV - 1(1).webp`, `paydayhub/paydayhub-thumbnail.webp`), MSC a crop of its genuine
+  export, all others owner-approved text-led covers. Under the card (owner revision): project
+  name · year (`cardCaption()`), e.g. "Bubblr · 2026"; the name alone while the year is
+  unconfirmed. The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
 - Smart cursor: fine pointers only, never replaces the native cursor.
@@ -103,7 +105,8 @@ approval.
 ## Content and assets
 
 - Project data lives only in `portfolio/app/content/projects.ts`.
-- Case-study categories and years are **unconfirmed**. Keep them `status: "unconfirmed"`
+- Case-study categories and years are **unconfirmed**, except Bubblr's year (2026, confirmed
+  by the owner; shown only in the carousel caption). Keep them `status: "unconfirmed"`
   and hidden (`displayMeta()` returns null) until the owner confirms them. Never present
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie

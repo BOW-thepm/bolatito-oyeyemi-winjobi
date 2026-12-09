@@ -3,6 +3,7 @@ import {
   caseStudies,
   caseStudySequence,
   comingSoon,
+  cardCaption,
   displayMeta,
   getNextCaseStudy,
   getProject,
@@ -51,6 +52,19 @@ describe("project content", () => {
       expect(displayMeta(p)).toBeNull();
     }
     for (const p of comingSoon) expect(displayMeta(p)).not.toBeNull();
+  });
+
+  it("captions carousel cards with the name and the confirmed year only", () => {
+    expect(projects.map(cardCaption)).toEqual([
+      "Bubblr · 2026",
+      "PaydayHub",
+      "Cosmic Defender",
+      "MSC",
+      "Todo++ · 2024",
+      "JeanGenie · 2024",
+      "Feetz · 2025",
+      "RefuCare · 2024",
+    ]);
   });
 
   it("cycles next-project links Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr", () => {
