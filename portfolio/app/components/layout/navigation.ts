@@ -1,14 +1,13 @@
-/** Primary navigation. Home is reached through the logo. */
+/**
+ * Primary navigation. Home is reached through the logo. About is not in the header
+ * (owner's decision): the About section lives on the homepage.
+ */
 export const primaryNav = [
   { label: "Projects", to: "/projects" },
-  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
-/**
- * Footer navigation. About is reached from the header only (owner's decision); the
- * former portfolio's Testimonials link is kept.
- */
+/** Footer navigation, with the former portfolio's Testimonials link. No About link. */
 export const footerNav = [
   { label: "Home", to: "/" },
   { label: "Projects", to: "/projects" },
