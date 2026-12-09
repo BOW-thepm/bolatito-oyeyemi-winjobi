@@ -1,7 +1,8 @@
 # Bubblr: content inventory and asset checklist
 
-Status: **inventory only. No implementation until the owner supplies the original assets
-and approves the proposed composition.**
+Status: **inventory and mapping only. The owner supplied the original asset collection
+(18 files, `portfolio/app/assets/images/bubblr/`). No redesign or implementation until the
+owner approves the proposed visual sequence below.**
 
 ## Sources inspected
 
@@ -145,7 +146,10 @@ friction sat in bubble creation, which was simplified into a named, colour-picke
 
 Original image caption: "High-fidelity screens in device mockups".
 
-## Asset checklist
+## Asset checklist (planned slots, before the collection arrived)
+
+The reconciliation against the supplied files is in
+[Recovered asset collection](#recovered-asset-collection-owner-supplied) below.
 
 Status key: **Recovered** (file in hand) · **Record only** (known to exist on Lovable's
 storage; file not in the repository) · **Missing** (planned or visible in the original,
@@ -204,16 +208,164 @@ The screenshot's text is unreadable at its size. It may differ from the reposito
 (for example, its heading reads "bubblr" in lower case). The repository copy above is
 treated as the original until the owner's source shows otherwise.
 
-## How the assets can reach the project
+## Recovered asset collection (owner supplied)
 
-1. Add the files on `portfolio-redesign` under `portfolio/app/assets/images/bubblr/`.
-2. Share a Figma link to the Bubblr file: frames can be exported through the Figma
-   connector.
-3. Reconnect Google Drive with read permission and name the folder.
-4. If the original page is public (for example on Behance), share the link; network access
-   to that site needs the owner's approval first.
+Source: `Bubblr_Original_Assets.zip`, extracted unchanged to
+`portfolio/app/assets/images/bubblr/` (18 files; the archive's `__MACOSX` metadata folder
+was left out). Filenames, pixels and bytes are untouched; any web-sized versions made at
+implementation will be new files generated from these, never replacements.
 
-## Next step after the assets arrive
+Metadata check: the 12 PNGs are Figma exports (`Software: Figma`, 72 dpi); the 6 JPEGs
+carry no editing or provenance metadata. No file carries an AI-generation or stock-agency
+marker. That neither proves nor disproves anything about origin, so ownership is still
+asked below.
 
-Map each file to its section in this checklist, then present the proposed visual
-composition (section by section) for approval before any implementation.
+### 1. Complete inventory
+
+Type key: **Screen** (flat product screen in a device frame, transparent background) ·
+**Device mockup** (rendered phone, tilted or grouped, transparent) · **Photo mockup**
+(Bubblr screen placed into a photograph) · **Lifestyle photo** (photograph, no product UI)
+· **Showcase** (finished presentation image suited to an opening or closing moment).
+No file in the collection is a research visual.
+
+| #   | File                                                                      | Pixels   | Format     | Type                               | What it shows                                                                                                                     | sha256 (first 12) |
+| --- | ------------------------------------------------------------------------- | -------- | ---------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| A1  | `Hero and lifestyle photographs.jpg`                                      | 1094×720 | JPEG       | Lifestyle photo · Showcase         | Smiling girl on a sofa at night, lit by a phone                                                                                   | `6d8c1ed79b57`    |
+| A2  | `The challenge.jpg`                                                       | 877×754  | JPEG       | Device mockup                      | Phone on white; home screen with the Bubblr app icon over a mountain wallpaper                                                    | `fbb039eb39a7`    |
+| A3  | `Problem statement.jpg`                                                   | 1094×720 | JPEG       | Lifestyle photo                    | Teenage girl on a sofa with a phone; a parent gestures behind her                                                                 | `1ed9652dbf5d`    |
+| A4  | `Frame 1686552977.png`                                                    | 540×300  | PNG        | Lifestyle photo                    | Mother and teenage boy looking at a phone together                                                                                | `6273588909b2`    |
+| A5  | `clean_bright_image_865x750 1.jpg`                                        | 445×413  | JPEG       | Lifestyle photo                    | Two children on a sofa looking at a phone                                                                                         | `49395cfa8324`    |
+| A6  | `Splash and Onboarding - 1.png`                                           | 473×620  | PNG, alpha | Device mockup (2 phones, tilted)   | Splash with the bubblr logo; onboarding "Explore Cool, Engaging Videos" with a child photo                                        | `81de59284e53`    |
+| A7  | `Splash and Onboarding - 02.png`                                          | 614×600  | PNG, alpha | Screens (2)                        | "Now let's loop in a grown-up" (guardian email) → "We emailed your grown-up!" (waiting for approval)                              | `68d097473a55`    |
+| A8  | `Splash and Onboarding - 03.png`                                          | 317×620  | PNG, alpha | Screen                             | "Choose what your child can explore": interest chips                                                                              | `b2e939cabb7d`    |
+| A9  | `Home page - 01.png`                                                      | 413×685  | PNG, alpha | Photo mockup (hand, cut out)       | Home: Creators row, "Lingo Lexi" video post, My Bubblr button, tab bar (Home, Explore, Search, Profile)                           | `a2254238a5eb`    |
+| A10 | `Home page - 02.png`                                                      | 837×670  | PNG, alpha | Device mockup (2 phones)           | Creator profile "Miss Albert" video grid; "Niko & Jay" profile details (Followers, Total videos, On Bubblr since, Content review) | `84c00e82c496`    |
+| A11 | `Home page - 03.png`                                                      | 524×670  | PNG, alpha | Screens (2)                        | Full-screen video posts (Betty Sora; Niko & Jay)                                                                                  | `40c03415226b`    |
+| A12 | `Explore page - 01.png`                                                   | 540×670  | PNG, alpha | Device mockup (tilted)             | Explore: "Bubbling spaces" (STEM Explorers joined, Art Buds join), Culture Quest post                                             | `cd3a1018dfd5`    |
+| A13 | `Explore page - 02.png`                                                   | 1006×650 | PNG, alpha | Screens (3)                        | Space pages: STEM Explorers, Culture Quest, Art Buds (banner, members, For you / Events)                                          | `8fa2fffb1229`    |
+| A14 | `Explore page - 03.png`                                                   | 705×650  | PNG, alpha | Screens (2)                        | STEM Explorers Events tab (rocket event); "Rocket Build Hour" live screen with a fixed reaction grid                              | `b08c805acf38`    |
+| A15 | `Profile.png`                                                             | 317×620  | PNG, alpha | Screen                             | Child profile "Destiny Popoola": counts and saved grid, tab bar                                                                   | `6540d2c0531b`    |
+| A16 | `Free mockup of female hand holding iPhone 14 Pro (Mockuuups Studio).jpg` | 469×617  | JPEG       | Photo mockup (template)            | Parental Control settings: screen-time limit, strict content filter, approve new spaces, Bubble Pattern Lock                      | `193b951621cc`    |
+| A17 | `Frame 2147239888.png`                                                    | 1114×740 | PNG        | Photo mockup · Showcase            | Hand holding a phone: video post with the fixed reaction grid                                                                     | `42f8fd9c62a7`    |
+| A18 | `Free iPhone 14 Pro on a Plane Mockup (Mockuuups Studio).jpg`             | 1094×720 | JPEG       | Photo mockup (template) · Showcase | Passenger on a plane; phone shows a list of spaces with Join buttons                                                              | `3cde7a396d82`    |
+
+The three file names "Hero and lifestyle photographs", "The challenge" and "Problem
+statement" appear to be the owner's own section labels and are used as strong placement
+hints.
+
+### 2. Recommended placement for the opening and all eight sections
+
+Every section keeps its original heading and copy. A section without a matching file keeps
+a labelled placeholder for the missing visual (listed in part 3); no stand-in is made.
+
+| Section                                    | Recommended images (in order)                                                                             | Why                                                                                                   |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Opening (title, description, meta)         | **A1** hero, full width                                                                                   | Named "Hero and lifestyle photographs"; matches the hero in the original screenshot (child on a sofa) |
+| Challenge / Solution (overview band)       | **A2** beside the Challenge copy                                                                          | Named "The challenge"; matches the single phone mockup second in the original screenshot              |
+| 01 Context                                 | **A6** splash and onboarding                                                                              | Introduces the product a child meets first                                                            |
+| 02 Research                                | **A3** with **A4** as a smaller companion; research board missing                                         | A3 is named "Problem statement"; both show the child-and-parent tension the section describes         |
+| 03 Strategy (bubbles, not feeds)           | **A12**, then **A13** (three spaces); bubble model diagram missing                                        | Spaces are the visible form of the bubble model                                                       |
+| 04 Two apps, one system                    | **A7** (loop in a grown-up) and **A16** (Parental Control); sitemap and flows missing                     | The guardian side: approval request and the guardian's controls                                       |
+| 05 Interaction                             | **A9** (home), **A11** (posts), **A14** (event, reaction grid)                                            | Posting and responding; A14 shows the fixed reactions the copy describes                              |
+| 06 Visual identity                         | **A8** and **A15** (colour, large type, rounded chips); **A5** lifestyle; logo and palette sheets missing | Screens that show the visual language most clearly                                                    |
+| 07 Design system                           | **A10** (two profiles built from shared components); component library and tokens missing                 | Shared primitives in use; the actual system sheets are not in the collection                          |
+| 08 Validation (Tested with both audiences) | **A17**; results kept, marked unverified                                                                  | Product in use in a real setting                                                                      |
+| Closing showcase (before Next project)     | **A18** full width                                                                                        | Matches the plane photo late in the original screenshot                                               |
+
+Every one of the 18 files is placed exactly once.
+
+### 3. Missing visuals
+
+| Missing visual                                                       | Section | Seen in the original?                                   |
+| -------------------------------------------------------------------- | ------- | ------------------------------------------------------- |
+| Research synthesis board / user quotes (grid of five research cards) | 02      | Yes (screenshot)                                        |
+| Bubble model diagram (post scoped to a circle)                       | 03      | Planned slot only                                       |
+| Sitemap                                                              | 04      | Planned slot only                                       |
+| User flows, kid app and guardian app                                 | 04      | Planned slot only                                       |
+| Post creation flow as three sequential screens                       | 05      | Planned slot; A9/A11 show posts but not the create flow |
+| Logo and wordmark (standalone)                                       | 06      | The wordmark appears only inside A6 and A9              |
+| Colour palette and type scale ("Aa" sheet)                           | 06      | Yes (screenshot)                                        |
+| Component library                                                    | 07      | Planned slot only                                       |
+| Design tokens sheet                                                  | 07      | Planned slot only                                       |
+| Feature cards with notes beside phone screens                        | 08      | Yes (screenshot)                                        |
+| Guardian dashboard screens (Approvals, Activity)                     | 04      | Described in copy; only A16 settings supplied           |
+
+### 4. Images that need higher-resolution versions
+
+The page is designed for screens up to about 1440px wide at 2× density, so a full-width
+image wants about 2400–2880px across; an image in a half-width column wants about
+1400px; a single phone at its natural size wants about 800px tall.
+
+| File                      | Supplied   | Planned use         | Needed (approx.)           | Priority |
+| ------------------------- | ---------- | ------------------- | -------------------------- | -------- |
+| A1 Hero and lifestyle     | 1094×720   | Full-width hero     | 2880 px wide               | **High** |
+| A18 Plane mockup          | 1094×720   | Full-width close    | 2880 px wide               | **High** |
+| A17 Frame 2147239888      | 1114×740   | Wide showcase       | 2400 px wide               | **High** |
+| A13 Explore page - 02     | 1006×650   | Wide, three screens | 2400 px wide               | **High** |
+| A4 Frame 1686552977       | 540×300    | Companion image     | 1200 px wide               | **High** |
+| A5 clean_bright           | 445×413    | Half column         | 1400 px wide               | **High** |
+| A8 Splash 03, A15 Profile | 317×620    | Single phone        | 2× export (634×1240) or 3× | **High** |
+| A16 Female hand           | 469×617    | Half column         | 2× export                  | Medium   |
+| A9 Home page - 01         | 413×685    | Half column         | 2× export                  | Medium   |
+| A6, A7, A11, A12, A14     | 473–705 px | Half column         | 2× export                  | Medium   |
+| A3 Problem statement      | 1094×720   | Half column         | 1400 px wide               | Medium   |
+| A2 The challenge          | 877×754    | Half column         | 1400 px wide               | Low      |
+| A10 Home page - 02        | 837×670    | Half column         | 2× export                  | Low      |
+
+The PNGs were exported from Figma at 1×; re-exporting the same frames at 2× (or 3×) from
+Figma fixes all of them in one step. The JPEG photos need their original files.
+
+### 5. Licensing and ownership confirmation
+
+| Item                                                                                              | Files                                | Question for the owner                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Lifestyle photographs                                                                             | A1, A3, A4, A5                       | Source and licence (own shoot, stock with licence, other). Not assumed to be AI-generated.             |
+| Mockuuups Studio templates (named in the file)                                                    | A16, A18                             | Mockuuups free-licence terms and any attribution requirement                                           |
+| Photo-based mockups with no source named                                                          | A17, A9, A2                          | Source of the base photograph or mockup template                                                       |
+| People inside the product screens (creator avatars, video stills, profile grid, onboarding child) | A6, A9, A10, A11, A12, A13, A15, A17 | Source and licence of these photos, and consent where a child's image is shown                         |
+| Real-looking email address `mrspopoolagrace@gmail.com`                                            | A7                                   | Is it real? If so, it should be blurred in a new export before publishing; the source file stays as is |
+| Named people: "Destiny Popoola", "Miss Albert", "Niko & Jay", "Betty Sora", "Lingo Lexi"          | A10, A11, A15, A9                    | Are these fictional personas?                                                                          |
+
+### 6. Differences between the screens and the written copy (to confirm, nothing changed)
+
+- **Product model.** The copy describes private, invite-only bubbles (family, class, best
+  friends) and the tabs Bubbles, Create, Me. The screens show public-facing creators,
+  joinable interest "spaces" with thousands of members (STEM Explorers 5k, Art Buds 75k),
+  video posts and the tabs Home, Explore, Search, Profile. The copy may describe an earlier
+  concept; the owner should say which version the case study tells.
+- **Age range.** Copy: 7 to 12. Parental Control screen (A16): "ages 8–12".
+- **A16 label.** Two toggles are labelled "Daily Screen time limit"; the second's
+  description concerns live events. Possibly a design-file slip; noted only.
+- **Wordmark.** The screens set the name in lower case, "bubblr"; the copy uses "Bubblr".
+
+### 7. Proposed visual sequence (for approval; not implemented)
+
+1. **Opening.** Oversized "Bubblr" heading, original short description, meta row
+   (disciplines; year, category and team hidden until confirmed). Below it, **A1** full
+   width.
+2. **Overview band.** Challenge, Solution, Outcome copy (outcome marked for confirmation);
+   **A2** beside the Challenge.
+3. **01 Context.** Text left, **A6** right.
+4. **02 Research.** **A3** wide, **A4** inset; the four research points as refined cards;
+   placeholder for the research board.
+5. **03 Strategy.** Text right, **A12** left; **A13** full width beneath.
+6. **04 Two apps, one system.** **A7** and **A16** side by side; the three structure
+   points; placeholders for sitemap and flows.
+7. **05 Interaction.** Three-image row: **A9**, **A11**, **A14**.
+8. **06 Visual identity.** **A8** and **A15** together, **A5** beside the four points;
+   placeholder for logo and palette sheets.
+9. **07 Design system.** **A10** with the copy; placeholder for the component library and
+   tokens.
+10. **08 Validation, "Tested with both audiences".** **A17** wide; results kept, visibly
+    marked unverified until confirmed.
+11. **Closing showcase.** **A18** full width, then Next project: MSC.
+
+Layouts alternate text-left / text-right, images keep their full frame and aspect ratio
+(no cropping of interface detail), and transparent device mockups sit directly on the dark
+background. A contact sheet of this sequence accompanies the review.
+
+## Next step
+
+The owner reviews parts 1–7 and answers the open questions (copy versus screens,
+ownership, higher-resolution exports, missing visuals). Only after approval of the sequence
+does implementation begin.
