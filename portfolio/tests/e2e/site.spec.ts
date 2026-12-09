@@ -118,6 +118,32 @@ test("case studies link to the next project in sequence", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Medicare Supply Chain (MSC)");
 });
 
+test("Bubblr case study tells all eight chapters with the original assets", async ({ page }) => {
+  await page.goto("/projects/bubblr");
+  const main = page.getByRole("main");
+  await expect(main.locator("h1")).toHaveText("Bubblr");
+  for (const title of [
+    "A social app that has to earn a parent's trust first",
+    "What kids want, what parents fear",
+    "Creators and spaces, chosen for their age",
+    "One app, two audiences",
+    "Reactions instead of free text",
+    "Playful, but never noisy",
+    "A foundation for what ships next",
+    "Tested with both audiences",
+  ]) {
+    await expect(main.getByRole("heading", { level: 2, name: title })).toBeVisible();
+  }
+  // Unverified test results are kept, and labelled as such.
+  await expect(main.getByRole("heading", { name: /Awaiting confirmation/ })).toBeVisible();
+  // Every image is one of the owner's files; no placeholder frames.
+  const images = main.locator("img");
+  await expect(images).toHaveCount(18);
+  for (const src of await images.evaluateAll((els) => els.map((e) => e.getAttribute("src"))))
+    expect(src).toMatch(/\/assets\/.*\.webp$/);
+  await expect(main.getByText("Image pending")).toHaveCount(0);
+});
+
 test("case-study pages show no unconfirmed category or year", async ({ page }) => {
   for (const [path, words] of [
     ["/projects/bubblr", ["Social", "2026"]],

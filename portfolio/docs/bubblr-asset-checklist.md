@@ -369,3 +369,61 @@ background. A contact sheet of this sequence accompanies the review.
 The owner reviews parts 1–7 and answers the open questions (copy versus screens,
 ownership, higher-resolution exports, missing visuals). Only after approval of the sequence
 does implementation begin.
+
+## Implementation (owner direction: the supplied screens are the final product)
+
+Implemented on `portfolio-redesign` as Bubblr's own layout
+(`app/components/case-study/bubblr/BubblrCaseStudy.tsx`, content in
+`app/content/case-studies/bubblr.ts`). The shared case-study components, the other case
+studies and the shared pages are unchanged; the case-study route only chooses the Bubblr
+view for `/projects/bubblr`.
+
+### Images
+
+- All 18 originals are used once each, as WebP copies at their own pixel size
+  (`scripts/bubblr_presentation.py`, output in `app/assets/images/bubblr-presentation/`). The
+  originals are untouched.
+- Final placement: opening A1 · overview A2 · 01 A6 · 02 A3, A4 · 03 A12 · 04 A7, A8, A16 ·
+  05 A9, A11, A14, A10 · 06 A15, A5 · 07 A13 · 08 A17 · closing A18. (A8 moved to 04 because
+  it is the grown-up's step; A10 moved to 05 because it shows the creator profiles.)
+- Missing visuals are omitted: no placeholder frames.
+- `splash-onboarding-2.webp` (presentation export only): the email address typed into the
+  guardian field is removed in both phones by filling the text with the field's own colour.
+- Images are never shown wider than their pixel width, so nothing is enlarged. On high-density
+  screens they still look softer than they would at 2×; the higher-resolution list above still
+  applies.
+- `Hero and lifestyle photographs.jpg` has a thin light strip along part of its top edge
+  (source file); visible at the top right of the opening image.
+
+### Age range
+
+8 to 12, taken from two final screens: Parental Control ("Hide anything not made for ages
+8–12") and the creator profile ("Content review: Approved for ages 8–12"). Replaces the
+earlier copy's 7 to 12.
+
+### Copy revised for the final product
+
+| Place              | Change                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Summary            | "bubbles instead of feeds" → "creators, interest-based spaces and live events made for them" (screens: Home creators, Explore spaces, live event)                                                                                                                                                                                                        |
+| Description        | Private-bubble sentence → creators reviewed for their age, spaces such as STEM Explorers and Art Buds, live events                                                                                                                                                                                                                                       |
+| Challenge          | Unchanged                                                                                                                                                                                                                                                                                                                                                |
+| Solution           | Bubble model, guardian approval of friend requests, pre-moderated replies → creators approved for 8–12, spaces, email approval at sign-up, interest choice, Parental Control behind a passcode, fixed reactions                                                                                                                                          |
+| 01 Context         | "7 to 12", "photos, drawings and small moments" → "8 to 12", videos from creators, spaces, live events; "a seven-year-old" → "a child". Rest verbatim                                                                                                                                                                                                    |
+| 02 Research        | Verbatim, including the four research points                                                                                                                                                                                                                                                                                                             |
+| 03 Strategy        | Title "Bubbles instead of feeds" → "Creators and spaces, chosen for their age"; text describes Home creators, Explore spaces (For you, Events), "Approved for ages 8–12", approval before joining a new space                                                                                                                                            |
+| 04 IA              | Title "Two apps, one system" → "One app, two audiences"; Bubbles/Create/Me → Home/Explore/Search/Profile; guardian app → grown-up steps in the same app (email approval, interest choice, Parental Control). Cards rewritten from the screens; "Shared primitives" card dropped (old components)                                                         |
+| 05 Interaction     | Title "Three taps to share, zero dead ends" → "Reactions instead of free text"; kept "comments are replaced by a fixed set of reactions… removes the free-text risk without removing the feeling of a response"; dropped the three-tap posting flow, pre-moderated replies and friend requests (not in the final screens); added creator profile details |
+| 06 Visual identity | Title kept. Text rewritten from the screens (rounded forms, dark interface, one gradient for primary actions, icon and banner per space, plain friendly copy). Dropped: per-bubble colour coding and "minimum 48px touch targets" (not verifiable from the screens)                                                                                      |
+| 07 Design system   | Verbatim                                                                                                                                                                                                                                                                                                                                                 |
+| 08 Validation      | Title kept. All original results kept verbatim under "Awaiting confirmation" (some describe the earlier bubble concept); "Verified findings" shows none until confirmed. The metrics row (3 taps, 7–12, 2 audiences, 1 design system) is not shown                                                                                                       |
+
+### Still open for the owner
+
+- Which validation results, if any, are verified for the final product (those mentioning
+  bubble colour and bubble creation describe the earlier concept).
+- Research point "Kids don't want followers…" sits beside creator profiles that show follower
+  counts; kept verbatim as research.
+- Ownership and licensing questions above (photos, Mockuuups templates, people in screens).
+- Higher-resolution exports.
+- Team, year and category (still hidden).

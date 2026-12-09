@@ -80,6 +80,17 @@ approval.
   the left, the original text on the right, with See more / See less for the rest).
 - The full revised plan is in `portfolio/docs/phase-2-plan.md`.
 
+## Phase 3: Bubblr (owner direction)
+
+- The owner's screens in `portfolio/app/assets/images/bubblr/` are the final product and the
+  authority for features and navigation (creators, spaces, Home / Explore / Search / Profile,
+  video and reactions, parental control). Never edit those originals; web copies come from
+  `portfolio/scripts/bubblr_presentation.py` (the guardian email is removed in the copy).
+- Bubblr has its own layout (`app/components/case-study/bubblr/`); other case studies keep
+  the shared one. Age range 8–12 (from the screens). Missing visuals are omitted, never
+  replaced by placeholders. Unverified test results stay under "Awaiting confirmation".
+- Copy changes and open questions: `portfolio/docs/bubblr-asset-checklist.md`.
+
 ## Content and assets
 
 - Project data lives only in `portfolio/app/content/projects.ts`.

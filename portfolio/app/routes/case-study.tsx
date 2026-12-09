@@ -1,4 +1,5 @@
 import { Navigate } from "react-router";
+import { BubblrCaseStudy } from "~/components/case-study/bubblr/BubblrCaseStudy";
 import { CaseStudyView } from "~/components/case-study/CaseStudyView";
 import { NotFoundContent } from "~/components/layout/NotFoundContent";
 import { NextProject } from "~/components/project/NextProject";
@@ -34,7 +35,12 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
 
   return (
     <>
-      <CaseStudyView study={study} title={project.title} />
+      {/* Bubblr has its own editorial layout; the other case studies use the shared one. */}
+      {study.slug === "bubblr" ? (
+        <BubblrCaseStudy title={project.title} />
+      ) : (
+        <CaseStudyView study={study} title={project.title} />
+      )}
       <NextProject currentSlug={project.slug} />
     </>
   );
