@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { NavLink, useLocation } from "react-router";
+import { BrandLockup } from "~/components/brand/BrandLockup";
 import { cn } from "~/lib/cn";
 import { Container } from "./Container";
 import { primaryNav } from "./navigation";
@@ -39,13 +40,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <Container size="wide" className="flex h-(--header-height) items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center"
-          aria-label="BOW — Bolatito Oyeyemi Winjobi, home"
-        >
-          <img src="/brand/bow-logo.svg" alt="" width={866} height={274} className="h-7 w-auto" />
-        </Link>
+        <BrandLockup className="min-w-0" />
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-10 text-small">

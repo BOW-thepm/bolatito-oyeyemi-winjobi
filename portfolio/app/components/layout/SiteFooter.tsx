@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { FooterLogo } from "~/components/brand/BrandLockup";
 import { profile } from "~/content/profile";
 import { TextLink } from "~/components/ui/TextLink";
 import { Container } from "./Container";
@@ -8,14 +9,11 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line">
-      <Container size="wide" className="py-section">
+      <Container size="wide" className="pt-section pb-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <Link to="/" className="inline-block font-display text-h1 text-fg">
-              {profile.shortName}
-              <span className="text-brand">.</span>
-            </Link>
-            <p className="mt-6 max-w-sm text-body text-fg-muted">{profile.summary}</p>
+            <FooterLogo />
+            <p className="mt-8 max-w-sm text-body text-fg-muted">{profile.summary}</p>
           </div>
 
           <nav aria-label="Footer" className="md:col-span-2">
