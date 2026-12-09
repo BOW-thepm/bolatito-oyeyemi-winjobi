@@ -3,6 +3,7 @@ import {
   caseStudies,
   caseStudySequence,
   comingSoon,
+  displayMeta,
   getNextCaseStudy,
   getProject,
   projectAnchor,
@@ -36,12 +37,20 @@ describe("project content", () => {
   });
 
   it("keeps the confirmed coming-soon categories and years", () => {
-    expect(comingSoon.map(({ title, category, year }) => [title, category, year])).toEqual([
+    expect(comingSoon.map((p) => [p.title, p.meta.category, p.meta.year])).toEqual([
       ["Todo++", "Product Design / Hardware", "2024"],
       ["JeanGenie", "Fashion / Ecommerce", "2024"],
       ["Feetz", "E-commerce", "2025"],
       ["RefuCare", "Healthcare", "2024"],
     ]);
+  });
+
+  it("never displays case-study category or year until the owner confirms them", () => {
+    for (const p of caseStudies) {
+      expect(p.meta.status).toBe("unconfirmed");
+      expect(displayMeta(p)).toBeNull();
+    }
+    for (const p of comingSoon) expect(displayMeta(p)).not.toBeNull();
   });
 
   it("cycles next-project links Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr", () => {

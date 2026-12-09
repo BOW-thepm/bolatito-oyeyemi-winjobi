@@ -13,5 +13,7 @@ describe("NextProject", () => {
     const link = nav.querySelector("a");
     expect(link).toHaveAttribute("href", "/projects/msc");
     expect(link).toHaveTextContent("Medicare Supply Chain (MSC)");
+    // MSC's year is unconfirmed, so no year is shown.
+    expect(link).not.toHaveTextContent(/\d{4}/);
   });
 });

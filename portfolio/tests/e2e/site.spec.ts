@@ -58,6 +58,20 @@ test("case studies link to the next project in sequence", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Medicare Supply Chain (MSC)");
 });
 
+test("case-study pages show no unconfirmed category or year", async ({ page }) => {
+  for (const [path, words] of [
+    ["/projects/bubblr", ["Social", "2026"]],
+    ["/projects/paydayhub", ["Fintech", "2025"]],
+    ["/projects/cosmic-defender", ["Web Game", "2026"]],
+    ["/projects/msc", ["E-commerce", "2025"]],
+  ] as const) {
+    await page.goto(path);
+    const main = page.getByRole("main");
+    // Footer copyright year is outside <main>, so it can't cause a false failure.
+    for (const word of words) await expect(main).not.toContainText(word);
+  }
+});
+
 test("skip link moves focus to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

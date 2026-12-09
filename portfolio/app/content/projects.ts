@@ -6,72 +6,97 @@
  * case-study content, so none can be added by accident.
  */
 
-interface ProjectBase {
-  slug: string;
-  title: string;
+/** Category and year, once the owner has confirmed them. Only these are ever displayed. */
+export interface ConfirmedMeta {
+  status: "confirmed";
   category: string;
   year: string;
 }
 
-export interface CaseStudyProject extends ProjectBase {
-  status: "case-study";
+/**
+ * Proposed values awaiting the owner's confirmation. They are kept here so they can be
+ * confirmed by changing `status`, but the field names differ on purpose: nothing that
+ * renders `category` or `year` can show them by accident. Use `displayMeta()`.
+ */
+export interface UnconfirmedMeta {
+  status: "unconfirmed";
+  proposedCategory: string;
+  proposedYear: string;
 }
 
+export type ProjectMeta = ConfirmedMeta | UnconfirmedMeta;
+
+interface ProjectBase {
+  slug: string;
+  title: string;
+}
+
+export interface CaseStudyProject extends ProjectBase {
+  status: "case-study";
+  meta: ProjectMeta;
+}
+
+/** Coming-soon details were confirmed by the owner, so their type only accepts confirmed meta. */
 export interface ComingSoonProject extends ProjectBase {
   status: "coming-soon";
+  meta: ConfirmedMeta;
 }
 
 export type Project = CaseStudyProject | ComingSoonProject;
 
 /**
  * Carousel order: the four case studies first, then the four upcoming projects.
- * Case-study categories and years come from the legacy data and the supplied references;
- * they are still to be confirmed before launch (see the Phase 1 report).
+ * Case-study categories and years are proposals from the legacy data and references and are
+ * NOT confirmed by the owner: they stay "unconfirmed" (and hidden) until she confirms them.
  */
 export const projects: readonly Project[] = [
-  { slug: "bubblr", title: "Bubblr", category: "Social", year: "2026", status: "case-study" },
+  {
+    slug: "bubblr",
+    title: "Bubblr",
+    status: "case-study",
+    meta: { status: "unconfirmed", proposedCategory: "Social", proposedYear: "2026" },
+  },
   {
     slug: "paydayhub",
     title: "PaydayHub",
-    category: "Fintech",
-    year: "2025",
     status: "case-study",
+    meta: { status: "unconfirmed", proposedCategory: "Fintech", proposedYear: "2025" },
   },
   {
     slug: "cosmic-defender",
     title: "Cosmic Defender",
-    category: "Web Game",
-    year: "2026",
     status: "case-study",
+    meta: { status: "unconfirmed", proposedCategory: "Web Game", proposedYear: "2026" },
   },
   {
     slug: "msc",
     title: "Medicare Supply Chain (MSC)",
-    category: "E-commerce",
-    year: "2025",
     status: "case-study",
+    meta: { status: "unconfirmed", proposedCategory: "E-commerce", proposedYear: "2025" },
   },
   {
     slug: "todo-plus-plus",
     title: "Todo++",
-    category: "Product Design / Hardware",
-    year: "2024",
     status: "coming-soon",
+    meta: { status: "confirmed", category: "Product Design / Hardware", year: "2024" },
   },
   {
     slug: "jeangenie",
     title: "JeanGenie",
-    category: "Fashion / Ecommerce",
-    year: "2024",
     status: "coming-soon",
+    meta: { status: "confirmed", category: "Fashion / Ecommerce", year: "2024" },
   },
-  { slug: "feetz", title: "Feetz", category: "E-commerce", year: "2025", status: "coming-soon" },
+  {
+    slug: "feetz",
+    title: "Feetz",
+    status: "coming-soon",
+    meta: { status: "confirmed", category: "E-commerce", year: "2025" },
+  },
   {
     slug: "refucare",
     title: "RefuCare",
-    category: "Healthcare",
-    year: "2024",
     status: "coming-soon",
+    meta: { status: "confirmed", category: "Healthcare", year: "2024" },
   },
 ];
 
@@ -98,3 +123,10 @@ export function getNextCaseStudy(slug: string): CaseStudyProject {
 
 /** Element id used to bring a project into view on /projects (used by legacy redirects). */
 export const projectAnchor = (slug: string) => `project-${slug}`;
+
+/** Category and year to display, or null while they are unconfirmed (then show nothing). */
+export function displayMeta(project: Project): { category: string; year: string } | null {
+  return project.meta.status === "confirmed"
+    ? { category: project.meta.category, year: project.meta.year }
+    : null;
+}

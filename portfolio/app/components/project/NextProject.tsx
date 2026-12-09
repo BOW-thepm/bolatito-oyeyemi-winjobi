@@ -1,11 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { Container } from "~/components/layout/Container";
-import { getNextCaseStudy } from "~/content/projects";
+import { displayMeta, getNextCaseStudy } from "~/content/projects";
 
 /** Large "Next project" link closing every case study, following the approved sequence. */
 export function NextProject({ currentSlug }: { currentSlug: string }) {
   const next = getNextCaseStudy(currentSlug);
+  const meta = displayMeta(next);
   return (
     <nav aria-label="Next project" className="border-t border-line">
       <Container className="py-section">
@@ -21,7 +22,7 @@ export function NextProject({ currentSlug }: { currentSlug: string }) {
               className="size-[0.7em] transition-transform duration-(--duration-base) ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </span>
-          <span className="pb-2 text-small text-fg-subtle">{next.year}</span>
+          {meta && <span className="pb-2 text-small text-fg-subtle">{meta.year}</span>}
         </Link>
       </Container>
     </nav>

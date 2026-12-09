@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router";
 import { Container } from "~/components/layout/Container";
 import { NotFoundContent } from "~/components/layout/NotFoundContent";
 import { NextProject } from "~/components/project/NextProject";
-import { getProject, projectAnchor } from "~/content/projects";
+import { displayMeta, getProject, projectAnchor } from "~/content/projects";
 import { pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/case-study";
 
@@ -25,6 +25,8 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
     return <Navigate to={`/projects#${projectAnchor(project.slug)}`} replace />;
   }
 
+  const meta = displayMeta(project);
+
   // Phase 1 shell. The case-study visual system is presented in Phase 2; Bubblr is built in Phase 3.
   return (
     <>
@@ -38,10 +40,12 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
         </Link>
       </Container>
       <Container className="pt-16 pb-section">
-        <p className="text-eyebrow">
-          {project.year} · {project.category}
-        </p>
-        <h1 className="mt-5 text-h1">{project.title}</h1>
+        {meta && (
+          <p className="mb-5 text-eyebrow">
+            {meta.year} · {meta.category}
+          </p>
+        )}
+        <h1 className="text-h1">{project.title}</h1>
       </Container>
       <NextProject currentSlug={project.slug} />
     </>
