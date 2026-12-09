@@ -1,6 +1,12 @@
 # Homepage experience proposal
 
-**Status:** for the owner's review. Nothing in this document is built yet.
+**Status:** for the owner's review. Nothing in this document is built yet, except the hero
+correction.
+
+**Owner corrections:** the hero shows genuine product screens instead of a portrait, and
+Selected work uses the React Bits `FlexCarousel` (see `phase-2-plan.md`). Where this
+document describes the hero portrait or the earlier expanding-panel carousel, those
+corrections apply instead.
 
 **Principle:** the portfolio demonstrates product design through the quality of its own
 experience. Every interaction must do one of four jobs: orient, give feedback, reveal
@@ -67,7 +73,7 @@ moves sideways. Every effect responds to the visitor's scroll and never takes co
   - It's a small, immediate demonstration that this interface listens.
   - On touch screens, the same weight passes through the word once, as an entrance,
     instead of following a pointer that isn't there.
-- **Entrance.** As the door opens, the lines rise in sequence. The portrait opens from the
+- **Entrance.** As the door opens, the lines rise in sequence. The product screens open from the
   centre line (the door reveal) and the figures count up from zero to the values on your
   old site.
 - **Invitation.** The "Scroll" cue is the start of the flight path. A slow pulse of light

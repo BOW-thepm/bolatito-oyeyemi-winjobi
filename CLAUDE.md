@@ -53,6 +53,12 @@ approval.
   Hero, About, Skills & expertise, Toolkit, Selected work, Testimonials, FAQ, Contact.
   Keep its wording; only minor adjustments (noted in `portfolio/app/content/home.ts`).
 - Keep the former hero concept: oversized "Product / functional designer".
+- **No personal portrait in the hero.** BOW's work is the focus: the hero visual uses only
+  genuine project screens (currently the MSC exports).
+- **Selected work uses the React Bits `FlexCarousel` (JS + CSS, `ogl`) exactly as supplied
+  by the owner**, not a recreation. It keeps the liquid-glass bending, card movement, drag,
+  click-to-focus, captions and counter, with a non-WebGL fallback, keyboard and
+  screen-reader access, reduced-motion support and no rendering while off screen.
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
 - Smart cursor: fine pointers only, never replaces the native cursor.
 - Footer: no About link. The header keeps About.
