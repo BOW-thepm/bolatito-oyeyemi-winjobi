@@ -29,6 +29,22 @@ owner approves the replacement.
 Do not start a phase, or skip an approval checkpoint, without the owner's explicit
 approval.
 
+## Phase 2 requirements: header and footer branding
+
+- **Header:** the real BOW logo (`portfolio/public/brand/bow-logo.svg`, same file as the
+  legacy `public/bow-logo.svg`) with the full name "Bolatito Oyeyemi Winjobi" **beside** it,
+  not underneath, as one cohesive lockup. Balanced proportions, alignment and spacing. The
+  name must be legible without overwhelming the navigation. Adapt the spacing on mobile but
+  keep the identity. Never replace the logo with typed text.
+- **Footer:** remove the plain-text "BOW." and use the real logo, prominent and large, with
+  original proportions and colours and generous whitespace. Never stretch, distort or
+  recreate it with text. Keep the footer's information hierarchy balanced around it.
+- **Consistency:** the same header and footer on Home, Projects, About, Contact and every
+  case study.
+- **Asset note:** the logo is a vector trace of `public/bow-logo.png` (1732×548). Both files
+  show stepped edges at large sizes. Ask the owner for a clean source file before showing
+  the footer logo larger than about 100px tall.
+
 ## Content and assets
 
 - Project data lives only in `portfolio/app/content/projects.ts`.
