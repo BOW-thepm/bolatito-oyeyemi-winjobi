@@ -47,6 +47,38 @@ test("unknown paths serve the 404 page", async ({ page }) => {
 test("coming-soon slugs redirect to their card on /projects", async ({ page }) => {
   await page.goto("/projects/feetz");
   await expect(page).toHaveURL(/\/projects#project-feetz$/);
+  // The carousel turns Feetz to the front.
+  await expect(page.locator("[aria-live]").filter({ hasText: /of 8/ })).toHaveText(
+    "Feetz, coming soon, 7 of 8",
+  );
+});
+
+test.describe("projects carousel", () => {
+  test("shows all eight projects and only links case studies", async ({ page }) => {
+    await page.goto("/projects");
+    const items = page.locator('li[aria-roledescription="slide"]');
+    await expect(items).toHaveCount(8);
+    for (const slug of ["todo-plus-plus", "jeangenie", "feetz", "refucare"]) {
+      await expect(page.locator(`#project-${slug} a`)).toHaveCount(0);
+    }
+    for (const slug of ["bubblr", "paydayhub", "cosmic-defender", "msc"]) {
+      await expect(page.locator(`#project-${slug} a`)).toHaveAttribute("href", `/projects/${slug}`);
+    }
+  });
+
+  test("turns with buttons and keys, and opens the front case study", async ({ page }) => {
+    await page.goto("/projects");
+    const live = page.locator("[aria-live]").filter({ hasText: /of 8/ });
+    await expect(live).toHaveText("Bubblr, 1 of 8");
+    const next = page.getByRole("button", { name: "Next project" });
+    await next.click();
+    await expect(live).toHaveText("PaydayHub, 2 of 8");
+    await next.press("ArrowRight");
+    await expect(live).toHaveText("Cosmic Defender, 3 of 8");
+    await page.waitForTimeout(1000); // let the ring finish turning
+    await page.locator("#project-cosmic-defender a").click();
+    await expect(page).toHaveURL(/\/projects\/cosmic-defender$/);
+  });
 });
 
 test("case studies link to the next project in sequence", async ({ page }) => {
