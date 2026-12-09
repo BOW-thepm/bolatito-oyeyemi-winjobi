@@ -6,14 +6,13 @@ import { hero } from "~/content/home";
 import { profile } from "~/content/profile";
 import { cn } from "~/lib/cn";
 import { buttonStyles } from "~/components/ui/Button";
-import { HeroShowcase } from "./HeroShowcase";
 
 const delay = (s: number) => ({ "--rise-delay": `${s}s` }) as CSSProperties;
 
 /**
  * The former portfolio's hero concept, kept: oversized "Product / functional designer"
  * with strong scale contrast, the supporting line, two actions and the figures row.
- * No personal portrait (owner's decision): BOW's work is the visual.
+ * Typography only (owner's decision): no portrait and no project collage.
  */
 export function Hero() {
   return (
@@ -41,29 +40,23 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Title and work showcase */}
-        <div className="relative grid flex-1 items-center gap-12 py-12 lg:grid-cols-12 lg:gap-6 lg:py-6">
-          <h1
-            id="hero-title"
-            className="relative z-10 font-display leading-[0.9] tracking-[-0.045em] lg:col-span-7"
-          >
+        {/* Title: typography only, as in the former portfolio */}
+        <div className="flex flex-1 items-center py-14 lg:py-10">
+          <h1 id="hero-title" className="w-full font-display tracking-[-0.045em]">
             <span className="sr-only">{profile.name}, </span>
             <span
-              className="rise block text-[clamp(4.25rem,12.5vw,12rem)] font-semibold text-fg"
+              className="rise block text-[clamp(4.5rem,15vw,13.5rem)] leading-[0.88] font-bold text-fg"
               style={delay(0.05)}
             >
               {hero.title.lead}
             </span>
             <span
-              className="rise mt-2 block max-w-[11ch] font-sans text-[clamp(2.5rem,6.6vw,6.5rem)] leading-[0.95] font-light tracking-[-0.04em] text-fg-muted italic lg:ml-[12%]"
+              className="rise mt-3 block font-sans text-[clamp(2.75rem,8.2vw,8.25rem)] leading-[0.95] font-light tracking-[-0.04em] text-fg-muted italic"
               style={delay(0.18)}
             >
               {hero.title.trail}
             </span>
           </h1>
-          <div className="lg:col-span-5">
-            <HeroShowcase />
-          </div>
         </div>
 
         {/* Description and actions */}
