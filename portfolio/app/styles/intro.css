@@ -1,0 +1,192 @@
+/*
+ * Splash screen (see components/brand/Intro.tsx). Hidden unless <html> has the `intro`
+ * class, which the head script sets once per session and removes after 2.5s.
+ *
+ * Timeline: bow 0–0.5s · wordmark 0.35–1s · arrow released 1–1.4s · logo out 1.4–1.7s ·
+ * doors open along the arrow's line 1.5–2.3s.
+ */
+.intro-overlay {
+  display: none;
+}
+
+html.intro {
+  overflow: hidden;
+}
+
+html.intro .intro-overlay {
+  /* Logo size, and where its arrow sits: 35% across and 48.2% down the logo. */
+  --w: min(62vw, 26rem);
+  --h: calc(var(--w) * 274 / 866);
+  --line: calc(50% - var(--h) * 0.018);
+  --tip: calc(50vw - var(--w) * 0.15);
+
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.intro-door {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--color-canvas);
+  animation: 0.8s var(--ease-in-out) 1.5s both;
+}
+/* The released arrow's light stays on both door edges as they part. */
+.intro-door--top {
+  top: 0;
+
+  height: var(--line);
+  animation-name: intro-door-up;
+}
+.intro-door--bottom {
+  top: var(--line);
+
+  bottom: 0;
+  animation-name: intro-door-down;
+}
+
+.intro-door::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--color-brand);
+  box-shadow: 0 0 16px 1px rgb(160 108 224 / 0.6);
+  opacity: 0;
+  animation: intro-edge 0.15s linear 1.45s both;
+}
+.intro-door--top::after {
+  bottom: 0;
+}
+.intro-door--bottom::after {
+  top: 0;
+}
+@keyframes intro-edge {
+  to {
+    opacity: 1;
+  }
+}
+
+.intro-beam {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--line);
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-brand) 12%,
+    var(--color-accent) 50%,
+    var(--color-brand) 88%,
+    transparent
+  );
+  box-shadow: 0 0 18px 2px rgb(160 108 224 / 0.55);
+  transform-origin: var(--tip) 50%;
+  animation: intro-beam 0.6s var(--ease-out) 1s both;
+}
+
+.intro-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 866 / 274;
+  translate: -50% -50%;
+  animation: intro-logo-out 0.35s ease-in 1.4s both;
+}
+.intro-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.intro-bow {
+  clip-path: inset(0 65% 0 0);
+  animation: intro-bow 0.6s var(--ease-out) both;
+}
+.intro-word {
+  animation: intro-word 0.65s var(--ease-out) 0.35s both;
+}
+
+@keyframes intro-bow {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+    filter: blur(6px);
+  }
+}
+@keyframes intro-word {
+  from {
+    clip-path: inset(0 100% 0 35%);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 35%);
+  }
+}
+@keyframes intro-beam {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes intro-logo-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+@keyframes intro-door-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes intro-door-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Reduced motion: the logo is shown still for a moment, then the site appears. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay *,
+  .intro-overlay *::after {
+    animation: none !important;
+  }
+  .intro-door::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--color-brand);
+    box-shadow: 0 0 16px 1px rgb(160 108 224 / 0.6);
+    opacity: 0;
+    animation: intro-edge 0.15s linear 1.45s both;
+  }
+  .intro-door--top::after {
+    bottom: 0;
+  }
+  .intro-door--bottom::after {
+    top: 0;
+  }
+  @keyframes intro-edge {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .intro-beam {
+    display: none;
+  }
+}

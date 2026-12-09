@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { SkipLink } from "./SkipLink";
+import { SmartCursor } from "~/components/ui/SmartCursor";
 
 /**
  * Page frame shared by every route. After client-side navigation it moves focus to the
@@ -27,6 +28,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <SmartCursor />
     </>
   );
 }
