@@ -3,7 +3,8 @@ import { FooterLogo } from "~/components/brand/BrandLockup";
 import { profile } from "~/content/profile";
 import { TextLink } from "~/components/ui/TextLink";
 import { Container } from "./Container";
-import { primaryNav } from "./navigation";
+import { footerNav } from "./navigation";
+import { ArrowUp } from "lucide-react";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -19,12 +20,7 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="md:col-span-2">
             <h2 className="font-sans text-eyebrow">Navigate</h2>
             <ul className="mt-5 space-y-3 text-small">
-              <li>
-                <Link to="/" className="text-fg-muted transition-colors hover:text-fg">
-                  Home
-                </Link>
-              </li>
-              {primaryNav.map((item) => (
+              {footerNav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="text-fg-muted transition-colors hover:text-fg">
                     {item.label}
@@ -60,7 +56,18 @@ export function SiteFooter() {
           <p>
             © {year} {profile.name}
           </p>
-          <p>Designed and built with care</p>
+          <a
+            href="#main"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0 });
+              document.getElementById("main")?.focus({ preventScroll: true });
+            }}
+            className="inline-flex items-center gap-2 tracking-[0.2em] uppercase transition-colors hover:text-fg"
+          >
+            Back to top
+            <ArrowUp aria-hidden className="size-3.5" />
+          </a>
         </div>
       </Container>
     </footer>
