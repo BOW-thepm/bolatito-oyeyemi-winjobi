@@ -39,8 +39,9 @@ approval.
   not underneath, as one cohesive lockup. Balanced proportions, alignment and spacing. The
   name must be legible without overwhelming the navigation. Adapt the spacing on mobile but
   keep the identity. Never replace the logo with typed text.
-- **Footer:** remove the plain-text "BOW." and use the real logo, prominent and large, with
-  original proportions and colours and generous whitespace. Never stretch, distort or
+- **Footer:** remove the plain-text "BOW." and use the real logo with original proportions
+  and colours and generous whitespace. Owner revision: a moderate signature size (40px
+  tall, 48px from md), not the dominant element of the footer. Never stretch, distort or
   recreate it with text. Keep the footer's information hierarchy balanced around it.
 - **Consistency:** the same header and footer on Home, Projects, About, Contact and every
   case study.

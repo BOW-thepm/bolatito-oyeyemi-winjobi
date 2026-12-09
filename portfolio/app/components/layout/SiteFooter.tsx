@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <FooterLogo />
-            <p className="mt-8 max-w-sm text-body text-fg-muted">{profile.summary}</p>
+            <p className="mt-6 max-w-sm text-body text-fg-muted">{profile.summary}</p>
           </div>
 
           <nav aria-label="Footer" className="md:col-span-2">

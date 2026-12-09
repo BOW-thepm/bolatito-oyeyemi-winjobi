@@ -445,3 +445,43 @@ re-encoding (the built file is byte-identical):
 - **Case-study opening:** directly under the "Bubblr" title, whole, at no more than its
   pixel width. `Hero and lifestyle photographs.jpg` moves to the overview, so all 18
   original assets are still used.
+
+## Comparison with the original case study (owner's Image 3)
+
+The owner named the original Bubblr page (a 288 × 2000 px screenshot) as the single source
+of truth for copy, sequence and image placement. Its **layout, sequence and images can be
+read; its text cannot** (body text is about 3 px tall). No readable copy of that page exists
+in the repository or its history: the legacy `src/data/projects.ts` copy, used so far, is a
+different, earlier text.
+
+### Original sequence, as visible in Image 3
+
+| #   | Original section (label as far as visible) | Content visible                                                                                                              | Original image                                              | Current page                                                                             |
+| --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1   | Opening: "bubblr" (lower case)             | About 5 lines of description, a white pill button, a small link at the right                                                 | `Hero and lifestyle photographs.jpg`                        | "Bubblr" title, revised summary, approved artwork; lifestyle photo moved to the overview |
+| 2   | Details row                                | 4 label/value pairs                                                                                                          | —                                                           | 3 facts (Platform, Audience, Disciplines); values differ                                 |
+| 3   | The challenge                              | 2 lines of text                                                                                                              | `The challenge.jpg` (shown on a dark panel)                 | Challenge text from legacy copy, image on its white background                           |
+| 4   | Problem statement (probable)               | About 4 lines of text                                                                                                        | `Problem statement.jpg`                                     | Image used in 02 Research; no problem-statement section                                  |
+| 5   | Research (probable)                        | About 4 lines of text, then **5 cards** (2 × 2 and one wide), each a title and about 4 bullet points                         | —                                                           | 4 one-line research points from legacy copy; the 5 cards are missing                     |
+| 6   | Visual identity / typography and colour    | A sub-heading, an **"Aa" type specimen** card (font name, weights), a text card, **9 colour swatches** with names, a caption | — (built in the page, not an image)                         | Missing                                                                                  |
+| 7   | Splash and onboarding (probable)           | 2 lines of text; image on a panel with a small tag                                                                           | `Splash and Onboarding - 1.png`                             | Image used in 01 Context                                                                 |
+| 8   | Home page (probable)                       | 3 lines of text; image on a panel with a tag                                                                                 | `Home page - 01.png`                                        | Image used in 05 Interaction                                                             |
+| 9   | —                                          | Full-width photo                                                                                                             | Plane mockup                                                | Used as the closing image                                                                |
+| 10  | Explore page (probable)                    | 3 lines of text; image on a panel with a tag                                                                                 | `Explore page - 01.png`                                     | Image used in 03 Strategy                                                                |
+| 11  | —                                          | Full-width photo                                                                                                             | `Frame 2147239888.png`                                      | Used in 08 Validation                                                                    |
+| 12  | Profile (probable)                         | 2 lines of text; screen on a panel (left) beside **two headed text blocks** (right)                                          | `Profile.png`                                               | Image used in 06 Visual identity; the two text blocks are missing                        |
+| 13  | Parental control (probable)                | A heading and text with a photo (left); parental-control mockup on a panel (right)                                           | `Frame 1686552977.png`, female-hand Parental Control mockup | Photo used in 02 Research, mockup in 04                                                  |
+| 14  | Closing statement / outcome (probable)     | A 2-line statement mentioning ages 8–12, a card with **4 icon features** (title and 2 lines each), a photo                   | `clean_bright_image_865x750 1.jpg`                          | Photo used in 06; statement and 4 features missing                                       |
+| 15  | Next project: MSC                          | —                                                                                                                            | —                                                           | Present                                                                                  |
+
+Not in the original page: `Explore page - 02/03`, `Home page - 02/03`, `Splash and Onboarding -
+02/03` (supplied later), the eight numbered chapters and their legacy copy (Context, Research,
+Strategy, IA, Interaction, Visual identity, Design system, Validation) and the "Tested with
+both audiences" section.
+
+### Blocker
+
+The original wording of sections 1–14 (titles, paragraphs, card text, swatch names and
+values, feature names) is needed to reproduce the content faithfully. It cannot be read
+from the screenshot and must not be guessed. Needed from the owner: the text itself, a
+full-resolution screenshot, or a link to the original page.

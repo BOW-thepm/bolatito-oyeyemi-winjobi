@@ -33,8 +33,8 @@ export function BrandLockup({ className }: { className?: string }) {
 }
 
 /**
- * Footer logo: the same file at display size. Capped at 96px tall because the supplied SVG is
- * a trace of a raster logo and its stepped edges become visible above roughly 100px.
+ * Footer logo: the same file, original proportions, at a moderate signature size (40px tall,
+ * 48px from md) so it balances the footer rather than dominating it (owner's direction).
  */
 export function FooterLogo() {
   return (
@@ -45,7 +45,7 @@ export function FooterLogo() {
         width={LOGO_WIDTH}
         height={LOGO_HEIGHT}
         loading="lazy"
-        className="aspect-[866/274] h-20 w-auto max-w-none md:h-24"
+        className="aspect-[866/274] h-10 w-auto max-w-none md:h-12"
       />
     </Link>
   );
