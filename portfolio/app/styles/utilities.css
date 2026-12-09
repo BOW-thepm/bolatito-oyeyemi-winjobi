@@ -1,0 +1,19 @@
+/* Reusable typographic and layout utilities built only from tokens. */
+
+@utility text-eyebrow {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--text-caption--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+
+@utility page-x {
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
