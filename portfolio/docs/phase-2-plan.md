@@ -2,36 +2,27 @@
 
 ## Corrections from the owner (latest; these override anything below)
 
-1. **Hero: no personal portrait.** BOW is the focus, not the individual. The oversized
-   "Product / functional designer" typography stays. The visual is a layered composition of
-   genuine product screens: the MSC admin dashboard, desktop marketplace and H5 mobile app.
-   These are crops of the owner's exports, with nothing redrawn. They tilt gently towards
-   the pointer and open with the splash's door reveal. Screens from other projects will be
-   added once their visuals are confirmed as genuine.
-2. **Selected work: the React Bits `FlexCarousel`, exactly as supplied.**
-   - **Integration:** the owner's JS + CSS files are used as they are, with `ogl`
-     installed (done: `ogl` 1.0.11).
-   - **Kept from the component:** liquid-glass bending, card movement, drag,
-     click-to-focus, captions and counter.
-   - **Visuals:** real project visuals only, never the default Unsplash samples. MSC has
-     genuine exports. The other projects use their typography covers, rendered as images,
-     until the owner confirms more.
-   - **Styling:** themed to BOW's dark surfaces and purple accent, and responsive.
-   - **Around the component:** reduced motion means a still presentation with no bending.
-     Keyboard (←/→) and screen readers get a real list of project links. Without WebGL,
-     the existing accessible carousel is shown instead. The canvas stops rendering while
-     off screen, and images load lazily.
-   - **Replaces:** the expanding-panel carousel currently on the homepage, which stays only
-     as the non-WebGL fallback.
-   - **Blocked:** the component file did not arrive with the owner's message, and the React
-     Bits site is not reachable from this build environment. Waiting for the owner to send
-     it again.
-3. **Principle:** BOW is its own creative world. The homepage should demonstrate product
-   design through its transitions, hierarchy, interactions and responsiveness (see
-   `experience-proposal.md`).
+"Homepage Refinements — Approved Design Direction" (implemented, awaiting review):
 
-Review checkpoint: the updated hero and the exact carousel integration are shown to the
-owner before any other page is changed.
+1. **Hero:** the original typographic design. No portrait and no project collage.
+2. **Header:** logo lockup, Projects and Contact. About is no longer in the header.
+3. **About:** the owner's editorial reference, without a portrait. A large headline, then
+   a numbered About / Education list with dividers on the left (a vertical tab list) and
+   the original text on the right, in full.
+4. **Selected work:** the official React Bits `FlexCarousel` (JS + CSS, `ogl`), source
+   unmodified, with the owner's exact configuration. Order: Bubblr, PaydayHub, Cosmic
+   Defender, MSC, then Todo++, JeanGenie, Feetz, RefuCare (Coming soon).
+   - Case studies: centred card enlarges on click or Enter; "View case study" opens it.
+   - Coming soon: centred and labelled, but never enlarged and never a link.
+   - Images: MSC is a 4:3 crop of its genuine export; the others use owner-approved
+     text-led covers (name, confirmed details, tint), rendered to WebP.
+   - Around the component: previous / next buttons, screen-reader label and instructions,
+     mounts only near the viewport, BOW theme overrides in `styles/work-carousel.css`.
+   - Phones (under 640px): the box scales with the screen width so cards are not folded.
+   - Without WebGL2: the accessible expanding-panel carousel is shown instead.
+
+Review checkpoint: the homepage is shown to the owner (preview, desktop and mobile
+screenshots, carousel demonstration) before any other page or case study is changed.
 
 The owner's revision supersedes the first Phase 2 homepage. The new site keeps about 80% of
 the former portfolio's content and core experience and presents it in the new dark,

@@ -53,15 +53,24 @@ approval.
   Hero, About, Skills & expertise, Toolkit, Selected work, Testimonials, FAQ, Contact.
   Keep its wording; only minor adjustments (noted in `portfolio/app/content/home.ts`).
 - Keep the former hero concept: oversized "Product / functional designer".
-- **No personal portrait in the hero.** BOW's work is the focus: the hero visual uses only
-  genuine project screens (currently the MSC exports).
+- **Typographic hero only** (owner's latest direction): no portrait and no project collage.
+  Meta row, availability, "Product" / "/functional designer", tagline, two actions, stats.
 - **Selected work uses the React Bits `FlexCarousel` (JS + CSS, `ogl`) exactly as supplied
   by the owner**, not a recreation. It keeps the liquid-glass bending, card movement, drag,
   click-to-focus, captions and counter, with a non-WebGL fallback, keyboard and
   screen-reader access, reduced-motion support and no rendering while off screen.
+  Owner's config (keep exactly): `preset="liquid" intro="rise" cardHeight={0.5} gap={12}
+  squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
+  `app/components/react-bits/FlexCarousel/` must not be edited (they are excluded from
+  Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
+  Coming-soon projects never open the focus view or navigate. Card images: MSC is a crop
+  of its genuine export; all others are owner-approved text-led covers
+  (`scripts/render-carousel-covers.mjs`).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
 - Smart cursor: fine pointers only, never replaces the native cursor.
-- Footer: no About link. The header keeps About.
+- Header: Projects and Contact only (no About). Footer: no About link either.
+- About section: owner's editorial layout, no portrait (numbered About / Education list on
+  the left, the original text on the right).
 - The full revised plan is in `portfolio/docs/phase-2-plan.md`.
 
 ## Content and assets

@@ -140,8 +140,9 @@ test.describe("mobile navigation", () => {
     await expect(toggle).toHaveAccessibleName("Close menu");
     const menu = page.getByRole("navigation", { name: "Mobile" });
     await expect(menu).toBeVisible();
-    await menu.getByRole("link", { name: "About" }).click();
-    await expect(page).toHaveURL(/\/about$/);
+    await expect(menu.getByRole("link", { name: "About" })).toHaveCount(0);
+    await menu.getByRole("link", { name: "Projects" }).click();
+    await expect(page).toHaveURL(/\/projects$/);
     await expect(menu).toBeHidden();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("main#main")).toBeFocused();
@@ -193,20 +194,80 @@ test.describe("homepage", () => {
     headings.forEach((h, i) => expect(h).toMatch(expected[i]!));
   });
 
-  test("selected work carousel moves and links only case studies", async ({ page }) => {
+  test("selected work uses the React Bits FlexCarousel; only case studies open", async ({
+    page,
+  }) => {
     await page.goto("/");
     const work = page.locator("#work");
     await work.scrollIntoViewIfNeeded();
-    const live = work.locator("[aria-live]");
+    const region = work.getByRole("region", { name: "Selected work" });
+    await expect(region).toHaveAttribute("aria-roledescription", "carousel");
+    await expect(region.locator("canvas")).toHaveCount(1);
+    const live = region.locator(".flex-carousel__live");
+    const focusOpen = region.locator(".flex-carousel__count[data-hidden]");
     await expect(live).toHaveText("Bubblr, 1 of 8");
-    await expect(work.locator('li[aria-roledescription="slide"]')).toHaveCount(8);
-    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(4);
+    await expect(work.getByRole("link", { name: "View case study: Bubblr" })).toHaveAttribute(
+      "href",
+      "/projects/bubblr",
+    );
+
     await work.getByRole("button", { name: "Next project" }).click();
     await expect(live).toHaveText("PaydayHub, 2 of 8");
-    await work.getByRole("button", { name: "Show Feetz" }).click();
-    await expect(live).toHaveText("Feetz, coming soon, 7 of 8");
-    await work.getByRole("button", { name: "Show Bubblr" }).press("ArrowRight");
-    await expect(live).toHaveText("RefuCare, coming soon, 8 of 8");
+
+    // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
+    await region.focus();
+    await page.keyboard.press("End");
+    await expect(live).toHaveText("RefuCare, 8 of 8");
+    await expect(region.locator(".flex-carousel__subtitle")).toHaveText("Coming soon");
+    await expect(work.getByText("Coming soon", { exact: true }).last()).toBeVisible();
+    await expect(work.getByRole("link", { name: /View case study/ })).toHaveCount(0);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(600);
+    await expect(focusOpen).toHaveCount(0);
+
+    // A case study enlarges on Enter (focusOnClick) and closes on Escape.
+    await page.keyboard.press("Home");
+    await expect(live).toHaveText("Bubblr, 1 of 8");
+    await page.waitForTimeout(800);
+    await page.keyboard.press("Enter");
+    await expect(focusOpen).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(focusOpen).toHaveCount(0);
+  });
+
+  test("selected work falls back to the accessible carousel without WebGL2", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      // Test double: report no WebGL2 support, pass every other context through.
+      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+        value(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+          return type === "webgl2"
+            ? null
+            : (original as (...a: unknown[]) => unknown).call(this, type, ...args);
+        },
+      });
+    });
+    await page.goto("/");
+    const work = page.locator("#work");
+    await work.scrollIntoViewIfNeeded();
+    await expect(work.locator(".flex-carousel")).toHaveCount(0);
+    await expect(work.locator('li[aria-roledescription="slide"]')).toHaveCount(8);
+    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(4);
+  });
+
+  test("About / Education switch with clicks and arrow keys", async ({ page }) => {
+    await page.goto("/");
+    const about = page.locator("#about");
+    const list = about.getByRole("tablist", { name: "About" });
+    await expect(about.locator("img")).toHaveCount(0);
+    await expect(about.getByText(/I didn't start my career as a Product Designer/)).toBeVisible();
+    await expect(about.getByText(/I'm driven by curiosity/)).toBeVisible();
+    await list.getByRole("tab", { name: /Education/ }).click();
+    await expect(about.getByRole("heading", { name: "Formal Education" })).toBeVisible();
+    await expect(about.getByText("B.Sc. Biotechnology — (IUSEBA)")).toBeVisible();
+    await page.keyboard.press("ArrowUp");
+    await expect(list.getByRole("tab", { name: /About/ })).toBeFocused();
+    await expect(list.getByRole("tab", { name: /About/ })).toHaveAttribute("aria-selected", "true");
   });
 
   test("FAQ accordion opens one answer at a time", async ({ page }) => {
@@ -222,8 +283,11 @@ test.describe("homepage", () => {
     await expect(second).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("footer has no About link; the header keeps it", async ({ page }) => {
+  test("neither the header nor the footer links to About", async ({ page }) => {
     await page.goto("/");
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "About", exact: true }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "About" }),
     ).toHaveCount(0);
