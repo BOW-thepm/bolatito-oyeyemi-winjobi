@@ -1,0 +1,25 @@
+import bubblr from "~/assets/images/carousel/bubblr.webp";
+import cosmicDefender from "~/assets/images/carousel/cosmic-defender.webp";
+import feetz from "~/assets/images/carousel/feetz.webp";
+import jeangenie from "~/assets/images/carousel/jeangenie.webp";
+import msc from "~/assets/images/carousel/msc.webp";
+import paydayhub from "~/assets/images/carousel/paydayhub.webp";
+import refucare from "~/assets/images/carousel/refucare.webp";
+import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
+
+/**
+ * Card images for the homepage FlexCarousel, which draws images with WebGL.
+ * MSC is a 4:3 crop of its genuine design export (msc-h5.webp). Every other project has a
+ * text-led cover (owner-approved): its name and confirmed details on a tinted ground,
+ * rendered by scripts/render-carousel-covers.mjs. None shows an interface.
+ */
+export const carouselImages: Record<string, string> = {
+  bubblr,
+  paydayhub,
+  "cosmic-defender": cosmicDefender,
+  msc,
+  "todo-plus-plus": todoPlusPlus,
+  jeangenie,
+  feetz,
+  refucare,
+};

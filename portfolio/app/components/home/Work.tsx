@@ -1,11 +1,11 @@
 import { Container } from "~/components/layout/Container";
-import { WorkCarousel } from "~/components/project/WorkCarousel";
+import { WorkFlexCarousel } from "~/components/project/WorkFlexCarousel";
 import { TextLink } from "~/components/ui/TextLink";
 import { projects } from "~/content/projects";
 import { work } from "~/content/home";
 import { MixedTitle, SectionIndex } from "./SectionIndex";
 
-/** Former "Selected work" section, now presented as a flex carousel. */
+/** Former "Selected work" section, presented with the React Bits FlexCarousel. */
 export function Work() {
   return (
     <section
@@ -27,11 +27,10 @@ export function Work() {
           </TextLink>
         </div>
       </Container>
-      <Container size="wide" className="pt-block pb-section">
-        <div data-reveal>
-          <WorkCarousel projects={projects} />
-        </div>
-      </Container>
+      {/* Full-bleed: the carousel runs edge to edge, as an endless row. */}
+      <div data-reveal className="pt-block pb-section">
+        <WorkFlexCarousel projects={projects} />
+      </div>
     </section>
   );
 }

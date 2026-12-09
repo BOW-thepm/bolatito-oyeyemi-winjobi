@@ -1,0 +1,45 @@
+/*
+ * BOW theme for the React Bits FlexCarousel. Overrides only: the component's own
+ * FlexCarousel.css is left exactly as supplied.
+ */
+.work-flex .flex-carousel {
+  color: var(--color-fg);
+}
+.work-flex .flex-carousel:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.work-flex .flex-carousel__title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.work-flex .flex-carousel__subtitle {
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 1;
+}
+.work-flex .flex-carousel__count {
+  color: var(--color-fg-subtle);
+  opacity: 1;
+}
+.work-flex .flex-carousel__count[data-hidden] {
+  opacity: 0;
+}
+/* Coming-soon projects do not enlarge, so they never show the zoom cursor. */
+.work-flex[data-soon] .flex-carousel[data-hover="open"] {
+  cursor: grab;
+}
+/*
+ * Phones: the supplied 560px-tall box makes each 4:3 card about as wide as the screen,
+ * so the lens folds the centred card. Below 640px the box scales with the viewport
+ * width (never under 380px) so neighbouring cards stay visible. 560px everywhere else.
+ */
+@media (max-width: 639px) {
+  .work-flex > div {
+    height: min(560px, max(380px, 100vw)) !important;
+  }
+}
