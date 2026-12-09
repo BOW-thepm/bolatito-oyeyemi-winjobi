@@ -129,3 +129,20 @@
     scale: 1 1;
   }
 }
+
+/* Door reveal: an element opens from its horizontal centre line, like the splash. */
+@keyframes door-open {
+  from {
+    clip-path: inset(50% 0 50% 0 round 14px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door-open {
+    animation: door-open 1.1s var(--ease-in-out) both;
+    animation-delay: calc(var(--intro-delay, 0s) + var(--rise-delay, 0s));
+  }
+}
