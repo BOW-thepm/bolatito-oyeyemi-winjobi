@@ -7,7 +7,13 @@ import FlexCarousel, {
 } from "~/components/react-bits/FlexCarousel/FlexCarousel";
 import { ComingSoonBadge } from "~/components/ui/StatusBadge";
 import { carouselImages } from "~/content/carousel";
-import { displayMeta, type Project } from "~/content/projects";
+import { cardTitle, displayMeta, type Project } from "~/content/projects";
+
+/** Caption under a card: product type and year, or "Case study" while unconfirmed. */
+function caption(project: Project) {
+  const meta = displayMeta(project);
+  return meta ? `${meta.category} · ${meta.year}` : "Case study";
+}
 import { cn } from "~/lib/cn";
 import { WorkCarousel } from "./WorkCarousel";
 
@@ -47,7 +53,17 @@ function press(root: HTMLElement | null, key: string) {
  * - The carousel only mounts (and loads its images) as the section nears the viewport.
  * - Without WebGL2 the accessible WorkCarousel is shown instead.
  */
-export function WorkFlexCarousel({ projects }: { projects: readonly Project[] }) {
+export function WorkFlexCarousel({
+  projects,
+  label = "Selected work",
+  startSlug,
+}: {
+  projects: readonly Project[];
+  /** Accessible name of the carousel. */
+  label?: string;
+  /** Project to bring to the centre once the carousel is ready. */
+  startSlug?: string;
+}) {
   const supported = useWebgl2();
   const rootRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -55,11 +71,13 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
   const activeRef = useRef(0);
   const hintId = useId();
 
+  // The name is inside each card image; the caption under the card is the product type
+  // and year only (owner's direction). Case-study types and years are still unconfirmed,
+  // so those captions read "Case study" until the owner confirms them.
   const items: FlexCarouselItem[] = projects.map((p) => ({
     src: carouselImages[p.slug] ?? "",
-    alt: p.title,
-    title: p.title,
-    subtitle: p.status === "coming-soon" ? "Coming soon" : "Case study",
+    alt: cardTitle(p),
+    title: caption(p),
   }));
   const isSoon = (i: number) => projects[i]?.status === "coming-soon";
 
@@ -81,12 +99,46 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
   }, [supported]);
 
   // Name the carousel region and point it at the instructions (the component labels
-  // itself "Image carousel"; React leaves these attributes alone after mount).
+  // itself "Image carousel"). Its own announcement reads the caption, which no longer
+  // holds the project name, so it is hidden and this wrapper announces instead. React
+  // leaves these attributes alone after mount, as the component's props never change.
   useEffect(() => {
     const region = rootRef.current?.querySelector(".flex-carousel");
-    region?.setAttribute("aria-label", "Selected work");
+    region?.setAttribute("aria-label", label);
     region?.setAttribute("aria-describedby", hintId);
-  }, [near, hintId]);
+    const live = region?.querySelector(".flex-carousel__live");
+    live?.removeAttribute("aria-live");
+    live?.setAttribute("aria-hidden", "true");
+  }, [near, hintId, label]);
+
+  // Bring a requested project (e.g. /projects#project-feetz) to the centre. The carousel
+  // can re-snap while it settles and drop key presses, so send the remaining steps, then
+  // send them again only if nothing has moved for two seconds.
+  useEffect(() => {
+    const root = rootRef.current;
+    const target = projects.findIndex((p) => p.slug === startSlug);
+    if (!near || !root || target <= 0) return;
+    let seen = -1;
+    let since = 0;
+    let sent = false;
+    const started = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const at = activeRef.current;
+      const ready = !!root.querySelector(".flex-carousel__caption");
+      if (at === target || now - started > 15000) return window.clearInterval(timer);
+      if (!ready) return;
+      if (at !== seen) {
+        seen = at;
+        since = now;
+        if (sent) return;
+      } else if (sent && now - since < 2000) return;
+      sent = true;
+      since = now;
+      for (let i = at; i < target; i++) press(root, "ArrowRight");
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [near, startSlug, projects]);
 
   // Safety net: if the enlarged view ever opens on a coming-soon project, close it at once.
   // The component marks its counter `data-hidden` while the focus view is open.
@@ -104,7 +156,6 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
   if (supported === false) return <WorkCarousel projects={projects} />;
 
   const current = projects[active];
-  const meta = current ? displayMeta(current) : null;
 
   const onChange = (index: number) => {
     activeRef.current = index;
@@ -121,6 +172,10 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
 
   return (
     <div ref={rootRef}>
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
+        {current &&
+          `${cardTitle(current)}, ${caption(current)}${current.status === "coming-soon" ? ", coming soon" : ""}, ${active + 1} of ${projects.length}`}
+      </p>
       <p id={hintId} className="sr-only">
         Use the left and right arrow keys to move between projects. On a case study, press Enter to
         enlarge it, then use the link after the carousel to open it.
@@ -177,11 +232,11 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
           </button>
         </div>
 
-        <div aria-live="polite" className="flex min-h-11 items-center">
+        <div className="flex min-h-11 items-center">
           {current?.status === "case-study" ? (
             <Link
               to={`/projects/${current.slug}`}
-              aria-label={`View case study: ${current.title}`}
+              aria-label={`View case study: ${cardTitle(current)}`}
               data-cursor="view"
               className={cn(
                 "group inline-flex min-h-11 items-center gap-2 rounded-pill bg-light px-5 text-small font-medium text-on-light",
@@ -195,15 +250,7 @@ export function WorkFlexCarousel({ projects }: { projects: readonly Project[] })
               />
             </Link>
           ) : current ? (
-            <p className="flex flex-wrap items-center gap-3 text-small text-fg-muted">
-              <span className="sr-only">{current.title}: </span>
-              <ComingSoonBadge />
-              {meta && (
-                <span>
-                  {meta.category} · {meta.year}
-                </span>
-              )}
-            </p>
+            <ComingSoonBadge />
           ) : null}
         </div>
       </Container>
