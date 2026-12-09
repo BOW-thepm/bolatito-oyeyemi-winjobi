@@ -3,3 +3,7 @@ build
 package-lock.json
 playwright-report
 test-results
+
+# Third-party React Bits source, kept exactly as supplied
+app/components/react-bits/FlexCarousel/FlexCarousel.jsx
+app/components/react-bits/FlexCarousel/FlexCarousel.css
