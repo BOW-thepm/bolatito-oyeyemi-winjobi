@@ -146,3 +146,16 @@
     animation-delay: calc(var(--intro-delay, 0s) + var(--rise-delay, 0s));
   }
 }
+
+/* About / Education: the newly selected panel settles in. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in {
+    animation: panel-in 0.5s var(--ease-out) both;
+  }
+}
