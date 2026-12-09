@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { ChevronDown, FileText } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 import { Container } from "~/components/layout/Container";
@@ -9,14 +9,18 @@ import { cn } from "~/lib/cn";
 import { MixedTitle, SectionIndex } from "./SectionIndex";
 
 const tabs = ["About", "Education"] as const;
+/** Paragraphs shown before See more; the rest of the original text follows it. */
+const VISIBLE = 2;
 
 /**
  * Former About section in the owner's editorial layout (no portrait): a large headline,
  * then a numbered About / Education list on the left that switches the text on the right.
  * Built as a vertical tab list: arrow keys, Home and End move between the two entries.
+ * See more reveals the rest of the original About text and See less folds it again.
  */
 export function About() {
   const [tab, setTab] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -116,10 +120,34 @@ export function About() {
               className="panel-in rounded-[2px] outline-offset-8 focus-visible:outline-2 focus-visible:outline-accent"
             >
               {tab === 0 ? (
-                <div className="max-w-[62ch] space-y-6 text-lead text-fg-muted">
-                  {profile.about.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
+                <div className="max-w-[62ch] text-lead text-fg-muted">
+                  <div className="space-y-6">
+                    {profile.about.slice(0, VISIBLE).map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  {/* The rest of the original text, revealed by See more. */}
+                  <div id={`${id}-more`} hidden={!expanded} className="panel-in mt-6 space-y-6">
+                    {profile.about.slice(VISIBLE).map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={`${id}-more`}
+                    onClick={() => setExpanded((v) => !v)}
+                    className="group mt-8 inline-flex min-h-11 items-center gap-2 text-small font-medium text-accent transition-colors hover:text-fg"
+                  >
+                    {expanded ? "See less" : "See more"}
+                    <ChevronDown
+                      aria-hidden
+                      className={cn(
+                        "size-4 transition-transform duration-(--duration-base)",
+                        expanded && "rotate-180",
+                      )}
+                    />
+                  </button>
                 </div>
               ) : (
                 <div className="max-w-[62ch] space-y-12">
