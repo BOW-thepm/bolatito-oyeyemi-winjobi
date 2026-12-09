@@ -1,0 +1,48 @@
+# Project instructions: portfolio rebuild
+
+The portfolio is being rebuilt in `portfolio/` (see `portfolio/README.md`). The legacy
+Lovable site at the repository root stays in place and keeps serving production until the
+owner approves the replacement.
+
+## Strict development rules (approval document, section 14)
+
+- Work exclusively on `portfolio-redesign`.
+- Never commit directly to `main`.
+- Never overwrite the production website.
+- Do not delete the original application before the replacement is approved.
+- Do not publish unfinished work to production.
+- Keep implementation changes organised and reviewable.
+- Report technical blockers before making architectural compromises.
+- Do not silently change approved design decisions.
+- Do not invent project content or assets.
+- Do not replace the circular carousel with a conventional grid.
+
+## Phases and approval checkpoints
+
+1. Foundation (done)
+2. Design approval: homepage, circular Projects carousel, reusable case-study layout
+3. Bubblr case study
+4. PaydayHub, Cosmic Defender, MSC
+5. Home, Projects, About, Contact
+6. QA
+
+Do not start a phase, or skip an approval checkpoint, without the owner's explicit
+approval.
+
+## Content and assets
+
+- Project data lives only in `portfolio/app/content/projects.ts`.
+- Case-study categories and years are **unconfirmed**. Keep them `status: "unconfirmed"`
+  and hidden (`displayMeta()` returns null) until the owner confirms them. Never present
+  them as verified facts.
+- Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie
+  (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024).
+  Coming-soon cards show only cover, name, category, year and a Coming Soon badge. They are
+  not clickable, have no descriptions, and use typography-led covers.
+- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr.
+- No Lovable-hosted asset paths, no AI-generated imagery, no fabricated interfaces or
+  screenshots, and no invented outcomes, metrics or testimonials.
+
+## Checks before committing (run in `portfolio/`)
+
+`npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:e2e`
