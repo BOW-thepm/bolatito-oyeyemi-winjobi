@@ -16,6 +16,8 @@ owner approves the replacement.
 - Do not silently change approved design decisions.
 - Do not invent project content or assets.
 - Do not replace the circular carousel with a conventional grid.
+  (Owner revision: the homepage's Selected Body of Work uses a horizontal flex carousel
+  instead of the circular one. Neither may become a vertical list or static grid.)
 
 ## Phases and approval checkpoints
 
@@ -44,6 +46,17 @@ approval.
 - **Asset note:** the logo is a vector trace of `public/bow-logo.png` (1732×548). Both files
   show stepped edges at large sizes. Ask the owner for a clean source file before showing
   the footer logo larger than about 100px tall.
+
+## Phase 2 revision (owner direction)
+
+- Preserve about 80% of the former portfolio's content (repository root, `src/components`):
+  Hero, About, Skills & expertise, Toolkit, Selected work, Testimonials, FAQ, Contact.
+  Keep its wording; only minor adjustments (noted in `portfolio/app/content/home.ts`).
+- Keep the former hero concept: oversized "Product / functional designer".
+- Splash screen once per session, with a reduced-motion alternative, never blocking the site.
+- Smart cursor: fine pointers only, never replaces the native cursor.
+- Footer: no About link. The header keeps About.
+- The full revised plan is in `portfolio/docs/phase-2-plan.md`.
 
 ## Content and assets
 
