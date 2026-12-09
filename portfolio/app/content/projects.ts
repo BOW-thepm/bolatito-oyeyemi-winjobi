@@ -29,6 +29,8 @@ export type ProjectMeta = ConfirmedMeta | UnconfirmedMeta;
 interface ProjectBase {
   slug: string;
   title: string;
+  /** Shorter name for project cards, where the owner asked for one (MSC). */
+  shortTitle?: string;
 }
 
 export interface CaseStudyProject extends ProjectBase {
@@ -71,6 +73,7 @@ export const projects: readonly Project[] = [
   {
     slug: "msc",
     title: "Medicare Supply Chain (MSC)",
+    shortTitle: "MSC",
     status: "case-study",
     meta: { status: "unconfirmed", proposedCategory: "E-commerce", proposedYear: "2025" },
   },
@@ -123,6 +126,9 @@ export function getNextCaseStudy(slug: string): CaseStudyProject {
 
 /** Element id used to bring a project into view on /projects (used by legacy redirects). */
 export const projectAnchor = (slug: string) => `project-${slug}`;
+
+/** The name shown on project cards: the short name where there is one. */
+export const cardTitle = (project: Project) => project.shortTitle ?? project.title;
 
 /** Category and year to display, or null while they are unconfirmed (then show nothing). */
 export function displayMeta(project: Project): { category: string; year: string } | null {
