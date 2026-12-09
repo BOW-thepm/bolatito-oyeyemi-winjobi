@@ -1,6 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+// The splash plays once per session; skip it everywhere except in its own tests.
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.startsWith("splash")) {
+    await page.addInitScript(() => sessionStorage.setItem("bow-intro-seen", "1"));
+  }
+});
+
 const pages = [
   { path: "/", title: /Bolatito Oyeyemi Winjobi/ },
   { path: "/projects", title: /^Projects — / },
@@ -29,6 +36,15 @@ for (const { path, title } of pages) {
 
     test("has no detectable accessibility violations", async ({ page }) => {
       await page.goto(path);
+      // Let entrance animations finish so text is checked at its final colour.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => undefined)),
+        ),
+      );
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -129,5 +145,90 @@ test.describe("mobile navigation", () => {
     await expect(menu).toBeHidden();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("main#main")).toBeFocused();
+  });
+});
+
+test.describe("splash", () => {
+  test("splash plays once per session and never blocks the page", async ({ page }) => {
+    await page.goto("/");
+    const overlay = page.locator(".intro-overlay");
+    await expect(overlay).toBeVisible();
+    // Content is in the page underneath the whole time.
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(overlay).toBeHidden({ timeout: 4000 });
+    await page.goto("/projects");
+    await expect(overlay).toBeHidden();
+  });
+
+  test("splash ends at once on a key press", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".intro-overlay")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".intro-overlay")).toBeHidden();
+  });
+
+  test("splash is brief with reduced motion", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await expect(page.locator(".intro-overlay")).toBeHidden({ timeout: 1500 });
+    await ctx.close();
+  });
+});
+
+test.describe("homepage", () => {
+  test("keeps the former portfolio's sections in order", async ({ page }) => {
+    await page.goto("/");
+    const headings = await page.locator("main h2").allTextContents();
+    const expected = [
+      /empathy/,
+      /Skills & expertise/,
+      /Tools that shape/,
+      /considered work/,
+      /Testimonials/,
+      /before you ask/,
+      /Let's build it/,
+    ];
+    expect(headings).toHaveLength(expected.length);
+    headings.forEach((h, i) => expect(h).toMatch(expected[i]!));
+  });
+
+  test("selected work carousel moves and links only case studies", async ({ page }) => {
+    await page.goto("/");
+    const work = page.locator("#work");
+    await work.scrollIntoViewIfNeeded();
+    const live = work.locator("[aria-live]");
+    await expect(live).toHaveText("Bubblr, 1 of 8");
+    await expect(work.locator('li[aria-roledescription="slide"]')).toHaveCount(8);
+    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(4);
+    await work.getByRole("button", { name: "Next project" }).click();
+    await expect(live).toHaveText("PaydayHub, 2 of 8");
+    await work.getByRole("button", { name: "Show Feetz" }).click();
+    await expect(live).toHaveText("Feetz, coming soon, 7 of 8");
+    await work.getByRole("button", { name: "Show Bubblr" }).press("ArrowRight");
+    await expect(live).toHaveText("RefuCare, coming soon, 8 of 8");
+  });
+
+  test("FAQ accordion opens one answer at a time", async ({ page }) => {
+    await page.goto("/");
+    const faq = page.locator("#faq");
+    const first = faq.getByRole("button", { name: /What kind of projects/ });
+    const second = faq.getByRole("button", { name: /early-stage startups/ });
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(faq.getByText(/I focus on product design for web and mobile/)).toBeVisible();
+    await second.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(second).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("footer has no About link; the header keeps it", async ({ page }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "About" }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Testimonials" }),
+    ).toBeVisible();
   });
 });
