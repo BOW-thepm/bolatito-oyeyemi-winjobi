@@ -46,6 +46,7 @@ export const covers: Record<string, Cover> = {
   jeangenie: { kind: "type", tone: "#7c83f0" },
   feetz: { kind: "type", tone: "#ef7a4f" },
   refucare: { kind: "type", tone: "#4fc28a" },
+  "property-boss": { kind: "type", tone: "#e0608f" },
 };
 
 export function getCover(slug: string): Cover {

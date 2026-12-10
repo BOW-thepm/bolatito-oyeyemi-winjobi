@@ -3,6 +3,7 @@ import cosmicDefender from "~/assets/images/carousel/cosmic-defender.webp";
 import feetz from "~/assets/images/carousel/feetz.webp";
 import jeangenie from "~/assets/images/carousel/jeangenie.webp";
 import msc from "~/assets/images/carousel/msc.webp";
+import propertyBoss from "~/assets/images/carousel/property-boss.webp";
 import paydayhub from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
 import refucare from "~/assets/images/carousel/refucare.webp";
 import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
@@ -24,4 +25,5 @@ export const carouselImages: Record<string, string> = {
   jeangenie,
   feetz,
   refucare,
+  "property-boss": propertyBoss,
 };

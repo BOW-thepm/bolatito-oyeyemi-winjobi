@@ -13,7 +13,7 @@ import {
 import { prerenderPaths } from "./routes";
 
 describe("project content", () => {
-  it("lists the eight approved projects in carousel order", () => {
+  it("lists the nine approved projects in carousel order", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "bubblr",
       "paydayhub",
@@ -23,12 +23,13 @@ describe("project content", () => {
       "jeangenie",
       "feetz",
       "refucare",
+      "property-boss",
     ]);
   });
 
-  it("splits into four case studies followed by four coming-soon projects", () => {
+  it("splits into four case studies followed by five coming-soon projects", () => {
     expect(caseStudies).toHaveLength(4);
-    expect(comingSoon).toHaveLength(4);
+    expect(comingSoon).toHaveLength(5);
     expect(projects.slice(0, 4).every((p) => p.status === "case-study")).toBe(true);
     expect(projects.slice(4).every((p) => p.status === "coming-soon")).toBe(true);
   });
@@ -43,6 +44,7 @@ describe("project content", () => {
       ["JeanGenie", "Fashion / Ecommerce", "2024"],
       ["Feetz", "E-commerce", "2025"],
       ["RefuCare", "Healthcare", "2024"],
+      ["Property Boss", "Real Estate", "2026"],
     ]);
   });
 
@@ -64,6 +66,7 @@ describe("project content", () => {
       "JeanGenie · 2024",
       "Feetz · 2025",
       "RefuCare · 2024",
+      "Property Boss · 2026",
     ]);
   });
 

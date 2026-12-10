@@ -110,7 +110,8 @@ approval.
   and hidden (`displayMeta()` returns null) until the owner confirms them. Never present
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie
-  (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024).
+  (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024),
+  Property Boss (Real Estate, 2026; the ninth project, added by the owner).
   Coming-soon cards show only cover, name, category, year and a Coming Soon badge. They are
   not clickable, have no descriptions, and use typography-led covers.
 - Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr.

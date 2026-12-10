@@ -1,5 +1,6 @@
 /**
- * The eight portfolio projects, in the order fixed by the approval document.
+ * The nine portfolio projects, in the order fixed by the approval document (Property Boss,
+ * the ninth, added by the owner in December 2026).
  *
  * A project is either a full case study or "coming soon". Coming-soon projects can only
  * carry a name, category and year: the type has no room for descriptions, outcomes or
@@ -108,6 +109,12 @@ export const projects: readonly Project[] = [
     title: "RefuCare",
     status: "coming-soon",
     meta: { status: "confirmed", category: "Healthcare", year: "2024" },
+  },
+  {
+    slug: "property-boss",
+    title: "Property Boss",
+    status: "coming-soon",
+    meta: { status: "confirmed", category: "Real Estate", year: "2026" },
   },
 ];
 

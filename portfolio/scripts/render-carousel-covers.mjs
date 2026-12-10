@@ -14,7 +14,8 @@
 //
 // The project name and year are shown under the card by the page.
 //
-// Usage (from portfolio/): node --experimental-strip-types scripts/render-carousel-covers.mjs
+// Usage (from portfolio/): node --experimental-strip-types scripts/render-carousel-covers.mjs [slug ...]
+// With slugs, only those cards are rendered and the others are left untouched.
 /* global document, Image -- these run inside the browser page (tab.evaluate) */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -34,6 +35,7 @@ const tones = {
   jeangenie: "#7c83f0",
   feetz: "#ef7a4f",
   refucare: "#4fc28a",
+  "property-boss": "#e0608f",
 };
 
 const read64 = (...p) => readFileSync(resolve(root, ...p)).toString("base64");
@@ -94,8 +96,10 @@ ${
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: W, height: H } });
+const only = process.argv.slice(2);
 for (const project of projects) {
   if (project.slug === "bubblr" || project.slug === "paydayhub") continue;
+  if (only.length && !only.includes(project.slug)) continue;
   await tab.setContent(page(project));
   await tab.evaluate(() => document.fonts.ready);
   await tab.waitForTimeout(100);

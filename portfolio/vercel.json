@@ -28,6 +28,11 @@
       "permanent": false
     },
     {
+      "source": "/projects/property-boss",
+      "destination": "/projects#project-property-boss",
+      "permanent": false
+    },
+    {
       "source": "/projects/jeangenie",
       "destination": "/projects#project-jeangenie",
       "permanent": false
