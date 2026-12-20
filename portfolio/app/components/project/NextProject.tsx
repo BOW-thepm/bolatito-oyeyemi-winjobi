@@ -1,12 +1,22 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { Container } from "~/components/layout/Container";
-import { displayMeta, getNextCaseStudy } from "~/content/projects";
+import { cardTitle, displayMeta, getNextCaseStudy } from "~/content/projects";
 
 /** Large "Next project" link closing every case study, following the approved sequence. */
-export function NextProject({ currentSlug }: { currentSlug: string }) {
+export function NextProject({
+  currentSlug,
+  year: yearOverride,
+  shortTitle = false,
+}: {
+  currentSlug: string;
+  /** The year a case study's own page shows for the next project (Bubblr's original: MSC 2026). */
+  year?: string;
+  /** Show the short name (e.g. "MSC"), as Bubblr's original page does. */
+  shortTitle?: boolean;
+}) {
   const next = getNextCaseStudy(currentSlug);
-  const meta = displayMeta(next);
+  const year = yearOverride ?? displayMeta(next)?.year;
   return (
     <nav aria-label="Next project" className="border-t border-line">
       <Container className="py-section">
@@ -16,13 +26,13 @@ export function NextProject({ currentSlug }: { currentSlug: string }) {
           className="group mt-5 flex items-end justify-between gap-6"
         >
           <span className="flex items-center gap-3 font-display text-h1">
-            {next.title}
+            {shortTitle ? cardTitle(next) : next.title}
             <ArrowUpRight
               aria-hidden
               className="size-[0.7em] transition-transform duration-(--duration-base) ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </span>
-          {meta && <span className="pb-2 text-small text-fg-subtle">{meta.year}</span>}
+          {year && <span className="pb-2 text-small text-fg-subtle">{year}</span>}
         </Link>
       </Container>
     </nav>

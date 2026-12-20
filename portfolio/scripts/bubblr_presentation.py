@@ -3,10 +3,22 @@
 The originals in app/assets/images/bubblr/ are never modified. This script writes WebP copies
 at the same pixel size (no upscaling, no cropping) to app/assets/images/bubblr-presentation/.
 
-One file is changed in its copy only: in "Splash and Onboarding - 02.png" the guardian email
-address typed into the field is covered with the field's own colour, so no personal address is
-published (owner's instruction). Run from portfolio/:  python3 -I scripts/bubblr_presentation.py
+Two files are changed in their copies only:
+- "Splash and Onboarding - 02.png": the guardian email address typed into the field is covered
+  with the field's own colour, so no personal address is published (owner's instruction).
+- "Hero and lifestyle photographs.jpg": the top 3 pixel rows are trimmed. They hold a stray
+  white shape from the export (x 929-1069), which showed as a thin line along the top edge; no
+  pixels are added or retouched, and the picture is otherwise unchanged (owner's instruction).
+
+The files in app/assets/images/bubblr/original-page/ are the exports used on the owner's original
+AppDeploy case-study page (December 2026 recovery). They are never modified either. Their WebP
+files are copied byte for byte; the Home album PNGs are converted to lossless WebP. Two onboarding
+screens show the guardian email address in the field; it is covered in the copies, as above.
+
+Run from portfolio/:  python3 -I scripts/bubblr_presentation.py
 """
+
+import shutil
 
 from pathlib import Path
 
@@ -44,12 +56,25 @@ EMAIL_BOXES = [
     (374, 204, 494, 217),  # right phone, the same field dimmed behind the sheet
 ]
 
+ORIGINAL_PAGE = SRC / "original-page"
+
+# Email text in the original page's onboarding screens (248x500), one box per screen.
+ORIGINAL_EMAIL_BOXES = {
+    "onboarding-grown-up-email.webp": (48, 172, 147, 183),
+    "onboarding-waiting-for-approval.webp": (48, 173, 147, 180),
+}
+
+# Rows trimmed from the top of the hero photograph (the stray white shape covers rows 0-2).
+HERO_TRIM_TOP = 3
+
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     for name, slug in FILES.items():
         im = Image.open(SRC / name)
         im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+        if slug == "hero-lifestyle":
+            im = im.crop((0, HERO_TRIM_TOP, im.size[0], im.size[1]))
         if slug == "splash-onboarding-2":
             draw = ImageDraw.Draw(im)
             for x0, y0, x1, y1 in EMAIL_BOXES:
@@ -57,6 +82,21 @@ def main() -> None:
                     draw.line((x0, y, x1, y), fill=im.getpixel((x1 + 6, y)))
         im.save(OUT / f"{slug}.webp", "WEBP", quality=90, method=6)
         print(f"{slug}.webp {im.size[0]}x{im.size[1]}")
+
+    for path in sorted(ORIGINAL_PAGE.iterdir()):
+        target = OUT / f"{path.stem}.webp"
+        box = ORIGINAL_EMAIL_BOXES.get(path.name)
+        if path.suffix == ".webp" and box is None:
+            shutil.copyfile(path, target)
+        else:
+            im = Image.open(path).convert("RGBA")
+            if box is not None:
+                x0, y0, x1, y1 = box
+                draw = ImageDraw.Draw(im)
+                for y in range(y0, y1 + 1):
+                    draw.line((x0, y, x1, y), fill=im.getpixel((x1 + 6, y)))
+            im.save(target, "WEBP", lossless=True, method=6)
+        print(f"{target.name} (original page)")
 
 
 if __name__ == "__main__":

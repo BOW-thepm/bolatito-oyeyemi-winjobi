@@ -4,6 +4,7 @@ import { CaseStudyView } from "~/components/case-study/CaseStudyView";
 import { NotFoundContent } from "~/components/layout/NotFoundContent";
 import { NextProject } from "~/components/project/NextProject";
 import { getCaseStudy } from "~/content/case-studies";
+import { bubblrStory } from "~/content/case-studies/bubblr";
 import { getProject, projectAnchor } from "~/content/projects";
 import { pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/case-study";
@@ -41,7 +42,12 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
       ) : (
         <CaseStudyView study={study} title={project.title} />
       )}
-      <NextProject currentSlug={project.slug} />
+      <NextProject
+        currentSlug={project.slug}
+        // Bubblr's original page closes with "MSC" and 2026.
+        year={study.slug === "bubblr" ? bubblrStory.nextProjectYear : undefined}
+        shortTitle={study.slug === "bubblr"}
+      />
     </>
   );
 }

@@ -1,55 +1,56 @@
-import artwork from "~/assets/images/bubblr/TV - 1(1).webp";
+import brandDesignPhone from "~/assets/images/bubblr-presentation/brand-design-phone.webp";
+import homeCreatorsFeed from "~/assets/images/bubblr-presentation/bubblr-album-01-transparent.webp";
+import homeMissAlbert from "~/assets/images/bubblr-presentation/bubblr-album-02-miss-albert.webp";
+import homeNikoJayProfile from "~/assets/images/bubblr-presentation/bubblr-album-02-niko-jay-profile.webp";
+import homeBettySora from "~/assets/images/bubblr-presentation/bubblr-album-03-betty-sora.webp";
+import homeNikoJayReel from "~/assets/images/bubblr-presentation/bubblr-album-03-niko-jay-reel.webp";
 import children from "~/assets/images/bubblr-presentation/children-on-sofa.webp";
-import explore1 from "~/assets/images/bubblr-presentation/explore-1.webp";
-import explore2 from "~/assets/images/bubblr-presentation/explore-2.webp";
-import explore3 from "~/assets/images/bubblr-presentation/explore-3.webp";
+import exploreArtBuds from "~/assets/images/bubblr-presentation/explore-art-buds.webp";
+import exploreBubblingSpaces from "~/assets/images/bubblr-presentation/explore-bubbling-spaces.webp";
+import exploreCultureQuest from "~/assets/images/bubblr-presentation/explore-culture-quest.webp";
+import exploreLiveEvents from "~/assets/images/bubblr-presentation/explore-live-events.webp";
+import exploreRocketBuildHour from "~/assets/images/bubblr-presentation/explore-rocket-build-hour.webp";
+import exploreStemExplorers from "~/assets/images/bubblr-presentation/explore-stem-explorers.webp";
 import heroLifestyle from "~/assets/images/bubblr-presentation/hero-lifestyle.webp";
-import home1 from "~/assets/images/bubblr-presentation/home-1.webp";
-import home2 from "~/assets/images/bubblr-presentation/home-2.webp";
-import home3 from "~/assets/images/bubblr-presentation/home-3.webp";
 import liveReactions from "~/assets/images/bubblr-presentation/live-reactions.webp";
+import onboardingBubblePattern from "~/assets/images/bubblr-presentation/onboarding-bubble-pattern-login.webp";
+import onboardingChooseExplore from "~/assets/images/bubblr-presentation/onboarding-choose-what-to-explore.webp";
+import onboardingGrownUpEmail from "~/assets/images/bubblr-presentation/onboarding-grown-up-email.webp";
+import onboardingNameEntry from "~/assets/images/bubblr-presentation/onboarding-name-entry.webp";
+import onboardingWaiting from "~/assets/images/bubblr-presentation/onboarding-waiting-for-approval.webp";
 import parentAndChild from "~/assets/images/bubblr-presentation/parent-and-child.webp";
-import parentalControl from "~/assets/images/bubblr-presentation/parental-control.webp";
+import parentalControlHand from "~/assets/images/bubblr-presentation/parental-control-hand.webp";
 import problemStatement from "~/assets/images/bubblr-presentation/problem-statement.webp";
 import profile from "~/assets/images/bubblr-presentation/profile.webp";
 import spacesOnTheGo from "~/assets/images/bubblr-presentation/spaces-on-the-go.webp";
 import splash1 from "~/assets/images/bubblr-presentation/splash-onboarding-1.webp";
-import splash2 from "~/assets/images/bubblr-presentation/splash-onboarding-2.webp";
-import splash3 from "~/assets/images/bubblr-presentation/splash-onboarding-3.webp";
-import theChallenge from "~/assets/images/bubblr-presentation/the-challenge.webp";
 import type { CaseStudy } from "./types";
 
 /**
  * Bubblr case study.
  *
- * Opening and project card: the owner's approved artwork "TV - 1(1).webp", used as supplied
- * (not re-encoded or cropped).
+ * Source of truth (owner, December 2026): the original Bubblr case-study page (AppDeploy),
+ * supplied as screenshots. Its section order, labels, copy, metadata, colour values and image
+ * order are reproduced here word for word; nothing is paraphrased or added. The copy keeps the
+ * original's wording exactly, including "I designed the profile Page" under Home page.
  *
- * Source of truth for the product: the owner's final screens (app/assets/images/bubblr/,
- * confirmed by the owner as the final product). Images are WebP copies of those files at their
- * original pixel size (scripts/bubblr_presentation.py); the parental-approval export has the
- * guardian's email address removed.
+ * Images and alt texts follow the original page. Photographs are WebP copies of the owner's
+ * files in app/assets/images/bubblr/ at their original pixel size; the album screens and the two
+ * transparent mockups are the original page's own exports, recovered into
+ * app/assets/images/bubblr/original-page/ (scripts/bubblr_presentation.py; the guardian's email is
+ * removed from two onboarding screens). The approved artwork "TV - 1(1).webp" stays the carousel
+ * card and fallback cover; it is not part of the original case-study page.
  *
- * Structure and image placement: the original Bubblr case study (the owner's "Image 3"), section
- * by section. The six screens supplied later (Home, Explore, Splash and Onboarding 02 and 03)
- * sit in the sections they belong to; they add no sections.
- *
- * Copy: the original wording of Image 3 cannot be read from the screenshot, so each section uses
- * the existing wording available for it (legacy src/data/projects.ts, revised earlier only where
- * it conflicted with the final screens). Nothing is written to fill a gap: copy that cannot be
- * recovered (the research cards, type specimen and swatches, the Profile text, the closing
- * features, the opening button) is left out and listed in docs/bubblr-asset-checklist.md,
- * "Unrecoverable original copy". The age range (8 to 12) comes from the final screens.
+ * Albums keep the original's slides: each slide shows one or more screens and has its own
+ * caption, which replaces the section's paragraph while the slide is shown (as in the original).
  */
 
 /** How an image sits on the dark page. */
 export type ShotKind =
   /** Photograph or photo mockup with its own background: rounded frame. */
   | "photo"
-  /** Device render on a transparent background: floats on the page with a soft glow. */
-  | "device"
-  /** Product render on a white background: shown on a light panel, as exported. */
-  | "light";
+  /** Device render on a transparent background: sits on a dark panel. */
+  | "device";
 
 export interface Shot {
   src: string;
@@ -59,247 +60,434 @@ export interface Shot {
   kind: ShotKind;
 }
 
+/** One album slide: its screens, side by side, and the caption shown with it. */
+export interface AlbumSlide {
+  shots: readonly Shot[];
+  caption: string;
+}
+
 const shots = {
-  artwork: {
-    src: artwork,
-    alt: "Bubblr: a smiling boy holds a phone out towards the camera, showing the Bubblr home screen with creators and a video post. Text: “A social media app, made for kids. Designed for ages 8–12, where kids can safely connect, learn, explore, and express themselves.” Credit: Bolatito Oyeyemi Winjobi (BOW).",
-    width: 1280,
-    height: 1024,
-    kind: "photo",
-  },
-  heroLifestyle: {
+  hero: {
     src: heroLifestyle,
-    alt: "A smiling girl on a sofa in the evening, her face lit by the phone she is holding.",
+    alt: "Child smiling while using bubblr at home",
     width: 1094,
-    height: 720,
+    height: 717,
     kind: "photo",
   },
-  theChallenge: {
-    src: theChallenge,
-    alt: "A phone home screen with the Bubblr app icon.",
-    width: 877,
-    height: 754,
-    kind: "light",
-  },
-  splash1: {
-    src: splash1,
-    alt: "Two Bubblr screens: the splash with the bubblr logo, and onboarding reading “Explore cool, engaging videos”.",
-    width: 473,
-    height: 620,
+  brandDesign: {
+    src: brandDesignPhone,
+    alt: "Phone showing the bubblr app icon on the home screen",
+    width: 700,
+    height: 602,
     kind: "device",
   },
   problemStatement: {
     src: problemStatement,
-    alt: "A girl on a sofa looks at her phone while a parent stands behind her, gesturing.",
+    alt: "Parent concerned about a child's phone use",
     width: 1094,
     height: 720,
     kind: "photo",
   },
-  parentAndChild: {
-    src: parentAndChild,
-    alt: "A mother and her son look at a phone together.",
-    width: 540,
-    height: 300,
-    kind: "photo",
-  },
-  explore1: {
-    src: explore1,
-    alt: "Bubblr Explore screen: “Bubbling spaces” with STEM Explorers (joined) and Art Buds, above a Culture Quest post asking which country a famous red gate is from.",
-    width: 540,
-    height: 670,
-    kind: "device",
-  },
-  splash2: {
-    src: splash2,
-    alt: "Two sign-up screens: “Now let's loop in a grown-up — they'll get an email to say it's okay”, then “We emailed your grown-up! Hang tight”, marked Waiting for approval.",
-    width: 614,
-    height: 600,
-    kind: "device",
-  },
-  splash3: {
-    src: splash3,
-    alt: "Sign-up screen “Choose what your child can explore”, with interest chips from Science Experiments to Coloring & Drawing and an All set button.",
-    width: 317,
+  splash1: {
+    src: splash1,
+    alt: "Splash screen and onboarding flow on two phones",
+    width: 473,
     height: 620,
     kind: "device",
   },
-  parentalControl: {
-    src: parentalControl,
-    alt: "A hand holds a phone showing Parental Control: daily screen-time limit, strict content filter for ages 8–12, approve new spaces, live-event notifications and Bubble Pattern Lock.",
-    width: 469,
-    height: 617,
-    kind: "light",
-  },
-  home1: {
-    src: home1,
-    alt: "A hand holds a phone showing Bubblr Home: a row of creators above a video post from Lingo Lexi, with the Home, Explore, Search and Profile tabs.",
-    width: 413,
-    height: 685,
+  nameEntry: {
+    src: onboardingNameEntry,
+    alt: "Name entry onboarding screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
-  home3: {
-    src: home3,
-    alt: "Two full-screen video posts from Bubblr creators.",
-    width: 524,
-    height: 670,
+  grownUpEmail: {
+    src: onboardingGrownUpEmail,
+    alt: "Grown-up email onboarding screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
-  explore3: {
-    src: explore3,
-    alt: "STEM Explorers Events tab with a live rocket event, and the live “Rocket Build Hour” screen with 570 watching and a grid of reactions.",
-    width: 705,
-    height: 650,
+  waiting: {
+    src: onboardingWaiting,
+    alt: "Waiting for guardian approval screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
-  home2: {
-    src: home2,
-    alt: "Two creator profiles: Miss Albert's video grid, and Niko & Jay's details — followers, total videos, on Bubblr since, and content review “Approved for ages 8–12”.",
-    width: 837,
-    height: 670,
+  chooseExplore: {
+    src: onboardingChooseExplore,
+    alt: "Choose what your child can explore screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
-  profile: {
-    src: profile,
-    alt: "A child's Bubblr profile with saved posts and saved events.",
-    width: 317,
-    height: 620,
+  bubblePattern: {
+    src: onboardingBubblePattern,
+    alt: "Bubble pattern login screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
-  children: {
-    src: children,
-    alt: "Two children on a sofa looking at a phone together.",
-    width: 445,
-    height: 413,
+  homeFeed: {
+    src: homeCreatorsFeed,
+    alt: "Bubblr Home page creators feed",
+    width: 363,
+    height: 750,
+    kind: "device",
+  },
+  missAlbert: {
+    src: homeMissAlbert,
+    alt: "Miss Albert creator profile",
+    width: 363,
+    height: 750,
+    kind: "device",
+  },
+  nikoJayProfile: {
+    src: homeNikoJayProfile,
+    alt: "Niko & Jay creator profile",
+    width: 363,
+    height: 750,
+    kind: "device",
+  },
+  bettySora: {
+    src: homeBettySora,
+    alt: "Betty Sora creator reel",
+    width: 363,
+    height: 750,
+    kind: "device",
+  },
+  nikoJayReel: {
+    src: homeNikoJayReel,
+    alt: "Niko & Jay creator reel",
+    width: 363,
+    height: 750,
+    kind: "device",
+  },
+  spacesOnTheGo: {
+    src: spacesOnTheGo,
+    alt: "Checking bubblr on the go",
+    width: 1094,
+    height: 720,
     kind: "photo",
   },
-  explore2: {
-    src: explore2,
-    alt: "Three space pages — STEM Explorers, Culture Quest and Art Buds — each with a banner, members, description and For you and Events tabs.",
-    width: 1006,
-    height: 650,
+  bubblingSpaces: {
+    src: exploreBubblingSpaces,
+    alt: "Explore page showing bubbling spaces and Culture Quest",
+    width: 248,
+    height: 500,
+    kind: "device",
+  },
+  stemExplorers: {
+    src: exploreStemExplorers,
+    alt: "STEM Explorers space detail",
+    width: 248,
+    height: 500,
+    kind: "device",
+  },
+  cultureQuest: {
+    src: exploreCultureQuest,
+    alt: "Culture Quest space detail",
+    width: 248,
+    height: 500,
+    kind: "device",
+  },
+  artBuds: {
+    src: exploreArtBuds,
+    alt: "Art Buds space detail",
+    width: 248,
+    height: 500,
+    kind: "device",
+  },
+  liveEvents: {
+    src: exploreLiveEvents,
+    alt: "STEM Explorers live events tab",
+    width: 248,
+    height: 500,
+    kind: "device",
+  },
+  rocketBuildHour: {
+    src: exploreRocketBuildHour,
+    alt: "Live Rocket Build Hour event screen",
+    width: 248,
+    height: 500,
     kind: "device",
   },
   liveReactions: {
     src: liveReactions,
-    alt: "A hand holds a phone playing a video, with a grid of reactions beneath it.",
+    alt: "Watching a bubblr video call",
     width: 1114,
     height: 740,
     kind: "photo",
   },
-  spacesOnTheGo: {
-    src: spacesOnTheGo,
-    alt: "A passenger on a plane holds a phone showing a list of Bubblr spaces with Join buttons.",
-    width: 1094,
-    height: 720,
+  profile: {
+    src: profile,
+    alt: "Destiny Popoola's bubblr profile page",
+    width: 317,
+    height: 620,
+    kind: "device",
+  },
+  parentAndChild: {
+    src: parentAndChild,
+    alt: "Parent and child reviewing bubblr settings together",
+    width: 540,
+    height: 300,
+    kind: "photo",
+  },
+  parentalControl: {
+    src: parentalControlHand,
+    alt: "Parental control settings in bubblr",
+    width: 469,
+    height: 617,
+    kind: "device",
+  },
+  children: {
+    src: children,
+    alt: "Kids enjoying bubblr together",
+    width: 445,
+    height: 413,
     kind: "photo",
   },
 } satisfies Record<string, Shot>;
 
+/** The original page's content, in its order. Copy is verbatim. */
 export const bubblrStory = {
   tone: "#8f8cff",
-  /** Page summary (meta description) and the closing statement. */
-  summary:
-    "A safe, playful social media app for children aged 8 to 12 — creators, interest-based spaces and live events made for them, with guardrails parents can trust.",
-  description:
-    "Bubblr is a social media experience designed specifically for children. Kids watch videos from creators whose content is reviewed for their age, join interest-based spaces such as STEM Explorers and Art Buds, and take part in live events. The product balances two audiences at once: children, who want expression, colour and play, and parents, who need visibility, consent and control. The case study covers the full arc — research, information architecture, visual identity, design system, and the final high-fidelity screens.",
+  /** Shown as "2026 • Social Media" above the title, as in the original. */
+  eyebrow: ["2026", "Social Media"],
+  intro:
+    "bubblr is a social media mobile app designed specifically for kids aged 8–12. Its purpose is to create a safe, educational, and fun digital space where children can connect, learn, and express themselves without exposure to the risks common on adult platforms, such as inappropriate content, cyberbullying, or privacy violations.",
+  /** The original "View prototype" destination, recovered from the original page's source. */
+  prototypeUrl:
+    "https://www.figma.com/proto/m2vzxfc2tcxsYgXIeAt6Vo/Bubblr-1?node-id=363-1847&p=f&t=VWHBnvnfHOFBdga9-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=354%3A1983" as
+      string | undefined,
+  heroImage: shots.hero,
   facts: [
-    { label: "Platform", value: "Mobile app" },
-    { label: "Audience", value: "Children aged 8–12 and their grown-ups" },
-    { label: "Disciplines", value: "UX/UI · Kids safety" },
+    { label: "Year", value: "2026" },
+    { label: "Platform", value: "Mobile App" },
+    { label: "Category", value: "Social Media" },
+    { label: "Scope", value: "End-to-End UI/UX Design" },
   ],
-  /** Owner-approved artwork, used exactly as supplied (also the project's carousel card). */
-  artwork: shots.artwork,
-  /** The original opening image. */
-  lifestyle: shots.heroLifestyle,
-  challenge: {
-    body: "Mainstream social platforms are built for adults: open feeds, vanity metrics, and strangers one tap away. Kids still want to share their world, and parents still want them to — but not on those terms. The design problem was to keep the joy of sharing while removing the exposure.",
-    shot: shots.theChallenge,
+  brandDesign: {
+    body: "The bubblr logo is built around a clean, bold visual identity that fuses a speech bubble with a video camera shape. This combination symbolizes safe communication and creative expression for kids aged 8–12.",
+    shot: shots.brandDesign,
   },
   problem: {
-    body: "Bubblr set out to give children aged 8 to 12 a social space of their own: videos from creators, interest-based spaces to join and live events to take part in. Every decision had to satisfy two users at once: the child using the app daily, and the guardian who decides whether it stays installed. That dual mandate shaped the brief — playful enough for a child to love, legible enough for a parent to audit in seconds.",
+    body: "Children ages 8–12 are increasingly drawn to social media, but existing platforms are designed for adults and expose kids to inappropriate content, cyberbullying, unsafe interactions, and privacy risks. Parents and educators face challenges in finding digital spaces that balance safety, creativity, and engagement for this age group.",
     shot: shots.problemStatement,
   },
-  research: {
-    body: "Conversations with parents and observation sessions with children surfaced a consistent split. Children described sharing as a way to be seen by a handful of people — cousins, best friends, a grandparent. Parents described their anxiety in terms of reach: who can see this, who can contact my child, and what happens when I'm not looking.",
-    points: [
-      "Kids don't want followers; they want a small, familiar audience.",
-      "Parents want visibility without becoming a full-time moderator.",
-      "Public metrics (likes, follower counts) create pressure children aren't equipped for.",
-      "Reading levels vary widely — copy has to work for a hesitant reader.",
+  audience: {
+    body: "To properly address the growing concern over children's exposure to unsafe online content, it is essential to focus on the target audience — kids aged 8–12. At this stage, they are curious and eager to explore digital spaces but lack the maturity to navigate risks such as inappropriate content, cyberbullying, and privacy threats.",
+    cards: [
+      {
+        title: "Common Goals",
+        points: [
+          "Safe digital exploration and social connection",
+          "Creative self-expression through media and storytelling",
+          "Positive peer interaction that builds confidence",
+          "Balanced screen time with fun and learning",
+        ],
+      },
+      {
+        title: "Pain Points",
+        points: [
+          "Parents limit screen time, creating tension between curiosity and boundaries",
+          "Too much adult content on mainstream platforms, exposing kids to unsafe material",
+          "Cyberbullying and peer pressure in online communities",
+          "Lack of privacy awareness among kids",
+        ],
+      },
+      {
+        title: "Motivations",
+        points: [
+          "Desire to connect with friends safely",
+          "Curiosity to explore digital spaces independently",
+          "Recognition and validation of creativity",
+          "Parents and educators motivated by reassurance of safety",
+        ],
+      },
+      {
+        title: "Behaviors",
+        points: [
+          "Frequent use of smartphones and tablets for connection, entertainment, and learning",
+          "Sharing content and joining videos, engaging with peers",
+          "Engaging in group chats or communities",
+          "Rarely self-monitoring or limiting their own screen time",
+        ],
+      },
+      {
+        title: "Needs",
+        points: [
+          "Safe communication tools with age-appropriate filters",
+          "Creative outlets for self-expression",
+          "Guidance and resources from parents and teachers",
+          "Positive peer interaction and educational enrichment",
+        ],
+      },
     ],
   },
-  identity: {
-    body: "Soft, rounded forms carry the brand across cards, chips, avatars and buttons. The interface is dark and calm, and one violet-to-blue gradient is kept for the actions that matter — Join, Continue, All set. Each space has its own icon and illustrated banner, so children can recognise a space before they read its name. Every label uses plain, short, friendly language: “Now let's loop in a grown-up”, “Hang tight — this usually takes a few minutes”.",
-    points: [
-      "Rounded, bubble-derived shape language across all components.",
-      "One accent gradient reserved for primary actions.",
-      "An icon and illustrated banner for every space.",
-      "Plain, friendly copy written for young readers.",
+  designSystem: {
+    heading: "Typography and Color System",
+    typeface: "Baloo 2",
+    typefaceBody:
+      "Baloo 2 is a display typeface from the Baloo font family, designed by Ek Type. It's a rounded, heavy sans-serif font that combines friendliness with readability, making it especially suitable for children-focused products, playful branding, and digital interfaces.",
+    weights: [
+      { label: "Regular", value: 400 },
+      { label: "Medium", value: 500 },
+      { label: "Semi Bold", value: 600 },
+      { label: "Bold", value: 700 },
     ],
+    /** bubblr's own product tokens, as listed in the original (not the portfolio's colours). */
+    swatches: [
+      {
+        name: "Primary Gradient",
+        value: "#7B5CFF → #45C6FF",
+        fill: "linear-gradient(90deg, #7B5CFF, #45C6FF)",
+      },
+      { name: "Background", value: "#0E1024", fill: "#0E1024" },
+      { name: "Background Deep", value: "#030A1A", fill: "#030A1A" },
+      { name: "Surface", value: "#171A30", fill: "#171A30" },
+      { name: "Surface Elevated", value: "#1F2340", fill: "#1F2340" },
+      { name: "On Surface", value: "#F2F3FB", fill: "#F2F3FB" },
+      { name: "On Surface (Secondary)", value: "#9498B8", fill: "#9498B8" },
+      { name: "On Surface (Tertiary)", value: "#6C7093", fill: "#6C7093" },
+      { name: "Stroke", value: "#2A2E50", fill: "#2A2E50" },
+    ],
+    swatchNote:
+      "Swatches sampled directly from the bubblr logo and UI screens — the blue-to-purple gradient anchors the brand mark, with deep navy and slate gray carrying through backgrounds and secondary surfaces.",
   },
   onboarding: {
-    body: "During sign-up the child loops in a grown-up, who gets an email to say it's okay while the account waits for approval. The grown-up then chooses what the child can explore, from Science Experiments to Calm & Focus Time.",
-    shot: shots.splash1,
-    caption: "Splash and Onboarding — 01",
-    more: [
-      { shot: shots.splash2, caption: "Splash and Onboarding — 02" },
-      { shot: shots.splash3, caption: "Splash and Onboarding — 03" },
-    ],
+    album: [
+      {
+        shots: [shots.splash1],
+        caption:
+          "The splash screen sets the first impression, welcoming kids with playful energy while clearly connecting them to the app's purpose.",
+      },
+      {
+        shots: [shots.nameEntry, shots.grownUpEmail, shots.waiting],
+        caption:
+          "To foster a healthy and social platform, parents are required to create a profile for their children or wards using their email addresses for approval.",
+      },
+      {
+        shots: [shots.chooseExplore],
+        caption:
+          "Parents can  also select the areas their kids can safely explore within the platform, ensuring that content access is guided and age\u2011appropriate. This process establishes accountability and safeguards access, while giving parents control over their child’s digital journey.",
+      },
+      {
+        shots: [shots.bubblePattern],
+        caption:
+          "For continuous sign\u2011in, bubblr introduces a unique pattern login system, providing both security and a playful, kid\u2011friendly way to access the platform.",
+      },
+    ] satisfies readonly AlbumSlide[],
   },
   home: {
-    body: "On Home, children see a row of creators and watch their videos. Videos play full screen, with the creator and actions alongside. Comments are replaced by a fixed set of reactions, which removes the free-text risk without removing the feeling of a response. Creator profiles show who is behind every video: their videos, followers, how long they have been on Bubblr, and their content review — “Approved for ages 8–12”.",
-    shot: shots.home1,
-    caption: "Home page — 01",
-    more: [
-      { shot: shots.home3, caption: "Home page — 03" },
-      { shot: shots.home2, caption: "Home page — 02" },
-    ],
+    /** The only album that advances on its own in the original (every 4.5 seconds). */
+    autoplay: true,
+    album: [
+      {
+        shots: [shots.homeFeed],
+        caption:
+          "A lively hub where kids safely explore creative, educational content from trusted creators.",
+      },
+      {
+        shots: [shots.missAlbert, shots.nikoJayProfile],
+        caption:
+          "I designed the profile Page as a safe, engaging space where kids can connect with trusted creators and their educational content.",
+      },
+      {
+        shots: [shots.bettySora, shots.nikoJayReel],
+        caption:
+          "This content screen gives kids a full-screen, immersive view of creator reels, making learning clearer and more engaging.",
+      },
+    ] satisfies readonly AlbumSlide[],
+    photo: shots.spacesOnTheGo,
   },
-  /** The original full-width photograph between Home and Explore. */
-  onTheGo: shots.spacesOnTheGo,
   explore: {
-    body: "From Explore, children discover spaces — communities such as STEM Explorers, Art Buds and Culture Quest — each with its own page, members, posts under For you and scheduled activities under Events, such as the live Rocket Build Hour. Joining a new space can be set to need a grown-up's approval, so a child's world grows with their guardian's knowledge.",
-    shot: shots.explore1,
-    caption: "Explore page — 01",
-    more: [
-      { shot: shots.explore2, caption: "Explore page — 02" },
-      { shot: shots.explore3, caption: "Explore page — 03" },
-    ],
+    album: [
+      {
+        shots: [shots.bubblingSpaces],
+        caption:
+          "A lively hub where kids safely explore creative, educational content from trusted creators. Designed for curiosity and storytelling, it avoids social features like likes, comments, follows, hashtags, and messaging. Instead, it focuses on discovery and engagement—helping kids connect with creators who teach, inspire, and entertain.",
+      },
+      {
+        shots: [shots.stemExplorers, shots.cultureQuest, shots.artBuds],
+        caption:
+          "In the themed bubblr community,  kids join and explore a feed of interactive posts, and respond with playful buttons instead of comments.",
+      },
+      {
+        shots: [shots.liveEvents, shots.rocketBuildHour],
+        caption:
+          "Joining an event takes kids straight into live, interactive learning sessions within their chosen space, where they can safely watch, react, and participate in real time.",
+      },
+    ] satisfies readonly AlbumSlide[],
+    photo: shots.liveReactions,
   },
-  /** The original full-width photograph after Explore. */
-  reactions: shots.liveReactions,
-  profile: { shot: shots.profile, caption: "Profile" },
-  parental: {
-    body: "The guardian's role is built into the same app. The Parental Control settings sit behind a grown-up's passcode:",
+  profile: {
+    body: "Every design choice is thoughtfully shaped to support clarity, trust, and a sense of belonging — helping kids feel guided, inspired, and connected as they explore.",
+    shot: shots.profile,
     points: [
-      "Daily screen-time limit",
-      "Strict content filter for ages 8–12",
-      "Approval before joining new spaces",
-      "Notifications about upcoming live events",
-      "Bubble Pattern Lock to log back in",
+      {
+        title: "Simplicity in Personal Dashboard",
+        body: "Users see their username and join date, giving each child a sense of identity and ownership. Quick access to saved posts and events makes it easy to revisit favorite challenges, lessons, or livestreams.",
+      },
+      {
+        title: "Functional General Hub",
+        body: "Provides a central hub for profile details, parental control, About, settings, and logout. All essentials are grouped together, keeping navigation organized, intuitive, and family-friendly.",
+      },
     ],
-    photo: shots.parentAndChild,
-    shot: shots.parentalControl,
+    parental: {
+      title: "Security Through Parental Control",
+      body: "Empowering parents to manage screen time, content access, and security settings — helping kids build healthy digital habits while giving families confidence and flexibility in how bubblr fits into their routines.",
+      photo: shots.parentAndChild,
+      shot: shots.parentalControl,
+    },
   },
-  closing: {
-    body: "Bubblr is built around creators whose content is approved for ages 8 to 12 and interest-based spaces that children join. A grown-up is looped in by email while the account waits for their approval, chooses what the child can explore, and holds the Parental Control settings — a daily screen-time limit, a strict content filter and approval before joining new spaces — behind a passcode. Children respond with a fixed set of reactions, and the visual language — rounded forms, one clear accent and plain, friendly copy — was tuned for young readers.",
+  /** The original page's closing link: MSC, shown with the year 2026. */
+  nextProjectYear: "2026",
+  impact: {
+    body: "A seamless social experience for kids aged 8–12, with features that are innovative, safe, and tailored to their needs.",
+    cards: [
+      {
+        icon: "✨",
+        title: "Innovative engagement",
+        body: "Fresh features spark curiosity and keep kids excited.",
+      },
+      {
+        icon: "🛡",
+        title: "Safe environment",
+        body: "Protects against risks like bullying or harmful content.",
+      },
+      {
+        icon: "💙",
+        title: "Confidence boost",
+        body: "Kids feel secure expressing themselves and exploring.",
+      },
+      {
+        icon: "💡",
+        title: "Creative learning",
+        body: "Encourages imagination while blending fun with education.",
+      },
+    ],
     shot: shots.children,
   },
 } as const;
 
-/** The original case study's sections, in order (labels from the original page and file names). */
+/**
+ * The original page's sections, in order. `label` is the section label on the page; `nav` is
+ * the short name the original's progress indicator shows.
+ */
 export const bubblrSections = [
-  { id: "challenge", label: "The challenge" },
-  { id: "problem", label: "Problem statement" },
-  { id: "research", label: "Research" },
-  { id: "identity", label: "Typography and colour" },
-  { id: "onboarding", label: "Splash and onboarding" },
-  { id: "home", label: "Home page" },
-  { id: "explore", label: "Explore page" },
-  { id: "profile", label: "Profile" },
-  { id: "parental-control", label: "Parental control" },
-  // The closing section's label cannot be read in the original; its statement is its heading.
-  { id: "closing", label: "Closing statement" },
+  { id: "overview", label: "Overview", nav: "Overview" },
+  { id: "brand-design", label: "Brand Design", nav: "Brand Design" },
+  { id: "problem", label: "Problem Statement", nav: "Problem" },
+  { id: "audience", label: "Target Audience", nav: "Audience" },
+  { id: "design-system", label: "Design System", nav: "Design System" },
+  { id: "onboarding", label: "Splash and Onboarding", nav: "Onboarding" },
+  { id: "home", label: "Home page", nav: "Home page" },
+  { id: "explore", label: "Explore page", nav: "Explore page" },
+  { id: "profile", label: "Profile", nav: "Profile" },
+  { id: "impact", label: "bubblr Impact & Solution", nav: "Impact" },
 ] as const;
 
 export type BubblrSectionId = (typeof bubblrSections)[number]["id"];
@@ -308,7 +496,7 @@ export type BubblrSectionId = (typeof bubblrSections)[number]["id"];
 export const bubblr: CaseStudy = {
   slug: "bubblr",
   tone: bubblrStory.tone,
-  hero: { variant: "editorial", summary: bubblrStory.summary },
+  hero: { variant: "immersive", summary: bubblrStory.intro },
   facts: bubblrStory.facts,
-  sections: bubblrSections.map((s) => ({ id: s.id, label: s.label, title: s.label, blocks: [] })),
+  sections: bubblrSections.map((s) => ({ id: s.id, label: s.label, blocks: [] })),
 };

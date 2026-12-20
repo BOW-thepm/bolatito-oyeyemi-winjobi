@@ -7,7 +7,7 @@ import { CaseBlock } from "./CaseBlocks";
 import { CaseHero } from "./CaseHero";
 
 /** Highlights the section currently in view. */
-function useActiveSection(ids: readonly string[]) {
+export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | undefined>(ids[0]);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -26,6 +26,38 @@ function useActiveSection(ids: readonly string[]) {
     return () => observer.disconnect();
   }, [ids]);
   return active;
+}
+
+/** Sticky list of a case study's sections, highlighting the one in view (wide screens). */
+export function SectionNav({
+  sections,
+  active,
+}: {
+  sections: readonly { id: string; label: string }[];
+  active: string | undefined;
+}) {
+  return (
+    <nav aria-label="Case study sections" className="hidden lg:block">
+      <ol className="sticky top-[calc(var(--header-height)+3rem)] mt-section space-y-1 border-l border-line">
+        {sections.map((s) => (
+          <li key={s.id}>
+            <a
+              href={`#${s.id}`}
+              aria-current={active === s.id ? "location" : undefined}
+              className={cn(
+                "-ml-px block border-l py-1.5 pl-4 text-small transition-colors duration-(--duration-base)",
+                active === s.id
+                  ? "border-(--tone) text-fg"
+                  : "border-transparent text-fg-subtle hover:text-fg-muted",
+              )}
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
 }
 
 /** The reusable case-study layout: hero, notices, then the project's own sequence of sections. */
@@ -55,26 +87,7 @@ export function CaseStudyView({ study, title }: { study: CaseStudy; title: strin
       )}
 
       <Container className="grid gap-x-14 pb-section lg:grid-cols-[11rem_minmax(0,1fr)]">
-        <nav aria-label="Case study sections" className="hidden lg:block">
-          <ol className="sticky top-[calc(var(--header-height)+3rem)] mt-section space-y-1 border-l border-line">
-            {study.sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  aria-current={active === s.id ? "location" : undefined}
-                  className={cn(
-                    "-ml-px block border-l py-1.5 pl-4 text-small transition-colors duration-(--duration-base)",
-                    active === s.id
-                      ? "border-(--tone) text-fg"
-                      : "border-transparent text-fg-subtle hover:text-fg-muted",
-                  )}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <SectionNav sections={study.sections} active={active} />
 
         <div>
           {study.sections.map((section) => (

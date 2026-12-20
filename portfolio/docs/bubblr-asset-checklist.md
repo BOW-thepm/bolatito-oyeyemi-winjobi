@@ -537,3 +537,45 @@ Left out rather than written from scratch. Needed from the owner to complete the
 - Parental control: the original heading and paragraph.
 - Closing: the original statement, the four features (icons, titles, descriptions) and the
   section label.
+
+## Rebuilt from the original AppDeploy page (December 2026)
+
+The owner's screenshots of the original Bubblr page replace "Image 3" as the source of truth.
+Every section, label, paragraph, card, colour value and the next-project link are reproduced
+verbatim; the earlier sections (The challenge, Research, Typography and colour, Parental control,
+Closing statement) and their copy are gone.
+
+The original page's own exports were recovered from its source (the AppDeploy page) into
+`app/assets/images/bubblr/original-page/`, unmodified. Web copies are made by
+`scripts/bubblr_presentation.py`; the guardian email is covered in two onboarding screens.
+
+| Original section         | Image(s), in order                                                                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Overview                 | hero-lifestyle (framed 16:9, as in the original); View prototype links to the original Figma prototype                                                       |
+| Brand Design             | brand-design-phone (original transparent export) on a dark panel                                                                                             |
+| Problem Statement        | problem-statement                                                                                                                                            |
+| Target Audience          | four cards in two columns, then Needs on its own (no image)                                                                                                  |
+| Design System            | Baloo 2 specimen set in Baloo 2 (self-hosted, OFL) and nine swatches                                                                                         |
+| Splash and Onboarding    | album 01–04: splash-onboarding-1; name entry + grown-up email + waiting for approval; choose what to explore; bubble pattern login                           |
+| Home page                | album 01–03 (advances by itself, as in the original): creators feed; Miss Albert + Niko & Jay profiles; Betty Sora + Niko & Jay reels; then spaces-on-the-go |
+| Explore page             | album 01–03: bubbling spaces; STEM Explorers + Culture Quest + Art Buds; live events + Rocket Build Hour; then live-reactions                                |
+| Profile                  | profile; parent-and-child; parental-control-hand (original transparent export) on a dark panel                                                               |
+| bubblr Impact & Solution | four cards with the original emoji; children-on-sofa framed 4:5, as in the original                                                                          |
+
+Each album slide shows its own original caption in place of the section paragraph, as the
+original does. Alt texts are the original page's.
+
+Resolved (December 2026): the fourth onboarding image (bubble pattern login), the View prototype
+destination, the dark-panel exports and the Baloo 2 specimen all came from the original page's
+source. The hero's 3 px light strip is trimmed in the web copy only (the original file is
+unchanged).
+
+Notes:
+
+- The original page swaps the Parental Control hand for the parent-and-child photo at runtime
+  (`bubblr-parental-control-image-1.png`), which would show that photo twice. The owner's
+  screenshots show the hand, so the hand is used.
+- Earlier web copies no longer shown on the page (splash-onboarding-2/-3, home-1..3, explore-1..3,
+  the-challenge, parental-control) are left in place; they can be removed once approved.
+- **MSC year.** Shown as 2026 on Bubblr's next-project link only, as on the original page; MSC's
+  own year stays unconfirmed elsewhere.

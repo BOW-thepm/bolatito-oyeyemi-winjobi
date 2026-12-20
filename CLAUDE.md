@@ -88,25 +88,33 @@ approval.
 - The owner's screens in `portfolio/app/assets/images/bubblr/` are the final product and the
   authority for features and navigation (creators, spaces, Home / Explore / Search / Profile,
   video and reactions, parental control). Never edit those originals; web copies come from
-  `portfolio/scripts/bubblr_presentation.py` (the guardian email is removed in the copy).
-- `bubblr/TV - 1(1).webp` is the owner-approved artwork: Bubblr's carousel card, fallback
-  cover and case-study opening. Use it exactly as supplied: never re-encode, crop,
-  recolour or recreate it, and always show it whole.
-- Bubblr has its own layout (`app/components/case-study/bubblr/`); other case studies keep
-  the shared one. Age range 8–12 (from the screens). Missing visuals are omitted, never
-  replaced by placeholders. Unverified test results stay under "Awaiting confirmation".
-- The page follows the original case study's sequence (owner's Image 3): opening, details,
-  challenge, problem statement, research, typography and colour, splash and onboarding, home,
-  explore, profile, parental control, closing. Later screens go inside those sections; no extra
-  chapters and no standalone testing section. Original copy that can't be recovered is left out
-  and listed, never written from scratch.
+  `portfolio/scripts/bubblr_presentation.py` (the guardian email is removed in the copies).
+  The original page's own exports (album screens, transparent Brand Design phone and Parental
+  Control hand) are in `bubblr/original-page/`, also never edited.
+- `bubblr/TV - 1(1).webp` is the owner-approved artwork: Bubblr's carousel card and fallback
+  cover. Use it exactly as supplied: never re-encode, crop, recolour or recreate it, and always
+  show it whole. (Owner revision: it is no longer the case-study opening.)
+- **Source of truth (owner revision, December 2026):** the original Bubblr case-study page
+  (AppDeploy), supplied as screenshots. Its sections, labels, copy, metadata, colour values and
+  image order are reproduced verbatim in `app/content/case-studies/bubblr.ts`; never paraphrase,
+  rename or add. Order: overview (2026 • Social Media, bubblr, intro, View prototype, hero photo,
+  Year / Platform / Category / Scope), Brand Design, Problem Statement, Target Audience, Design
+  System, Splash and Onboarding, Home page, Explore page, Profile, bubblr Impact & Solution, then
+  Next project MSC · 2026. Bubblr's details are owner-confirmed and shown on its page. Albums
+  keep the original slides (onboarding 01–04, Home 01–03, Explore 01–03) and per-slide captions;
+  only Home advances by itself (pausable, still under reduced motion). View prototype links to
+  the original Figma prototype.
+- Bubblr has its own component (`app/components/case-study/bubblr/`) inside the shared
+  framework: Cosmic Defender's immersive opening, the shared details row, section navigation
+  and section labels. Other case studies keep the shared layout. Missing visuals are omitted,
+  never replaced by placeholders.
 - Copy changes and open questions: `portfolio/docs/bubblr-asset-checklist.md`.
 
 ## Content and assets
 
 - Project data lives only in `portfolio/app/content/projects.ts`.
-- Case-study categories and years are **unconfirmed**, except Bubblr's year (2026, confirmed
-  by the owner; shown only in the carousel caption). Keep them `status: "unconfirmed"`
+- Case-study categories and years are **unconfirmed**, except Bubblr's (2026, Social Media,
+  confirmed by the owner; shown in the carousel caption and on Bubblr's own page). Keep them `status: "unconfirmed"`
   and hidden (`displayMeta()` returns null) until the owner confirms them. Never present
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie

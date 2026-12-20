@@ -114,40 +114,99 @@ test("case studies link to the next project in sequence", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Medicare Supply Chain (MSC)");
 });
 
-test("Bubblr case study follows the original sequence with the original assets", async ({
+test("Bubblr case study follows the original page's sequence, copy and assets", async ({
   page,
 }) => {
   await page.goto("/projects/bubblr");
   const main = page.getByRole("main");
   await expect(main.locator("h1")).toHaveText("Bubblr");
-  const sections = [
-    "The challenge",
-    "Problem statement",
-    "Research",
-    "Typography and colour",
-    "Splash and onboarding",
+  await expect(main.getByText("2026 • Social Media")).toBeVisible();
+  for (const [label, value] of [
+    ["Year", "2026"],
+    ["Platform", "Mobile App"],
+    ["Category", "Social Media"],
+    ["Scope", "End-to-End UI/UX Design"],
+  ])
+    await expect(main.locator("dl")).toContainText(`${label}${value}`);
+  const headings = await main.getByRole("heading", { level: 2 }).allTextContents();
+  expect(headings).toEqual([
+    "Brand Design",
+    "Problem Statement",
+    "Target Audience",
+    "Typography and Color System",
+    "Splash and Onboarding",
     "Home page",
     "Explore page",
     "Profile",
-    "Parental control",
-  ];
-  const headings = await main.getByRole("heading", { level: 2 }).allTextContents();
-  // In the original order, followed by the closing statement.
-  expect(headings.slice(0, sections.length)).toEqual(sections);
-  expect(headings[sections.length]).toMatch(/aged 8 to 12/);
-  // The standalone testing section is not part of the original case study.
-  await expect(main.getByText("Tested with both audiences")).toHaveCount(0);
-  // The approved artwork plus the 18 original assets; no placeholder frames.
+    "bubblr Impact & Solution",
+  ]);
+  // The original View prototype destination, in the hero.
+  await expect(main.getByRole("link", { name: /View prototype/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.figma\.com\/proto\/m2vzxfc2tcxsYgXIeAt6Vo\/Bubblr-1\?/,
+  );
+  // Original copy, verbatim (spot checks of each kind of content).
+  await expect(main).toContainText("Rarely self-monitoring or limiting their own screen time");
+  await expect(main).toContainText("#7B5CFF → #45C6FF");
+  await expect(main).toContainText("by Ek Type. It's a rounded, heavy sans-serif font");
+  await expect(main).toContainText("Encourages imagination while blending fun with education.");
+  // The 26 original images (album slides included); no placeholder frames.
   const images = main.locator("img");
-  await expect(images).toHaveCount(19);
+  await expect(images).toHaveCount(26);
   for (const src of await images.evaluateAll((els) => els.map((e) => e.getAttribute("src"))))
     expect(src).toMatch(/\/assets\/.*\.webp$/);
   await expect(main.getByText("Image pending")).toHaveCount(0);
+  // Closes with the original next-project treatment.
+  const next = page.getByRole("navigation", { name: "Next project" });
+  await expect(next.getByRole("link")).toHaveText(/^MSC/);
+  await expect(next).toContainText("2026");
+});
+
+test("Bubblr albums step through their slides and captions with the controls", async ({ page }) => {
+  await page.goto("/projects/bubblr");
+  const section = page.locator("#onboarding");
+  const album = page.getByRole("region", { name: "Splash and Onboarding album" });
+  const counter = album.getByText(/^Album · /);
+  await expect(counter).toHaveText("Album · 01 / 04");
+  await expect(section).toContainText("The splash screen sets the first impression");
+  await album.getByRole("button", { name: "Next image" }).click();
+  await expect(counter).toHaveText("Album · 02 / 04");
+  await expect(section).toContainText("parents are required to create a profile");
+  await expect(album.getByRole("img", { name: "Grown-up email onboarding screen" })).toBeVisible();
+  // Keyboard: Previous twice from 02 wraps round to the fourth slide, the bubble pattern login.
+  await album.getByRole("button", { name: "Previous image" }).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await expect(counter).toHaveText("Album · 04 / 04");
+  await expect(section).toContainText("unique pattern login system");
+  await expect(album.getByRole("img", { name: "Bubble pattern login screen" })).toBeVisible();
+
+  // Home page: the only album that advances by itself; it can be paused.
+  const home = page.getByRole("region", { name: "Home page album" });
+  await expect(home.getByText(/^Album · /)).toHaveText("Album · 01 / 03");
+  await expect(home.getByRole("button", { name: "Pause album" })).toBeVisible();
+  await home.getByRole("button", { name: "Next image" }).click();
+  await expect(page.locator("#home")).toContainText(
+    "I designed the profile Page as a safe, engaging space",
+  );
+  await expect(home.getByRole("button", { name: "Play album" })).toBeVisible();
+});
+
+test.describe("under reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("Bubblr's Home album stays still", async ({ page }) => {
+    await page.goto("/projects/bubblr");
+    const home = page.getByRole("region", { name: "Home page album" });
+    await home.scrollIntoViewIfNeeded();
+    await expect(home.getByRole("button", { name: "Play album" })).toBeVisible();
+    await page.waitForTimeout(5000);
+    await expect(home.getByText(/^Album · /)).toHaveText("Album · 01 / 03");
+  });
 });
 
 test("case-study pages show no unconfirmed category or year", async ({ page }) => {
   for (const [path, words] of [
-    ["/projects/bubblr", ["Social"]],
     ["/projects/paydayhub", ["Fintech", "2025"]],
     ["/projects/cosmic-defender", ["Web Game", "2026"]],
     ["/projects/msc", ["E-commerce", "2025"]],

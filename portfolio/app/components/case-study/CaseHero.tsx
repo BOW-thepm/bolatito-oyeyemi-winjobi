@@ -6,7 +6,8 @@ import type { CaseStudy } from "~/content/case-studies/types";
 import { cn } from "~/lib/cn";
 import { CaseMedia } from "./CaseMedia";
 
-function BackLink() {
+/** "All projects" link at the top of every case study. */
+export function BackLink() {
   return (
     <Link
       to="/projects"
@@ -27,7 +28,8 @@ function Eyebrow() {
   );
 }
 
-function Facts({ facts, className }: { facts: CaseStudy["facts"]; className?: string }) {
+/** The project details row (label over value) shared by every case-study opening. */
+export function Facts({ facts, className }: { facts: CaseStudy["facts"]; className?: string }) {
   return (
     <dl
       className={cn(
@@ -45,6 +47,22 @@ function Facts({ facts, className }: { facts: CaseStudy["facts"]; className?: st
   );
 }
 
+/** The immersive opening's backdrop: a tone glow over a faint grid (Cosmic Defender, Bubblr). */
+export function ImmersiveBackdrop() {
+  return (
+    <>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent_70%),radial-gradient(40%_40%_at_85%_80%,color-mix(in_oklab,var(--color-brand)_16%,transparent),transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] [mask-image:radial-gradient(70%_70%_at_50%_40%,black,transparent)] [background-size:56px_56px]"
+      />
+    </>
+  );
+}
+
 /**
  * Three openings, chosen per project:
  * - editorial: title and summary set like a magazine spread, product image below (MSC, PaydayHub)
@@ -57,14 +75,7 @@ export function CaseHero({ study, title }: { study: CaseStudy; title: string }) 
   if (hero.variant === "immersive") {
     return (
       <header className="relative isolate overflow-hidden border-b border-line">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent_70%),radial-gradient(40%_40%_at_85%_80%,color-mix(in_oklab,var(--color-brand)_16%,transparent),transparent_70%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] [mask-image:radial-gradient(70%_70%_at_50%_40%,black,transparent)] [background-size:56px_56px]"
-        />
+        <ImmersiveBackdrop />
         <Container size="wide" className="pt-10">
           <BackLink />
         </Container>
