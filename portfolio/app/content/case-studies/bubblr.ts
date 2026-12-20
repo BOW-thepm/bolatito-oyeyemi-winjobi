@@ -24,7 +24,9 @@ import problemStatement from "~/assets/images/bubblr-presentation/problem-statem
 import profile from "~/assets/images/bubblr-presentation/profile.webp";
 import spacesOnTheGo from "~/assets/images/bubblr-presentation/spaces-on-the-go.webp";
 import splash1 from "~/assets/images/bubblr-presentation/splash-onboarding-1.webp";
-import type { CaseStudy } from "./types";
+import type { AlbumSlide, CaseStudy, Shot } from "./types";
+
+export type { AlbumSlide, Shot, ShotKind } from "./types";
 
 /**
  * Bubblr case study.
@@ -44,27 +46,6 @@ import type { CaseStudy } from "./types";
  * Albums keep the original's slides: each slide shows one or more screens and has its own
  * caption, which replaces the section's paragraph while the slide is shown (as in the original).
  */
-
-/** How an image sits on the dark page. */
-export type ShotKind =
-  /** Photograph or photo mockup with its own background: rounded frame. */
-  | "photo"
-  /** Device render on a transparent background: sits on a dark panel. */
-  | "device";
-
-export interface Shot {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  kind: ShotKind;
-}
-
-/** One album slide: its screens, side by side, and the caption shown with it. */
-export interface AlbumSlide {
-  shots: readonly Shot[];
-  caption: string;
-}
 
 const shots = {
   hero: {

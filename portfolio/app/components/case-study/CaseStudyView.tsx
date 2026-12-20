@@ -5,6 +5,7 @@ import type { CaseStudy } from "~/content/case-studies/types";
 import { cn } from "~/lib/cn";
 import { CaseBlock } from "./CaseBlocks";
 import { CaseHero } from "./CaseHero";
+import { StoryOpening } from "./StoryOpening";
 
 /** Highlights the section currently in view. */
 export function useActiveSection(ids: readonly string[]) {
@@ -67,7 +68,18 @@ export function CaseStudyView({ study, title }: { study: CaseStudy; title: strin
 
   return (
     <article style={{ "--tone": study.tone } as CSSProperties}>
-      <CaseHero study={study} title={title} />
+      {study.hero.variant === "story" ? (
+        <StoryOpening
+          title={title}
+          eyebrow={study.hero.eyebrow ?? []}
+          intro={study.hero.summary}
+          action={study.hero.action}
+          album={study.hero.album && { label: `${title} overview`, slides: study.hero.album }}
+          facts={study.facts}
+        />
+      ) : (
+        <CaseHero study={study} title={title} />
+      )}
 
       {(study.notice || study.draft) && (
         <Container className="mt-block space-y-3">

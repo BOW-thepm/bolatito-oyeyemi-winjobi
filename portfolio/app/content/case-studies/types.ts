@@ -61,10 +61,14 @@ export interface CaseStudy {
   slug: string;
   /** Hero composition: each project chooses the opening that suits its story. */
   hero: {
-    variant: "editorial" | "cinematic" | "immersive";
+    variant: "editorial" | "cinematic" | "immersive" | "story";
     summary: string;
     media?: Media;
     action?: { label: string; href: string };
+    /** "story" only: the metadata line above the title, e.g. ["2026", "E-Commerce"]. */
+    eyebrow?: readonly string[];
+    /** "story" only: the opening album under the summary. */
+    album?: readonly AlbumSlide[];
   };
   /** Project accent used for markers and glows inside this case study only. */
   tone: string;
@@ -74,6 +78,28 @@ export interface CaseStudy {
   /** Shown while copy or images are awaiting the owner's confirmation. */
   draft?: string;
   sections: readonly CaseSection[];
+}
+
+/** How an image sits on the dark page. */
+export type ShotKind =
+  /** Photograph or photo mockup with its own background: rounded frame. */
+  | "photo"
+  /** Device render on a transparent background: sits on a dark panel. */
+  | "device";
+
+export interface Shot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  kind: ShotKind;
+}
+
+/** One album slide: its screens, side by side, and the caption shown with it. */
+export interface AlbumSlide {
+  shots: readonly Shot[];
+  /** Shown in place of the section paragraph while the slide is shown (section albums). */
+  caption?: string;
 }
 
 export const isPending = (m: Media): m is PendingMedia => "pending" in m;

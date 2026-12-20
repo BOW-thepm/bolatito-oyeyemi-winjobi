@@ -2,34 +2,75 @@ import mscAdmin from "~/assets/images/msc-admin.webp";
 import mscBuyerCenter from "~/assets/images/msc-buyer-center.webp";
 import mscH5 from "~/assets/images/msc-h5.webp";
 import mscPc from "~/assets/images/msc-pc.webp";
+import heroOverview from "~/assets/images/msc-presentation/msc-hero-1-overview.webp";
+import heroBuyerCenter from "~/assets/images/msc-presentation/msc-hero-2-buyer-center.webp";
+import heroAdmin from "~/assets/images/msc-presentation/msc-hero-3-admin.webp";
 import type { CaseStudy } from "./types";
 
 /**
  * Copy: verbatim from the legacy MscCaseStudy component.
  * Images: the four genuine MSC presentation exports from the repository.
- * Left out until confirmed: year/status, team size (the repo has two conflicting values),
- * and the 100% / 50+ / In Prod figures from the reference.
+ *
+ * Opening (owner revision, December 2026): the original MSC case-study page (AppDeploy, supplied
+ * as screenshots) is the source of truth. The hero uses Bubblr's story opening with MSC's own
+ * content: the metadata line, title, summary, the original three-image album (images recovered
+ * unedited from that page, alt texts as in the original) and its details row, verbatim. The
+ * original shows 2026 in the metadata line and "2025 · Ongoing project" as the Year; both are
+ * reproduced as they appear (flagged in docs/msc-asset-checklist.md).
+ * The rest of the page is unchanged for now: left out there until confirmed are the
+ * 100% / 50+ / In Prod figures from the reference.
  */
 export const msc: CaseStudy = {
   slug: "msc",
   tone: "#2fc6a5",
   hero: {
-    variant: "editorial",
+    variant: "story",
+    eyebrow: ["2026", "E-Commerce"],
     summary:
       "A digital platform that connects licensed pharmacies with verified pharmaceutical suppliers and distributors in Nigeria.",
-    media: {
-      src: mscPc,
-      alt: "MSC PC: the desktop B2B marketplace for structured pharmaceutical procurement",
-      width: 1600,
-      height: 900,
-    },
+    album: [
+      {
+        shots: [
+          {
+            src: heroOverview,
+            alt: "MSC storefront on desktop and mobile",
+            width: 1046,
+            height: 602,
+            kind: "device",
+          },
+        ],
+      },
+      {
+        shots: [
+          {
+            src: heroBuyerCenter,
+            alt: "MSC Buyer Center dashboard",
+            width: 900,
+            height: 640,
+            kind: "device",
+          },
+        ],
+      },
+      {
+        shots: [
+          {
+            src: heroAdmin,
+            alt: "MSC Admin dashboard with analytics",
+            width: 900,
+            height: 640,
+            kind: "device",
+          },
+        ],
+      },
+    ],
   },
   notice:
     "Confidentiality notice — some product details, workflows, and screens have been generalized or omitted to respect confidentiality agreements.",
   facts: [
+    { label: "Year", value: "2025 · Ongoing project" },
     { label: "Platform", value: "Mobile & Desktop" },
+    { label: "Team", value: "1 PM, 1 UX, 3 Devs" },
     { label: "Scope", value: "End-to-End UI/UX Design" },
-    { label: "Products", value: "H5 · PC · Buyer Center · Admin" },
   ],
   sections: [
     {

@@ -205,11 +205,45 @@ test.describe("under reduced motion", () => {
   });
 });
 
+test("MSC opens with the story opening and its original hero album", async ({ page }) => {
+  await page.goto("/projects/msc");
+  const main = page.getByRole("main");
+  const header = main.locator("header#overview");
+  await expect(header.locator("h1")).toHaveText("Medicare Supply Chain (MSC)");
+  await expect(header.getByText("2026 • E-Commerce")).toBeVisible();
+  await expect(header).toContainText(
+    "A digital platform that connects licensed pharmacies with verified pharmaceutical suppliers and distributors in Nigeria.",
+  );
+  for (const [label, value] of [
+    ["Year", "2025 · Ongoing project"],
+    ["Platform", "Mobile & Desktop"],
+    ["Team", "1 PM, 1 UX, 3 Devs"],
+    ["Scope", "End-to-End UI/UX Design"],
+  ])
+    await expect(header.locator("dl")).toContainText(`${label}${value}`);
+  const album = header.getByRole("region", { name: "Medicare Supply Chain (MSC) overview album" });
+  const counter = album.getByText(/^Album · /);
+  await expect(counter).toHaveText("Album · 01 / 03");
+  await expect(
+    album.getByRole("img", { name: "MSC storefront on desktop and mobile" }),
+  ).toBeVisible();
+  await album.getByRole("button", { name: "Next image" }).click();
+  await expect(counter).toHaveText("Album · 02 / 03");
+  await expect(album.getByRole("img", { name: "MSC Buyer Center dashboard" })).toBeVisible();
+  await album.getByRole("button", { name: "Previous image" }).click();
+  await album.getByRole("button", { name: "Previous image" }).click();
+  await expect(counter).toHaveText("Album · 03 / 03");
+  await expect(
+    album.getByRole("img", { name: "MSC Admin dashboard with analytics" }),
+  ).toBeVisible();
+  // The rest of the page is unchanged: it still opens with The challenge.
+  await expect(main.getByRole("heading", { level: 2 }).first()).toHaveText("The challenge");
+});
+
 test("case-study pages show no unconfirmed category or year", async ({ page }) => {
   for (const [path, words] of [
     ["/projects/paydayhub", ["Fintech", "2025"]],
     ["/projects/cosmic-defender", ["Web Game", "2026"]],
-    ["/projects/msc", ["E-commerce", "2025"]],
   ] as const) {
     await page.goto(path);
     const main = page.getByRole("main");
