@@ -1,6 +1,3 @@
-import adebosipoBadiru from "~/assets/images/adebosipo-badiru.webp";
-import sajadHaidary from "~/assets/images/sajad-haidary.webp";
-
 /**
  * Homepage content carried over from the former portfolio (src/components at the repository
  * root): HeroSection, AboutSection, SkillBars, ToolsSection, ProjectsSection,
@@ -81,39 +78,17 @@ export const work = {
   title: ["A small body of ", "considered work", "."],
 } as const;
 
-export interface Testimonial {
-  name: string;
-  position: string;
-  company: string;
-  content: string;
-  avatar?: string;
-}
-
 /**
- * The two testimonials with a named, attributable source in the former portfolio.
- * The third quote there ("Amaka Obi, Product Manager, Fintech Startup") is held back until
- * the owner confirms it is genuine: it names no company and has no photo.
+ * Testimonials section: the letters themselves are in content/testimonials.ts (verbatim). The
+ * introduction ("Kind words", "Letters from collaborators") is the owner's (December 2026);
+ * the supporting line is new copy describing who the letters come from.
  */
 export const testimonials = {
   index: "(04) Testimonials",
-  items: [
-    {
-      name: "Sajad Haidary",
-      position: "Technical Manager and Team Lead",
-      company: "RefuCare",
-      content:
-        "I had the pleasure of working with Bow on the UI/UX design of our healthcare application, and I can confidently say that she is a talented and dedicated designer who brings both creativity and precision to her work. From day one, Bow showed a deep understanding of user-centered design principles and transformed complex healthcare workflows into intuitive, seamless experiences for our users. Her attention to detail, responsiveness to feedback, and collaborative spirit made the entire design process smooth and efficient.",
-      avatar: sajadHaidary,
-    },
-    {
-      name: "Adebosipo Badiru",
-      position: "MD/CEO",
-      company: "PaydayHub Online",
-      content:
-        "Working with BOW on the PaydayHub project was an absolute game-changer. She designed both our main landing page (paydayhubonline.com) and the complete customer dashboard portal with incredible attention to detail. BOW has a rare talent for balancing high-end, modern aesthetics with clean, user-centric UX. She took complex financial workflows, like user onboarding, loan applications and repayment tracking, and transformed them into seamless, intuitive screens that our users love. The landing page design immediately elevated our brand authority and boosted our conversion rates. If you need a world-class UI/UX designer who truly understands user behaviour and modern fintech branding, I cannot recommend BOW highly enough!",
-      avatar: adebosipoBadiru,
-    },
-  ] satisfies Testimonial[],
+  eyebrow: "Kind words",
+  title: ["Letters from ", "collaborators"],
+  intro:
+    "Notes from the founders and team leads I've designed alongside. Open an envelope to read the letter.",
 };
 
 export const faq = {

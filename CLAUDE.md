@@ -75,6 +75,12 @@ approval.
   unconfirmed. The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
+- Testimonials (owner revision, December 2026): "Kind words / Letters from collaborators", an
+  envelope wall (`app/components/testimonials/TestimonialWall.tsx`, reusable, data-driven), never
+  a slider, carousel or plain card grid. Letters live in `app/content/testimonials.ts`, verbatim
+  (paragraphs as supplied); `testimonialsFor(slug)` gives a project's letters (Nnamdi Chidozie
+  Nna's is Property Boss's). Hover opens with a mouse; tap, click, Enter or Space keeps one open;
+  Escape closes; every quote stays readable by screen readers.
 - Smart cursor: fine pointers only, never replaces the native cursor.
 - Header: Home and Projects only. Footer: no About link.
 - Contact: the homepage's closing section only (heading, copy, email, Start a

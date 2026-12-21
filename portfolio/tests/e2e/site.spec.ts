@@ -380,6 +380,60 @@ test.describe("splash", () => {
   });
 });
 
+test.describe("testimonial wall", () => {
+  test("each letter opens from its envelope and closes again", async ({ page }, info) => {
+    await page.goto("/");
+    const wall = page.locator("#testimonials");
+    await expect(wall.getByRole("heading", { level: 2 })).toHaveText("Letters from collaborators");
+    await expect(wall).toContainText("Kind words");
+    const envelopes = wall.getByRole("button", { name: /^Letter from / });
+    await expect(envelopes).toHaveCount(3);
+    for (const name of ["Sajad Haidary", "Adebosipo Badiru", "Nnamdi Chidozie Nna"])
+      await expect(
+        wall.getByRole("button", { name: new RegExp(`^Letter from ${name},`) }),
+      ).toHaveAttribute("aria-expanded", "false");
+    // Every letter is complete in the page, open or not (screen readers can always read it).
+    await expect(wall).toContainText(
+      "Working with Bolatito on the product design for PropertyBoss Africa Limited has been an absolute pleasure. From the outset, she showed professionalism, deep expertise, and a proactive hands-on approach to every stage of our design process.",
+    );
+    await expect(wall).toContainText(
+      "She brought thoughtful solutions to the table to make navigating PropertyBoss seamless for our users. Any team looking for a dedicated, sharp, and user-focused product designer would be lucky to have her.",
+    );
+    await expect(wall).toContainText("Founder & Chief Executive Officer, PropertyBoss");
+
+    const first = envelopes.nth(0);
+    const third = envelopes.nth(2);
+    const letter = (button: typeof first) =>
+      button.getAttribute("aria-controls").then((id) => page.locator(`#${id}`));
+
+    // Mouse (settled page): hovering opens it, leaving puts the letter back.
+    if (info.project.name === "desktop") {
+      await envelopes.nth(1).hover();
+      await expect(envelopes.nth(1)).toHaveAttribute("aria-expanded", "true");
+      await page.mouse.move(5, 5);
+      await expect(envelopes.nth(1)).toHaveAttribute("aria-expanded", "false");
+    }
+
+    // Click (or tap) opens a letter and keeps it open; opening another closes it.
+    await third.scrollIntoViewIfNeeded();
+    await third.click();
+    await expect(third).toHaveAttribute("aria-expanded", "true");
+    await expect(await letter(third)).toBeInViewport({ ratio: 0.2 });
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(third).toHaveAttribute("aria-expanded", "false");
+
+    // Keyboard: Enter or Space toggles, Escape closes.
+    await first.focus();
+    await page.keyboard.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press(" ");
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
 test.describe("homepage", () => {
   test("keeps the former portfolio's sections in order", async ({ page }) => {
     await page.goto("/");
@@ -389,7 +443,7 @@ test.describe("homepage", () => {
       /Skills & expertise/,
       /Tools that shape/,
       /considered work/,
-      /Testimonials/,
+      /Letters from collaborators/,
       /before you ask/,
       /Let's build it/,
     ];
