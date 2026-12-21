@@ -8,9 +8,11 @@
 // - MSC keeps its genuine design export: msc-h5.webp scaled 120% and cropped to 4:3 around the two
 //   phones, with only its name set over a soft shade at the bottom.
 //
-// - Bubblr and PaydayHub are not rendered: their cards are the owner's approved images, used
-//   as supplied (app/assets/images/bubblr/TV - 1(1).webp and
-//   app/assets/images/paydayhub/paydayhub-thumbnail.webp, see app/content/carousel.ts).
+// - Bubblr, PaydayHub and Property Boss are not rendered: their cards are the owner's approved
+//   images, used as supplied (app/assets/images/bubblr/TV - 1(1).webp,
+//   app/assets/images/paydayhub/paydayhub-thumbnail.webp and
+//   app/assets/images/property-boss/property-boss-devices-in-cinematic-rocks.webp, see
+//   app/content/carousel.ts).
 //
 // The project name and year are shown under the card by the page.
 //
@@ -35,7 +37,6 @@ const tones = {
   jeangenie: "#7c83f0",
   feetz: "#ef7a4f",
   refucare: "#4fc28a",
-  "property-boss": "#e0608f",
 };
 
 const read64 = (...p) => readFileSync(resolve(root, ...p)).toString("base64");
@@ -98,7 +99,7 @@ const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: W, height: H } });
 const only = process.argv.slice(2);
 for (const project of projects) {
-  if (project.slug === "bubblr" || project.slug === "paydayhub") continue;
+  if (["bubblr", "paydayhub", "property-boss"].includes(project.slug)) continue;
   if (only.length && !only.includes(project.slug)) continue;
   await tab.setContent(page(project));
   await tab.evaluate(() => document.fonts.ready);

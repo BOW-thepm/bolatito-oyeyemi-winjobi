@@ -3,6 +3,7 @@ import { ButtonLink } from "~/components/ui/Button";
 import type { Block } from "~/content/case-studies/types";
 import { cn } from "~/lib/cn";
 import { CaseMedia } from "./CaseMedia";
+import { Album, ShotImage, panel } from "./StoryOpening";
 
 const columns = {
   2: "sm:grid-cols-2",
@@ -11,6 +12,8 @@ const columns = {
 } as const;
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
+
+const screenColumns = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" } as const;
 
 /** Renders one content block. Every case study is composed from these. */
 export function CaseBlock({ block }: { block: Block }) {
@@ -168,6 +171,96 @@ export function CaseBlock({ block }: { block: Block }) {
             {block.label}
           </ButtonLink>
         </div>
+      );
+
+    case "tags":
+      return (
+        <ul className="flex flex-wrap gap-2.5">
+          {block.items.map((item) => (
+            <li
+              key={item}
+              className="rounded-pill border border-line bg-raised px-4 py-2 text-small text-fg"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      );
+
+    case "approach":
+      return (
+        <div className="grid overflow-hidden rounded-card border border-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          {/* The original's highlighted panel: the project tone with dark text. */}
+          <div className="bg-(--tone) p-7 text-[#1a1330] md:p-8">
+            <p className="text-caption font-medium tracking-[0.15em] uppercase">{block.label}</p>
+            <h3 className="mt-3 font-display text-h3 text-balance">{block.title}</h3>
+            <p className="mt-4 text-small">{block.body}</p>
+            <ol className="mt-7 border-t border-[rgb(0_0_0/0.15)] text-small">
+              {block.steps.map((step, i) => (
+                <li key={step} className="border-b border-[rgb(0_0_0/0.15)] py-3">
+                  <b className="mr-2 font-semibold tabular-nums">{pad(i)}</b>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ul className="grid gap-px bg-line sm:grid-cols-2">
+            {block.phases.map((phase) => (
+              <li key={phase.title} className="bg-canvas p-6 md:p-7">
+                <p className="text-caption font-medium tracking-[0.12em] text-[color-mix(in_oklab,var(--tone)_55%,white)] uppercase">
+                  {phase.label}
+                </p>
+                <h3 className="mt-2 font-display text-h3 text-fg">{phase.title}</h3>
+                <p className="mt-3 text-small text-fg-muted">{phase.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+
+    case "screens":
+      return (
+        <ul
+          className={cn(
+            "grid gap-5",
+            screenColumns[block.shots.length as keyof typeof screenColumns],
+          )}
+        >
+          {block.shots.map((shot) => (
+            <li
+              key={shot.src}
+              data-reveal
+              className={cn(panel, "flex items-center justify-center px-7 py-12")}
+            >
+              <ShotImage shot={shot} className="max-h-[28.75rem] w-auto" />
+            </li>
+          ))}
+        </ul>
+      );
+
+    case "album":
+      return <Album label={block.label} slides={block.slides} />;
+
+    case "quote":
+      return (
+        <blockquote className="max-w-[50rem] font-display text-h2 text-balance text-fg">
+          <p>{block.text}</p>
+        </blockquote>
+      );
+
+    case "stats":
+      return (
+        <dl className="grid overflow-hidden rounded-card border border-line sm:grid-cols-2 lg:grid-cols-4">
+          {block.items.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-col-reverse gap-2 border-line bg-surface p-6 not-first:border-t sm:nth-2:border-t-0 sm:nth-[2n]:border-l lg:not-first:border-t-0 lg:not-first:border-l"
+            >
+              <dt className="text-small text-fg-muted">{item.label}</dt>
+              <dd className="font-display text-h3 text-fg tabular-nums">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       );
   }
 }

@@ -3,8 +3,8 @@ import cosmicDefender from "~/assets/images/carousel/cosmic-defender.webp";
 import feetz from "~/assets/images/carousel/feetz.webp";
 import jeangenie from "~/assets/images/carousel/jeangenie.webp";
 import msc from "~/assets/images/carousel/msc.webp";
-import propertyBoss from "~/assets/images/carousel/property-boss.webp";
 import paydayhub from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
+import propertyBoss from "~/assets/images/property-boss/property-boss-devices-in-cinematic-rocks.webp";
 import refucare from "~/assets/images/carousel/refucare.webp";
 import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
 
@@ -12,7 +12,9 @@ import todoPlusPlus from "~/assets/images/carousel/todo-plus-plus.webp";
  * Card images for the homepage FlexCarousel, which draws images with WebGL.
  * Bubblr uses the owner's approved artwork, "TV - 1(1).webp", exactly as supplied (the card
  * takes the image's own 5:4 proportions). PaydayHub uses the owner's thumbnail,
- * paydayhub/paydayhub-thumbnail.webp, also as supplied (its own 1671:941 proportions). MSC is a 4:3 crop of its genuine design export
+ * paydayhub/paydayhub-thumbnail.webp, also as supplied (its own 1671:941 proportions), and so
+ * does Property Boss (owner's "Property Boss Devices in Cinematic Rocks", 1671:941, still a
+ * coming-soon project). MSC is a 4:3 crop of its genuine design export
  * (msc-h5.webp). Every other project has a text-led cover (owner-approved): its name and
  * confirmed details on a tinted ground, rendered by scripts/render-carousel-covers.mjs.
  */

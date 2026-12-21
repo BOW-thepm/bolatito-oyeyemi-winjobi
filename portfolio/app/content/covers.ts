@@ -1,12 +1,14 @@
 import bubblrArtwork from "~/assets/images/bubblr/TV - 1(1).webp";
 import mscH5 from "~/assets/images/msc-h5.webp";
 import paydayhubThumbnail from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
+import propertyBossDevices from "~/assets/images/property-boss/property-boss-devices-in-cinematic-rocks.webp";
 
 /**
  * Project covers. Kept apart from projects.ts because react-router.config imports that
  * file at build time and cannot load images.
  *
- * Bubblr and PaydayHub use the owner's approved images and MSC a genuine design export. Every other
+ * Bubblr, PaydayHub and Property Boss use the owner's approved images and MSC a genuine
+ * design export. Every other
  * project uses a lettering-only cover: the name set large on a tinted ground. It shows no
  * interface, so nothing is fabricated.
  */
@@ -46,7 +48,13 @@ export const covers: Record<string, Cover> = {
   jeangenie: { kind: "type", tone: "#7c83f0" },
   feetz: { kind: "type", tone: "#ef7a4f" },
   refucare: { kind: "type", tone: "#4fc28a" },
-  "property-boss": { kind: "type", tone: "#e0608f" },
+  "property-boss": {
+    kind: "image",
+    src: propertyBossDevices,
+    alt: "Property Boss on a desktop monitor and a phone among dark rocks: the home page, “Ecosystem for African real estate”.",
+    // Shown whole (no cropping) on the image's own near-black edge colour.
+    contain: "#050709",
+  },
 };
 
 export function getCover(slug: string): Cover {

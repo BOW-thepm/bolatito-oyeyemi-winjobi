@@ -17,9 +17,11 @@ describe("case-study content", () => {
   it("never states an unconfirmed category or year as a fact", () => {
     // Bubblr's details (2026, Mobile App, Social Media, End-to-End UI/UX Design) were confirmed
     // by the owner with the original page (December 2026). MSC's opening details are
-    // reproduced from its original page, supplied by the owner as the source of truth.
+    // reproduced from its original page, supplied by the owner as the source of truth, and so
+    // are PaydayHub's (2025, Fintech, confirmed by the owner with its original page).
+    const fromOriginalPages = ["bubblr", "msc", "paydayhub"];
     for (const study of Object.values(caseStudyContent)) {
-      if (study.slug === "bubblr" || study.slug === "msc") continue;
+      if (fromOriginalPages.includes(study.slug)) continue;
       const facts = JSON.stringify(study.facts);
       expect(facts).not.toMatch(/\b20\d\d\b|Fintech|Web Game|E-commerce|"Social/);
     }

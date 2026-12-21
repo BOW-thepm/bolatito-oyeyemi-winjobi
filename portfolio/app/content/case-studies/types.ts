@@ -47,7 +47,29 @@ export type Block =
       side: "left" | "right";
       items: readonly { title?: string; body: string }[];
     }
-  | { type: "action"; label: string; href: string };
+  | { type: "action"; label: string; href: string }
+  /** A row of short labels in pills. */
+  | { type: "tags"; items: readonly string[] }
+  /**
+   * A process overview: a highlighted panel (label, title, text, numbered steps) beside a grid of
+   * phases, each with its own small label.
+   */
+  | {
+      type: "approach";
+      label: string;
+      title: string;
+      body: string;
+      steps: readonly string[];
+      phases: readonly { label: string; title: string; body: string }[];
+    }
+  /** Product screens side by side, each on its own dark panel. */
+  | { type: "screens"; shots: readonly Shot[] }
+  /** An image album inside a section (one or more slides). */
+  | { type: "album"; label: string; slides: readonly AlbumSlide[] }
+  /** A pull quote, shown as written (with its own quotation marks). */
+  | { type: "quote"; text: string }
+  /** Figures as the owner states them: value and label. */
+  | { type: "stats"; items: readonly { value: string; label: string }[] };
 
 export interface CaseSection {
   /** Anchor id, also used by the section navigation. */
@@ -69,6 +91,8 @@ export interface CaseStudy {
     eyebrow?: readonly string[];
     /** "story" only: the opening album under the summary. */
     album?: readonly AlbumSlide[];
+    /** "story" only: a photo shown dimmed behind the opening album's screens. */
+    albumBackdrop?: Shot;
   };
   /** Project accent used for markers and glows inside this case study only. */
   tone: string;

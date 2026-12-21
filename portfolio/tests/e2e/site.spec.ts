@@ -240,11 +240,82 @@ test("MSC opens with the story opening and its original hero album", async ({ pa
   await expect(main.getByRole("heading", { level: 2 }).first()).toHaveText("The challenge");
 });
 
+test("PaydayHub reproduces its original page in the shared layout", async ({ page }) => {
+  await page.goto("/projects/paydayhub");
+  const main = page.getByRole("main");
+  const header = main.locator("header#overview");
+  await expect(header.locator("h1")).toHaveText("PaydayHub");
+  await expect(header.getByText("2025 • Fintech")).toBeVisible();
+  await expect(header).toContainText(
+    "PaydayHub is a digital lending experience. This redesign focused on reducing cognitive load, improving financial clarity and creating a more confident path from discovering a loan to completing an application.",
+  );
+  await expect(header.getByRole("link", { name: /Visit live site/ })).toHaveAttribute(
+    "href",
+    "https://paydayhubonline.com/",
+  );
+  for (const [label, value] of [
+    ["Year", "2025"],
+    ["Platform", "Mobile & Desktop"],
+    ["Project", "Fintech Redesign"],
+    ["Scope", "UX · UI · Interaction"],
+  ])
+    await expect(header.locator("dl")).toContainText(`${label}${value}`);
+  // The opening album: the dashboard, then the landing page, over the dimmed backdrop.
+  const album = header.getByRole("region", { name: "PaydayHub overview album" });
+  const counter = album.getByText(/^Album · /);
+  await expect(counter).toHaveText("Album · 01 / 02");
+  await expect(album.getByRole("img", { name: "PaydayHub dashboard overview" })).toBeVisible();
+  await album.getByRole("button", { name: "Next image" }).click();
+  await expect(counter).toHaveText("Album · 02 / 02");
+  await expect(album.getByRole("img", { name: "PaydayHub landing page" })).toBeVisible();
+  // Sections in the original order, with their original labels.
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "The overview",
+    "The challenges",
+    "Process",
+    "Design",
+    "Application",
+    "Responsive",
+    "Outcome",
+  ]);
+  // Original copy, verbatim (spot checks of each kind of content).
+  await expect(main).toContainText("Guided application");
+  await expect(main).toContainText("Applications create friction");
+  await expect(main).toContainText("Understand → Structure → Simplify → Validate");
+  await expect(main).toContainText(
+    "Reorganized information around the user's decision: what is this, can I qualify, what will I repay, and what happens next?",
+  );
+  await expect(main).toContainText(
+    "“Good financial experiences don't simply help people complete transactions. They help people feel confident about the decisions they're making.”",
+  );
+  // The owner's figures, as on the original page.
+  const stats = main.locator("dl").last();
+  for (const [value, label] of [
+    ["10,000+", "Users reached"],
+    ["4", "Loan categories"],
+    ["15%", "Drop-off reduction"],
+    ["Live", "Production experience"],
+  ])
+    await expect(stats).toContainText(`${label}${value}`);
+  // The responsive album has one slide, so no controls (as in the original).
+  const responsive = main.getByRole("region", { name: "Responsive album" });
+  await expect(responsive.getByText("Album · 01 / 01")).toBeVisible();
+  await expect(responsive.getByRole("button")).toHaveCount(0);
+  // The original page's screens only (the backdrop is decorative): no placeholder frames.
+  for (const name of [
+    "Document management screen",
+    "Apply for loan screen",
+    "Loan details step",
+    "Guarantor step",
+    "Review application step",
+    "Apply for loan dashboard, desktop view",
+  ])
+    await expect(main.getByRole("img", { name, exact: true })).toHaveCount(1);
+  await expect(main.getByText("Image pending")).toHaveCount(0);
+});
+
 test("case-study pages show no unconfirmed category or year", async ({ page }) => {
-  for (const [path, words] of [
-    ["/projects/paydayhub", ["Fintech", "2025"]],
-    ["/projects/cosmic-defender", ["Web Game", "2026"]],
-  ] as const) {
+  for (const [path, words] of [["/projects/cosmic-defender", ["Web Game", "2026"]]] as const) {
     await page.goto(path);
     const main = page.getByRole("main");
     // Footer copyright year is outside <main>, so it can't cause a false failure.

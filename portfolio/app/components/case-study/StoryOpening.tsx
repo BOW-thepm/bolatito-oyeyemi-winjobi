@@ -69,6 +69,7 @@ export function Album({
   slides,
   autoplay = false,
   frame = "panel",
+  backdrop,
 }: {
   label: string;
   slides: readonly AlbumSlide[];
@@ -79,6 +80,11 @@ export function Album({
    * the counter and controls over the screens.
    */
   frame?: "panel" | "hero";
+  /**
+   * hero only: a photo shown dimmed (65% brightness, as in PaydayHub's original) behind the
+   * screens, which then sit inset so they are shown whole.
+   */
+  backdrop?: Shot;
 }) {
   const [index, setIndex] = useState(0);
   // null until the visitor chooses: then autoplay runs unless they prefer reduced motion.
@@ -96,6 +102,10 @@ export function Album({
   const pad = (n: number) => String(n).padStart(2, "0");
   const slide = slides[index]!;
   const hero = frame === "hero";
+  // Section albums without captions (PaydayHub) need no caption paragraph; Bubblr's albums
+  // and the opening albums keep it, so their spacing is unchanged.
+  const hasCaption = hero || slides.some((s) => s.caption);
+  const inset = hero && backdrop !== undefined;
 
   // Pause while the pointer or keyboard focus is inside, and while off screen.
   useEffect(() => {
@@ -144,9 +154,15 @@ export function Album({
 
   return (
     <div ref={ref} className="space-y-block">
-      <p data-reveal aria-live={live} className="max-w-reading text-lead text-pretty text-fg-muted">
-        {slide.caption}
-      </p>
+      {hasCaption && (
+        <p
+          data-reveal
+          aria-live={live}
+          className="max-w-reading text-lead text-pretty text-fg-muted"
+        >
+          {slide.caption}
+        </p>
+      )}
       <section
         data-reveal={hero ? undefined : true}
         aria-roledescription="carousel"
@@ -182,6 +198,16 @@ export function Album({
             )}
           </button>
         )}
+        {inset && (
+          <img
+            src={backdrop.src}
+            alt=""
+            width={backdrop.width}
+            height={backdrop.height}
+            decoding="async"
+            className="absolute inset-0 size-full object-cover brightness-[0.65]"
+          />
+        )}
         <div
           className={
             hero
@@ -198,6 +224,7 @@ export function Album({
               className={cn(
                 "absolute inset-0 flex items-center justify-center gap-3 transition-opacity duration-(--duration-slow) ease-out motion-reduce:transition-none md:gap-4",
                 i === index ? "opacity-100" : "pointer-events-none opacity-0",
+                inset && "px-[9%] py-[6%]",
               )}
             >
               {s.shots.map((shot) => (
@@ -216,24 +243,27 @@ export function Album({
             </div>
           ))}
         </div>
-        <div className={hero ? "contents" : "mt-6 flex justify-center gap-3 md:contents"}>
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Previous image"
-            className={cn(control, side, hero ? "left-3 md:left-5" : "md:left-5")}
-          >
-            <ArrowLeft aria-hidden className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Next image"
-            className={cn(control, side, hero ? "right-3 md:right-5" : "md:right-5")}
-          >
-            <ArrowRight aria-hidden className="size-4" />
-          </button>
-        </div>
+        {/* With one slide there is nothing to move to: no controls, as in the original. */}
+        {count > 1 && (
+          <div className={hero ? "contents" : "mt-6 flex justify-center gap-3 md:contents"}>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous image"
+              className={cn(control, side, hero ? "left-3 md:left-5" : "md:left-5")}
+            >
+              <ArrowLeft aria-hidden className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next image"
+              className={cn(control, side, hero ? "right-3 md:right-5" : "md:right-5")}
+            >
+              <ArrowRight aria-hidden className="size-4" />
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );
@@ -260,7 +290,7 @@ export function StoryOpening({
   /** A single opening image, framed 16:9. */
   image?: Shot;
   /** Or an opening album, in the same frame. */
-  album?: { label: string; slides: readonly AlbumSlide[] };
+  album?: { label: string; slides: readonly AlbumSlide[]; backdrop?: Shot };
   facts: CaseStudy["facts"];
   /** Bubblr's title is lower case, as in its original page and wordmark. */
   lowercaseTitle?: boolean;
@@ -308,7 +338,12 @@ export function StoryOpening({
           {/* As wide as Bubblr's opening image (1094px), so both openings share one frame. */}
           {album && (
             <div className="mx-auto max-w-[68.375rem]">
-              <Album label={album.label} slides={album.slides} frame="hero" />
+              <Album
+                label={album.label}
+                slides={album.slides}
+                frame="hero"
+                backdrop={album.backdrop}
+              />
             </div>
           )}
         </figure>
