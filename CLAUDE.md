@@ -67,9 +67,10 @@ approval.
   Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
   Coming-soon projects never open the focus view or navigate. Card images
   (`scripts/render-carousel-covers.mjs`): each project's name appears once, inside its card
-  (MSC shown as "MSC"); Bubblr and PaydayHub use the owner's approved images as supplied
-  (`bubblr/TV - 1(1).webp`, `paydayhub/paydayhub-thumbnail.webp`), MSC a crop of its genuine
-  export, all others owner-approved text-led covers. Under the card (owner revision): project
+  (MSC shown as "MSC"); Bubblr, PaydayHub and Property Boss use the owner's approved images as
+  supplied (`bubblr/TV - 1(1).webp`, `paydayhub/paydayhub-thumbnail.webp`,
+  `property-boss/property-boss-devices-in-cinematic-rocks.webp`, shown whole; Property Boss stays
+  coming soon), MSC a crop of its genuine export, all others owner-approved text-led covers. Under the card (owner revision): project
   name · year (`cardCaption()`), e.g. "Bubblr · 2026"; the name alone while the year is
   unconfirmed. The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
