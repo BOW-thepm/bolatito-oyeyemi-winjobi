@@ -18,7 +18,7 @@ export function Faq() {
           <div data-reveal className="lg:col-span-5">
             <h2
               id="faq-title"
-              className="text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+              className="text-[clamp(2rem,3.8vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
             >
               <MixedTitle parts={faq.title} />
             </h2>

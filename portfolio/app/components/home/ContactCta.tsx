@@ -22,7 +22,7 @@ export function ContactCta() {
         <h2
           id="contact-title"
           data-reveal
-          className="mt-block text-[clamp(3rem,8.5vw,8rem)] leading-[0.95] font-semibold tracking-[-0.045em]"
+          className="mt-block text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.045em]"
         >
           <MixedTitle parts={contact.title} />
         </h2>

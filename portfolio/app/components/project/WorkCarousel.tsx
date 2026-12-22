@@ -232,8 +232,8 @@ function Panel({
             className={cn(
               "font-display font-semibold tracking-[-0.035em] text-fg transition-[font-size] duration-700 ease-(--ease-out)",
               isActive
-                ? "text-[clamp(2rem,4.6vw,4.25rem)]"
-                : "text-[clamp(1.375rem,1.8vw,1.75rem)]",
+                ? "text-[clamp(1.875rem,3.8vw,3.5rem)]"
+                : "text-[clamp(1.25rem,1.6vw,1.5rem)]",
               "leading-[1.02]",
             )}
           >

@@ -23,7 +23,7 @@ export function Testimonials() {
             </p>
             <h2
               id="testimonials-title"
-              className="mt-4 max-w-3xl text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+              className="mt-4 max-w-3xl text-[clamp(2rem,3.8vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
             >
               <MixedTitle parts={section.title} />
             </h2>

@@ -20,10 +20,11 @@ import type { CaseImage, CaseStudy, Shot } from "./types";
  * Property Boss (DRAFT, awaiting the owner's approval, December 2026).
  *
  * Sources: the live product (https://propboss-web.vercel.app), its pages read in full; the
- * owner's thumbnail (property-boss-devices-in-cinematic-rocks.webp, used as supplied); and
- * Nnamdi Chidozie Nna's testimonial (content/testimonials.ts). Every fact about the product
- * below is stated on the live site. Nothing here claims research, metrics or outcomes, and the
- * owner's role is given only as "Product design", as the testimonial states it.
+ * owner's thumbnail (property-boss-devices-in-cinematic-rocks.webp, used as supplied). Every
+ * fact about the product below is stated on the live site. Nothing here claims research,
+ * metrics or outcomes, and the owner's role is given only as "Product design". The client's
+ * testimonial is not shown on this page (owner direction, December 2026); it stays on the
+ * homepage's testimonial wall.
  *
  * Images: screens captured from the live site (scripts/property_boss_live_captures.py), only
  * cropped and resized. Open questions: docs/property-boss-asset-checklist.md.
@@ -299,11 +300,6 @@ export const propertyBoss: CaseStudy = {
           ],
         },
       ],
-    },
-    {
-      id: "testimonial",
-      label: "Client testimonial",
-      blocks: [{ type: "testimonials", project: "property-boss" }],
     },
   ],
 };

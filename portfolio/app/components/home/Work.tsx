@@ -18,7 +18,7 @@ export function Work() {
         <div data-reveal className="mt-block flex flex-wrap items-end justify-between gap-6">
           <h2
             id="work-title"
-            className="max-w-3xl text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+            className="max-w-3xl text-[clamp(2rem,3.8vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
           >
             <MixedTitle parts={work.title} />
           </h2>

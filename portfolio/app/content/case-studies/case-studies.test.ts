@@ -19,8 +19,9 @@ describe("case-study content", () => {
     // by the owner with the original page (December 2026). MSC's opening details are
     // reproduced from its original page, supplied by the owner as the source of truth, and so
     // are PaydayHub's (2025, Fintech, confirmed by the owner with its original page). Property
-    // Boss's year and category (2026, Real Estate) were confirmed by the owner.
-    const confirmed = ["bubblr", "msc", "paydayhub", "property-boss"];
+    // Boss's year and category (2026, Real Estate) and RefuCare's (2024, Healthcare) were
+    // confirmed by the owner.
+    const confirmed = ["bubblr", "msc", "paydayhub", "property-boss", "refucare"];
     for (const study of Object.values(caseStudyContent)) {
       if (confirmed.includes(study.slug)) continue;
       const facts = JSON.stringify(study.facts);

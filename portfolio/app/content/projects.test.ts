@@ -28,12 +28,12 @@ describe("project content", () => {
     ]);
   });
 
-  it("has five case studies (Property Boss, ninth, open for review) and four coming soon", () => {
-    expect(caseStudies).toHaveLength(5);
-    expect(comingSoon).toHaveLength(4);
+  it("has six case studies (RefuCare and Property Boss open for review) and three coming soon", () => {
+    expect(caseStudies).toHaveLength(6);
+    expect(comingSoon).toHaveLength(3);
     expect(projects.slice(0, 4).every((p) => p.status === "case-study")).toBe(true);
-    expect(projects.slice(4, 8).every((p) => p.status === "coming-soon")).toBe(true);
-    expect(projects[8]?.status).toBe("case-study");
+    expect(projects.slice(4, 7).every((p) => p.status === "coming-soon")).toBe(true);
+    expect(projects.slice(7).every((p) => p.status === "case-study")).toBe(true);
   });
 
   it("uses unique slugs", () => {
@@ -45,14 +45,13 @@ describe("project content", () => {
       ["Todo++", "Product Design / Hardware", "2024"],
       ["JeanGenie", "Fashion / Ecommerce", "2024"],
       ["Feetz", "E-commerce", "2025"],
-      ["RefuCare", "Healthcare", "2024"],
     ]);
   });
 
   it("never displays case-study category or year until the owner confirms them", () => {
     for (const p of caseStudies) {
-      // Property Boss's category and year were confirmed by the owner.
-      if (p.slug === "property-boss") continue;
+      // RefuCare's and Property Boss's category and year were confirmed by the owner.
+      if (p.slug === "property-boss" || p.slug === "refucare") continue;
       expect(p.meta.status).toBe("unconfirmed");
       expect(displayMeta(p)).toBeNull();
     }
@@ -73,13 +72,14 @@ describe("project content", () => {
     ]);
   });
 
-  it("cycles next-project links Bubblr → MSC → Cosmic Defender → PaydayHub → Property Boss → Bubblr", () => {
+  it("cycles next-project links Bubblr → MSC → Cosmic Defender → PaydayHub → Property Boss → RefuCare → Bubblr", () => {
     expect(caseStudySequence).toHaveLength(caseStudies.length);
     expect(getNextCaseStudy("bubblr").slug).toBe("msc");
     expect(getNextCaseStudy("msc").slug).toBe("cosmic-defender");
     expect(getNextCaseStudy("cosmic-defender").slug).toBe("paydayhub");
     expect(getNextCaseStudy("paydayhub").slug).toBe("property-boss");
-    expect(getNextCaseStudy("property-boss").slug).toBe("bubblr");
+    expect(getNextCaseStudy("property-boss").slug).toBe("refucare");
+    expect(getNextCaseStudy("refucare").slug).toBe("bubblr");
     expect(() => getNextCaseStudy("feetz")).toThrow();
   });
 
@@ -95,8 +95,9 @@ describe("project content", () => {
     for (const p of comingSoon) expect(prerenderPaths).not.toContain(`/projects/${p.slug}`);
   });
 
-  it("marks Property Boss as content awaiting the owner's confirmation", () => {
-    expect(draftCaseStudies).toEqual(["property-boss"]);
+  it("marks Property Boss and RefuCare as content awaiting the owner's confirmation", () => {
+    expect(draftCaseStudies).toEqual(["property-boss", "refucare"]);
     expect(getProject("property-boss")?.status).toBe("case-study");
+    expect(getProject("refucare")?.status).toBe("case-study");
   });
 });

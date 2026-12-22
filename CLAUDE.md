@@ -88,16 +88,19 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   letter sliding up from behind it, two per row on desktop. Never paper, stamps or postal
   envelopes, and never a slider, carousel or plain card grid. Letters live in
   `app/content/testimonials.ts`, verbatim (paragraphs as supplied); `testimonialsFor(slug)` gives
-  a project's letters (the `testimonials` case-study block shows them; Nnamdi Chidozie Nna's is
-  Property Boss's). Hover opens with a mouse; tap, click, Enter or Space keeps one open; Escape
+  a project's letters (the `testimonials` case-study block shows them). Nnamdi Chidozie Nna's letter
+  is about Property Boss but, by owner direction, appears only on the homepage wall, not on
+  the case study. Hover opens with a mouse; tap, click, Enter or Space keeps one open; Escape
   closes; every quote stays readable by screen readers.
 - Services (owner revision, December 2026) replaces Skills & expertise: no scores, bars or
   levels. Section **(02)**, after About (01), introduced like the other sections. Five numbered
-  cards (`app/components/home/Services.tsx`, copy in `home.ts`), each with genuine portfolio
-  work (Bubblr, PaydayHub, MSC; the design-system panel is set from Bubblr's documented
-  tokens). On larger screens the cards stack as the page scrolls (sticky, each settling a tab
-  below the last, earlier ones receding); on phones, short screens and with reduced motion they
-  are a plain list. Section order: About 01, Services 02, Toolkit 03, Selected work 04,
+  services in the original editorial row design (owner revision: number, title and description
+  on the left, the work shown whole on the right, rules between rows; no boxed cards and no
+  "View [project]" links), in `app/components/home/Services.tsx`, copy in `home.ts`. Each shows
+  genuine portfolio work (Bubblr, PaydayHub, MSC; the design-system panel is set from Bubblr's
+  documented tokens). On larger screens the rows stack as the page scrolls (sticky, each
+  settling a tab below the last, earlier ones receding); on phones, short screens and with
+  reduced motion they are a plain list. Section order: About 01, Services 02, Toolkit 03, Selected work 04,
   Testimonials 05, FAQ 06, Contact 07.
 - Smart cursor: fine pointers only, never replaces the native cursor.
 - Header: Home and Projects only. Footer: no About link.
@@ -143,12 +146,13 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   and hidden (`displayMeta()` returns null) until the owner confirms them. Never present
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie
-  (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024),
-  Property Boss (Real Estate, 2026; the ninth project, added by the owner; now a case study
-  open for review).
+  (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025). RefuCare (Healthcare, 2024) and
+  Property Boss (Real Estate, 2026; the ninth project, added by the owner) are now case studies
+  open for review.
   Coming-soon cards show only cover, name, category, year and a Coming Soon badge. They are
   not clickable, have no descriptions, and use typography-led covers.
-- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Property Boss → Bubblr.
+- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Property Boss → RefuCare →
+  Bubblr.
 - Property Boss case study is **open for the owner's review** (owner direction, December 2026):
   it opens from the carousel and is in the next-project sequence, but its content is unconfirmed
   (`draftCaseStudies` in `projects.ts`), so the page keeps a draft notice and noindex until she
@@ -156,6 +160,16 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   `app/content/case-studies/property-boss.ts`, from the live product (propboss-web.vercel.app);
   captures in `app/assets/images/property-boss/live-site/`; open questions in
   `portfolio/docs/property-boss-asset-checklist.md`. No invented role, research or outcomes.
+- RefuCare case study is **open for the owner's review** (owner direction, December 2026), like
+  Property Boss: draft notice and noindex until she approves it (`draftCaseStudies`). Content:
+  `app/content/case-studies/refucare.ts`, from the former portfolio's RefuCare entry (no outcome
+  claims) and the owner's landing-page screenshot. The landing page runs inside a browser frame
+  (`components/case-study/BrowserTour.tsx`: holds on the opening screen, scrolls to the footer,
+  replay, pause; visitor scrolling pauses it; no autoplay with reduced motion). The screenshot is
+  372 px wide, so it is shown as an image, never rebuilt with invented copy; ask for a
+  full-resolution export. Open questions: `portfolio/docs/refucare-asset-checklist.md`.
+- Typography (owner revision, December 2026): section headings, leads and case-study type were
+  reduced slightly (`styles/tokens.css` and the home sections); the hero headline keeps its size.
 - Text: keep it short (owner direction, December 2026). Proposed cuts to the verbatim Bubblr, MSC
   and PaydayHub pages wait for approval in `portfolio/docs/content-reduction-proposal.md`.
 - No Lovable-hosted asset paths, no AI-generated imagery, no fabricated interfaces or

@@ -107,7 +107,8 @@ export const projects: readonly Project[] = [
   {
     slug: "refucare",
     title: "RefuCare",
-    status: "coming-soon",
+    // Open for the owner's review (December 2026); see draftCaseStudies below.
+    status: "case-study",
     meta: { status: "confirmed", category: "Healthcare", year: "2024" },
   },
   {
@@ -126,7 +127,7 @@ export const comingSoon = projects.filter(
 
 /**
  * Next-project sequence for case-study pages: Bubblr → MSC → Cosmic Defender → PaydayHub →
- * Property Boss (added for the owner's review) → Bubblr.
+ * Property Boss → RefuCare (both added for the owner's review) → Bubblr.
  */
 export const caseStudySequence = [
   "bubblr",
@@ -134,6 +135,7 @@ export const caseStudySequence = [
   "cosmic-defender",
   "paydayhub",
   "property-boss",
+  "refucare",
 ] as const;
 
 /**
@@ -141,7 +143,7 @@ export const caseStudySequence = [
  * be opened from the carousel like any case study, but their page carries a draft notice and
  * is not indexed by search engines until she approves the content.
  */
-export const draftCaseStudies: readonly string[] = ["property-boss"];
+export const draftCaseStudies: readonly string[] = ["property-boss", "refucare"];
 
 export const isDraftCaseStudy = (slug: string) => draftCaseStudies.includes(slug);
 

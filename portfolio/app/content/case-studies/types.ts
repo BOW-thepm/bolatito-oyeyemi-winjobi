@@ -70,6 +70,11 @@ export type Block =
   | { type: "quote"; text: string }
   /** The project's letters from content/testimonials.ts, on the testimonial wall. */
   | { type: "testimonials"; project: string }
+  /**
+   * A website shown running inside a browser frame: the page scrolls by itself from the top to
+   * the footer, then offers a replay (components/case-study/BrowserTour.tsx).
+   */
+  | { type: "browserTour"; url: string; label: string; image: CaseImage; caption?: string }
   /** Figures as the owner states them: value and label. */
   | { type: "stats"; items: readonly { value: string; label: string }[] };
 

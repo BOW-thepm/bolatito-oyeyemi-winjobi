@@ -23,11 +23,6 @@
       "permanent": false
     },
     {
-      "source": "/projects/refucare",
-      "destination": "/projects#project-refucare",
-      "permanent": false
-    },
-    {
       "source": "/projects/jeangenie",
       "destination": "/projects#project-jeangenie",
       "permanent": false

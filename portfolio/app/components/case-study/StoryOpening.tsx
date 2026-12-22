@@ -174,7 +174,9 @@ export function Album({
             : "flex flex-col px-4 pt-16 pb-6 md:aspect-video md:px-20 md:pt-16 md:pb-12",
         )}
       >
+        {/* A single opening image needs no counter (section albums keep theirs, as originals do). */}
         <p
+          hidden={hero && count < 2}
           aria-live={live}
           className={cn(
             "bg-black/55 text-white absolute top-4 left-4 z-10 rounded-pill px-3.5 py-1.5 text-caption font-medium tracking-[0.15em] uppercase tabular-nums md:top-5 md:left-5",

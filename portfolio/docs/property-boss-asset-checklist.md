@@ -7,7 +7,8 @@
   Team, Careers, Blog, Contact), read in full on 21 December 2026. Every statement about the
   product in `app/content/case-studies/property-boss.ts` comes from these pages.
 - **Thumbnail:** the owner's `property-boss-devices-in-cinematic-rocks.webp`, as supplied.
-- **Testimonial:** Nnamdi Chidozie Nna, verbatim (`app/content/testimonials.ts`).
+- **Testimonial:** removed from the case study (owner direction, December 2026). Nnamdi
+  Chidozie Nna's letter stays on the homepage's testimonial wall.
 - **Images:** screens captured from the live site at 2x, with its floating customer-care
   widget hidden, cropped and resized only (`scripts/property_boss_live_captures.py`, output in
   `app/assets/images/property-boss/live-site/`). Nothing inside the interface is edited.
@@ -21,7 +22,7 @@
 
 ## Open questions for the owner
 
-1. **Role and scope:** the page says only "Product design", as the testimonial does. What did
+1. **Role and scope:** the page says only "Product design". What did
    you design (website, investor dashboard, admin, mobile), and with whom?
 2. **Timeline, team, process and research:** none is stated; add any you want shown.
 3. **Outcomes:** none are claimed. Add only figures you can confirm.

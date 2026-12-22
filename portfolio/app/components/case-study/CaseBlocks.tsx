@@ -4,6 +4,7 @@ import { ButtonLink } from "~/components/ui/Button";
 import type { Block } from "~/content/case-studies/types";
 import { testimonialsFor } from "~/content/testimonials";
 import { cn } from "~/lib/cn";
+import { BrowserTour } from "./BrowserTour";
 import { CaseMedia } from "./CaseMedia";
 import { Album, ShotImage, panel } from "./StoryOpening";
 
@@ -238,6 +239,18 @@ export function CaseBlock({ block }: { block: Block }) {
             </li>
           ))}
         </ul>
+      );
+
+    case "browserTour":
+      return (
+        <figure>
+          <BrowserTour url={block.url} label={block.label} image={block.image} />
+          {block.caption && (
+            <figcaption className="mx-auto mt-4 max-w-[40rem] text-small text-fg-subtle">
+              {block.caption}
+            </figcaption>
+          )}
+        </figure>
       );
 
     case "album":

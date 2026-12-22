@@ -160,16 +160,16 @@
   }
 }
 
-/* Services stack (components/home/Services.tsx): a card recedes as others settle over it. */
+/* Services stack (components/home/Services.tsx): a row recedes as others settle over it. */
 @media (min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
   /* Earlier cards reserve the tabs below them, so the stack leaves the screen intact. */
   .service-item {
     margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--tab));
   }
-  .service-card {
-    transform-origin: 50% 0;
-    scale: calc(1 - min(var(--depth, 0), 4) * 0.028);
-    transition: scale 0.18s linear;
+  /* A row's title, text and work fade as the next row covers it; its number stays in the tab. */
+  .service-fade {
+    opacity: calc(1 - min(var(--depth, 0), 1));
+    transition: opacity 0.18s linear;
   }
 }
 

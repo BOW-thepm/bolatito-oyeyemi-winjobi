@@ -408,28 +408,56 @@ test.describe("services", () => {
 });
 
 test.describe("Property Boss case study (open for review)", () => {
-  test("is a marked, unindexed draft that carries Nnamdi Chidozie Nna's full testimonial", async ({
-    page,
-  }) => {
+  test("is a marked, unindexed draft with no testimonial section", async ({ page }) => {
     await page.goto("/projects/property-boss");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Property Boss");
     await expect(page.locator("main")).toContainText("Draft for review");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-    const section = page.locator("#testimonial");
-    const envelope = section.getByRole("button", { name: /^Letter from Nnamdi Chidozie Nna,/ });
-    await expect(envelope).toHaveAttribute("aria-expanded", "false");
-    await expect(section).toContainText("Founder & Chief Executive Officer, PropertyBoss");
-    await expect(section).toContainText(
-      "Working with Bolatito on the product design for PropertyBoss Africa Limited has been an absolute pleasure. From the outset, she showed professionalism, deep expertise, and a proactive hands-on approach to every stage of our design process.",
-    );
-    await expect(section).toContainText(
-      "She brought thoughtful solutions to the table to make navigating PropertyBoss seamless for our users. Any team looking for a dedicated, sharp, and user-focused product designer would be lucky to have her.",
-    );
-    await envelope.scrollIntoViewIfNeeded();
-    await envelope.click();
-    await expect(envelope).toHaveAttribute("aria-expanded", "true");
-    // Part of the next-project sequence: Property Boss → Bubblr.
-    await expect(page.locator("main")).toContainText("Next project");
+    await expect(page.locator("#testimonial")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Nnamdi Chidozie Nna");
+    // Part of the next-project sequence: Property Boss → RefuCare.
+    await expect(
+      page.getByRole("navigation", { name: "Next project" }).getByRole("link"),
+    ).toHaveAttribute("href", "/projects/refucare");
+  });
+});
+
+test.describe("RefuCare case study (open for review)", () => {
+  test("is an unindexed draft whose landing page tours itself inside a browser frame", async ({
+    page,
+  }) => {
+    await page.goto("/projects/refucare");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("RefuCare");
+    await expect(page.locator("main")).toContainText("Draft for review");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    const viewport = page.getByRole("region", { name: "The RefuCare landing page, scrollable" });
+    await viewport.scrollIntoViewIfNeeded();
+    await expect(viewport.getByRole("img")).toHaveAttribute("alt", /Find your way to care/);
+    // It holds on the opening screen, then scrolls inside the frame by itself.
+    await expect
+      .poll(() => viewport.evaluate((el) => el.scrollTop), { timeout: 10_000 })
+      .toBeGreaterThan(40);
+    // Pause stops it; Replay returns to the top.
+    await page.getByRole("button", { name: "Pause the tour" }).click();
+    const paused = await viewport.evaluate((el) => el.scrollTop);
+    await page.waitForTimeout(600);
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(paused);
+    await page.getByRole("button", { name: "Replay the tour from the top" }).click();
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(0);
+    // Property Boss → RefuCare → Bubblr.
+    await expect(
+      page.getByRole("navigation", { name: "Next project" }).getByRole("link"),
+    ).toHaveAttribute("href", "/projects/bubblr");
+  });
+
+  test("never plays by itself with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projects/refucare");
+    const viewport = page.getByRole("region", { name: "The RefuCare landing page, scrollable" });
+    await viewport.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(3500);
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(page.getByRole("button", { name: "Play the tour", exact: true })).toBeVisible();
   });
 });
 
@@ -534,10 +562,19 @@ test.describe("homepage", () => {
       work.getByRole("link", { name: "View case study: Property Boss" }),
     ).toHaveAttribute("href", "/projects/property-boss");
 
+    // RefuCare, eighth, also opens its case study (open for the owner's review).
+    await page.keyboard.press("ArrowLeft");
+    await expect(live).toHaveText("RefuCare, 2024, 8 of 9");
+    await expect(region.locator(".flex-carousel__title")).toHaveText("RefuCare · 2024");
+    await expect(work.getByRole("link", { name: "View case study: RefuCare" })).toHaveAttribute(
+      "href",
+      "/projects/refucare",
+    );
+
     // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
     await page.keyboard.press("ArrowLeft");
-    await expect(live).toHaveText("RefuCare, 2024, coming soon, 8 of 9");
-    await expect(region.locator(".flex-carousel__title")).toHaveText("RefuCare · 2024");
+    await expect(live).toHaveText("Feetz, 2025, coming soon, 7 of 9");
+    await expect(region.locator(".flex-carousel__title")).toHaveText("Feetz · 2025");
     await expect(work.getByText("Coming soon", { exact: true }).last()).toBeVisible();
     await expect(work.getByRole("link", { name: /View case study/ })).toHaveCount(0);
     await page.keyboard.press("Enter");
@@ -572,7 +609,7 @@ test.describe("homepage", () => {
     await work.scrollIntoViewIfNeeded();
     await expect(work.locator(".flex-carousel")).toHaveCount(0);
     await expect(work.locator('li[aria-roledescription="slide"]')).toHaveCount(9);
-    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(5);
+    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(6);
   });
 
   test("About / Education switch with clicks and arrow keys", async ({ page }) => {

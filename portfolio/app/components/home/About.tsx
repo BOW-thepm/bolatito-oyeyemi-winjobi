@@ -53,7 +53,7 @@ export function About() {
         <h2
           id="about-title"
           data-reveal
-          className="mt-block max-w-5xl text-[clamp(2.5rem,6vw,6rem)] leading-[1] font-semibold tracking-[-0.04em]"
+          className="mt-block max-w-5xl text-[clamp(2.25rem,4.8vw,4.75rem)] leading-[1] font-semibold tracking-[-0.04em]"
         >
           <MixedTitle parts={about.title} />
         </h2>
@@ -102,7 +102,7 @@ export function About() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-none font-medium tracking-[-0.03em]">
+                  <span className="font-display text-[clamp(1.375rem,2vw,1.875rem)] leading-none font-medium tracking-[-0.03em]">
                     {label}
                   </span>
                 </button>

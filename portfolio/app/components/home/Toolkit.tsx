@@ -11,7 +11,7 @@ export function Toolkit() {
         <h2
           id="toolkit-title"
           data-reveal
-          className="mt-block max-w-3xl text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+          className="mt-block max-w-3xl text-[clamp(2rem,3.8vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
         >
           <MixedTitle parts={toolkit.title} />
         </h2>
