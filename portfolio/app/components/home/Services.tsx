@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
 // Baloo 2, bubblr's own typeface, for the design-system specimen (SIL Open Font License).
 import "@fontsource/baloo-2/latin-700.css";
@@ -9,6 +9,7 @@ import onboardingName from "~/assets/images/bubblr-presentation/onboarding-name-
 import onboardingWaiting from "~/assets/images/bubblr-presentation/onboarding-waiting-for-approval.webp";
 import mscOverview from "~/assets/images/msc-presentation/msc-hero-1-overview.webp";
 import paydayhubDevices from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
+import { MixedTitle, SectionIndex } from "~/components/home/SectionIndex";
 import { Container } from "~/components/layout/Container";
 import { bubblrStory } from "~/content/case-studies/bubblr";
 import { services } from "~/content/home";
@@ -29,6 +30,8 @@ interface Visual {
   /** What the visual shows, after the project's name. */
   caption: string;
   media: ReactNode;
+  /** The visual's proportions where the cards do not stack (16:9 unless given). */
+  ratio?: string;
 }
 
 const image = (src: string, alt: string, width: number, height: number) => (
@@ -39,7 +42,7 @@ const image = (src: string, alt: string, width: number, height: number) => (
     height={height}
     loading="lazy"
     decoding="async"
-    className="block h-auto w-full transition-[scale] duration-700 ease-(--ease-out) group-hover:scale-[1.02] motion-reduce:transition-none"
+    className="block size-full object-contain transition-[scale] duration-700 ease-(--ease-out) group-hover:scale-[1.02] motion-reduce:transition-none"
   />
 );
 
@@ -90,11 +93,12 @@ const visuals: Record<ServiceId, Visual> = {
     project: "Bubblr",
     href: "/projects/bubblr",
     caption: "Typography and colour system",
+    ratio: "aspect-[4/3] sm:aspect-[16/10]",
     media: (
       <div
         role="img"
         aria-label={`bubblr's design system: the ${ds.typeface} typeface and ${ds.swatches.length} colour tokens`}
-        className="grid aspect-[4/3] grid-cols-[1fr_1.25fr] gap-[5%] bg-[#0E1024] p-[7%] text-[#F2F3FB]"
+        className="grid size-full grid-cols-[1fr_1.25fr] gap-[5%] bg-[#0E1024] p-[clamp(1.25rem,5%,2.25rem)] text-[#F2F3FB]"
       >
         <div className="flex flex-col justify-between">
           <p className="text-[0.6875rem] tracking-[0.2em] text-[#9498B8] uppercase">Typeface</p>
@@ -116,11 +120,11 @@ const visuals: Record<ServiceId, Visual> = {
             </p>
           </div>
         </div>
-        <ul className="grid grid-cols-3 content-center gap-2">
+        <ul className="grid min-h-0 grid-cols-3 grid-rows-3 gap-2">
           {ds.swatches.map((s) => (
-            <li key={s.name} className="min-w-0">
+            <li key={s.name} className="flex min-h-0 min-w-0 flex-col">
               <span
-                className="block aspect-[5/4] rounded-[10px] ring-1 ring-[#2A2E50]"
+                className="block min-h-6 flex-1 rounded-[10px] ring-1 ring-[#2A2E50]"
                 style={{ background: s.fill }}
               />
               <span className="mt-1 block truncate text-[0.625rem] text-[#9498B8]">{s.name}</span>
@@ -134,8 +138,9 @@ const visuals: Record<ServiceId, Visual> = {
     project: "Bubblr",
     href: "/projects/bubblr",
     caption: "Onboarding flow from the clickable Figma prototype",
+    ratio: "aspect-[4/3] sm:aspect-video",
     media: (
-      <div className="flex aspect-[4/3] items-center justify-center gap-[2.5%] bg-[radial-gradient(80%_70%_at_50%_100%,#2b2a6b,#0b0c1d_70%)] px-[5%]">
+      <div className="flex size-full items-center justify-center gap-[2.5%] bg-[radial-gradient(80%_70%_at_50%_100%,#2b2a6b,#0b0c1d_70%)] px-[5%]">
         {onboardingFlow.map((s, i) => (
           <img
             key={s.src}
@@ -160,69 +165,180 @@ const visuals: Record<ServiceId, Visual> = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Services: what I do, shown through the work itself. Replaces the former skill bars. */
+/** The query under which the cards stack (matches the `stack` variant in styles/app.css). */
+const STACK_QUERY =
+  "(min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
+
+/**
+ * While the cards stack, each card learns how many cards now lie over it (`--depth`, 0 to 4,
+ * fractional while one slides in), so it can recede: a little smaller and dimmer each time.
+ */
+function useStackDepth() {
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ol = list.current;
+    if (!ol) return;
+    const media = window.matchMedia(STACK_QUERY);
+    const cards = Array.from(ol.children) as HTMLElement[];
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!media.matches) {
+        for (const c of cards) c.style.removeProperty("--depth");
+        return;
+      }
+      // How far each card has slid into its place in the stack, from 0 to 1.
+      const travel = window.innerHeight * 0.55;
+      const arrived = cards.map((c) => {
+        const top = c.getBoundingClientRect().top;
+        const rest = parseFloat(getComputedStyle(c).top) || 0;
+        return Math.min(1, Math.max(0, 1 - (top - rest) / travel));
+      });
+      cards.forEach((c, i) => {
+        const depth = arrived.slice(i + 1).reduce((sum, a) => sum + a, 0);
+        c.style.setProperty("--depth", depth.toFixed(3));
+        c.toggleAttribute("data-active", arrived[i]! > 0.5 && (arrived[i + 1] ?? 0) < 0.5);
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    // Keyboard focus: browsers do not reliably scroll a stacked (sticky) card into view, so
+    // bring the focused card to its own place in the stack.
+    const onFocus = (e: FocusEvent) => {
+      if (!media.matches) return;
+      const card = (e.target as HTMLElement).closest("li");
+      const i = card ? cards.indexOf(card) : -1;
+      if (!card || i === -1) return;
+      const styles = getComputedStyle(ol);
+      const gap = parseFloat(styles.rowGap) || 0;
+      let top = ol.getBoundingClientRect().top + window.scrollY;
+      for (const c of cards.slice(0, i)) {
+        top += c.offsetHeight + (parseFloat(getComputedStyle(c).marginBottom) || 0) + gap;
+      }
+      const target = top - (parseFloat(getComputedStyle(card).top) || 0);
+      // After the browser's own focus scrolling, which would otherwise win.
+      requestAnimationFrame(() => window.scrollTo({ top: target, behavior: "instant" }));
+    };
+
+    update();
+    ol.addEventListener("focusin", onFocus);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    media.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      ol.removeEventListener("focusin", onFocus);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      media.removeEventListener("change", schedule);
+    };
+  }, []);
+  return list;
+}
+
+/**
+ * Services (02): five numbered cards, each with genuine work from the portfolio's case
+ * studies. On larger screens they stack as the page scrolls: each card slides up over the
+ * last and settles a tab's height below it, so every earlier card's number and title stay
+ * readable while the newest one is the focus. On phones, short screens and with reduced
+ * motion they are a plain list.
+ */
 export function Services() {
+  const list = useStackDepth();
   return (
-    <section aria-labelledby="services-title">
+    <section id="services" aria-labelledby="services-title" className="scroll-mt-(--header-height)">
       <Container size="wide" className="pb-section">
-        <div
-          data-reveal
-          className="grid gap-8 border-b border-line pb-12 md:grid-cols-2 md:items-end md:pb-16"
-        >
+        <SectionIndex index={services.index} aside={services.aside} />
+
+        <div className="mt-block grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
           <h2
             id="services-title"
-            className="font-sans text-[clamp(3.25rem,7vw,6rem)] leading-[0.95] font-light tracking-[-0.03em] text-fg italic"
+            data-reveal
+            className="max-w-4xl text-[clamp(2.5rem,6vw,6rem)] leading-[1] font-semibold tracking-[-0.04em] lg:col-span-8"
           >
-            {services.title}
+            <MixedTitle parts={services.title} />
           </h2>
-          <p className="max-w-[34ch] text-[clamp(1.25rem,1.05rem+0.9vw,1.875rem)] leading-[1.3] tracking-[-0.01em] text-fg md:justify-self-end md:text-right">
+          <p data-reveal className="max-w-[34ch] text-lead text-fg-muted lg:col-span-4">
             {services.intro}
           </p>
         </div>
 
-        <ol>
+        <ol
+          ref={list}
+          className="mt-block flex flex-col gap-4 [--tab:3.75rem] stack:gap-24 stack:pb-[12vh]"
+        >
           {services.items.map((service, i) => {
             const v = visuals[service.id];
             return (
               <li
                 key={service.id}
                 data-reveal
-                className="group grid gap-8 border-b border-line py-12 md:grid-cols-12 md:items-center md:gap-x-8 md:py-16"
+                className="service-item group/card stack:sticky stack:top-[calc(var(--header-height)+1.5rem+var(--i)*var(--tab))]"
+                style={{ "--i": i, "--count": services.items.length } as CSSProperties}
               >
-                <div className="md:col-span-6 lg:col-span-7">
-                  <div className="grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-                    <div>
-                      <span className="block text-small text-fg-subtle tabular-nums transition-colors duration-500 group-hover:text-accent">
-                        {pad(i + 1)}
-                      </span>
-                      <h3 className="mt-4 font-display text-[clamp(1.5rem,1.25rem+1vw,2.125rem)] leading-[1.1] font-medium tracking-[-0.02em] text-fg lg:mt-10">
-                        {service.title}
-                      </h3>
-                    </div>
-                    <p className="max-w-[46ch] text-body text-fg-muted lg:self-end lg:text-[1.0625rem]">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-                <figure className="md:col-span-6 lg:col-span-5">
-                  <div className="overflow-hidden rounded-media bg-surface ring-1 ring-line">
-                    <div className="service-media">
-                      <div>{v.media}</div>
-                    </div>
-                  </div>
-                  <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-caption text-fg-subtle">
-                    <span>
-                      {v.project} · {v.caption}
+                <article
+                  aria-labelledby={`service-${service.id}`}
+                  className="service-card group relative overflow-hidden rounded-[1.75rem] border border-line bg-[#111115] shadow-[0_-24px_48px_-28px_rgb(0_0_0/0.9)]"
+                >
+                  {/* Tab: what stays visible once the next card stacks over this one. */}
+                  <header className="flex h-(--tab) items-center gap-5 border-b border-line px-5 sm:px-7">
+                    <span className="text-small text-fg-subtle tabular-nums transition-colors duration-500 group-hover:text-accent group-data-active/card:text-accent">
+                      {pad(i + 1)}
                     </span>
+                    <h3
+                      id={`service-${service.id}`}
+                      className="min-w-0 flex-1 truncate font-display text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] font-medium tracking-[-0.02em] text-fg"
+                    >
+                      {service.title}
+                    </h3>
                     <Link
                       to={v.href}
-                      className="shrink-0 text-fg-muted underline-offset-4 transition-colors hover:text-accent hover:underline focus-visible:text-accent"
+                      className="hidden shrink-0 text-small text-fg-muted underline-offset-4 transition-colors hover:text-accent hover:underline focus-visible:text-accent sm:block"
                     >
                       View {v.project}
                       <span aria-hidden> →</span>
                     </Link>
-                  </figcaption>
-                </figure>
+                  </header>
+
+                  <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-12 md:gap-8 stack:h-[min(26rem,calc(100svh-var(--header-height)-3rem-5*var(--tab)-3rem))] stack:grid-rows-[minmax(0,1fr)]">
+                    <div className="flex flex-col justify-between gap-6 md:col-span-5 lg:col-span-4">
+                      <p className="max-w-[38ch] text-body text-fg-muted lg:text-[1.0625rem]">
+                        {service.description}
+                      </p>
+                      <p className="text-caption text-fg-subtle">
+                        {v.project} · {v.caption}
+                        <Link
+                          to={v.href}
+                          className="mt-2 block text-fg-muted underline-offset-4 hover:text-accent hover:underline sm:hidden"
+                        >
+                          View {v.project}
+                          <span aria-hidden> →</span>
+                        </Link>
+                      </p>
+                    </div>
+                    <figure className="min-h-0 md:col-span-7 lg:col-span-8">
+                      <div
+                        className={cn(
+                          v.ratio ?? "aspect-video",
+                          "overflow-hidden rounded-media bg-surface ring-1 ring-line stack:aspect-auto stack:h-full stack:max-h-full",
+                        )}
+                      >
+                        <div className="service-media size-full">
+                          <div className="size-full">{v.media}</div>
+                        </div>
+                      </div>
+                    </figure>
+                  </div>
+
+                  {/* Recedes as cards stack over it (see useStackDepth). */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-canvas opacity-[calc(min(var(--depth,0),2)*0.22)]"
+                  />
+                </article>
               </li>
             );
           })}

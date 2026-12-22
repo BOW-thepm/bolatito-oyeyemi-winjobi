@@ -1,4 +1,7 @@
 @import "tailwindcss";
+
+/* Services cards stack as the page scrolls only where there is room, and motion is welcome. */
+@custom-variant stack (@media (min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
 @import "./tokens.css";
 @import "./base.css";
 @import "./utilities.css";

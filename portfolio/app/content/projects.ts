@@ -113,7 +113,8 @@ export const projects: readonly Project[] = [
   {
     slug: "property-boss",
     title: "Property Boss",
-    status: "coming-soon",
+    // Open for the owner's review (December 2026); see draftCaseStudies below.
+    status: "case-study",
     meta: { status: "confirmed", category: "Real Estate", year: "2026" },
   },
 ];
@@ -123,14 +124,22 @@ export const comingSoon = projects.filter(
   (p): p is ComingSoonProject => p.status === "coming-soon",
 );
 
-/** Next-project sequence for case-study pages (approved): Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr. */
-export const caseStudySequence = ["bubblr", "msc", "cosmic-defender", "paydayhub"] as const;
+/**
+ * Next-project sequence for case-study pages: Bubblr → MSC → Cosmic Defender → PaydayHub →
+ * Property Boss (added for the owner's review) → Bubblr.
+ */
+export const caseStudySequence = [
+  "bubblr",
+  "msc",
+  "cosmic-defender",
+  "paydayhub",
+  "property-boss",
+] as const;
 
 /**
- * Case studies drafted for the owner's review. Their project stays "coming soon" everywhere a
- * visitor can find it (card, badge, no navigation, no next-project link); the draft page is
- * reachable only by its direct address, marked as a draft and not indexed, until the owner
- * approves it and the project becomes a case study.
+ * Case studies open for the owner's review whose content she has not yet confirmed: they can
+ * be opened from the carousel like any case study, but their page carries a draft notice and
+ * is not indexed by search engines until she approves the content.
  */
 export const draftCaseStudies: readonly string[] = ["property-boss"];
 

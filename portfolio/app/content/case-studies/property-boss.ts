@@ -52,7 +52,7 @@ export const propertyBoss: CaseStudy = {
     variant: "story",
     eyebrow: ["2026", "Real Estate"],
     summary:
-      "Property Boss is a real estate platform for Nigeria where investors, developers, landowners, agents and manufacturers do property deals together. It asks people to trust it with their money, so the interface keeps verification, fees and progress in plain view at every step.",
+      "A real estate platform for Nigeria that asks people to trust it with their money, so verification, fees and progress stay in plain view at every step.",
     action: { label: "Visit live site", href: "https://propboss-web.vercel.app/" },
     album: [
       {
@@ -80,7 +80,7 @@ export const propertyBoss: CaseStudy = {
     ],
   },
   draft:
-    "Draft for review, not yet part of the portfolio. Role, contribution, timeline and content are awaiting Bolatito's confirmation.",
+    "Draft for review: role, contribution, timeline and content are awaiting Bolatito's confirmation.",
   facts: [
     { label: "Year", value: "2026" },
     { label: "Industry", value: "Real Estate" },
@@ -95,8 +95,8 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Property Boss describes itself as an ecosystem for African real estate: one verified platform where investors, developers, landowners, agents and manufacturers do real estate deals together.",
-            "Investors buy units in fractional vaults, from ₦1,000 a unit. Their money waits in escrow and is released to the build only as each construction milestone is verified, and earnings are paid to their wallet.",
+            "One verified platform where investors, developers, landowners, agents and manufacturers do real estate deals together.",
+            "Investors buy fractional vault units from ₦1,000. Their money waits in escrow, is released only as each construction milestone is verified, and earnings are paid to their wallet.",
           ],
         },
         {
@@ -121,7 +121,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "In the product's own words, buying property in Nigeria has always meant big sums, trust in strangers and very little visibility. A platform that asks people to invest online has to answer those three doubts before anything else.",
+            "In the product's own words, buying property in Nigeria has meant big sums, trust in strangers and little visibility. An online investment platform has to answer those three doubts first.",
           ],
         },
         {
@@ -139,7 +139,7 @@ export const propertyBoss: CaseStudy = {
             },
             {
               title: "Little visibility",
-              body: "Money sat in a developer's account, with phone calls and promises for updates. Here it sits in escrow, and every naira appears on the investor's statement.",
+              body: "Money sat in a developer's account, with phone calls for updates. Here it sits in escrow, and every naira appears on the investor's statement.",
             },
           ],
         },
@@ -161,7 +161,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Trust is the product's foundation, so it is never left to a single page. Verification shows up where decisions are made: beside the first call to action, on every vault and in a dedicated checklist.",
+            "Trust is never left to a single page. Verification appears where decisions are made: beside the first call to action, on every vault and in a dedicated checklist.",
           ],
         },
         {
@@ -178,7 +178,7 @@ export const propertyBoss: CaseStudy = {
           items: [
             {
               title: "A visible checklist",
-              body: "Each vault lists the documents an adviser has checked (the Certificate of Occupancy, the Governor's Consent and the survey plan), each with its source and a clear verified state.",
+              body: "Each vault lists the documents an adviser has checked (C of O, Governor's Consent, survey plan), each with its source and verified state.",
             },
             {
               title: "Signals at the point of decision",
@@ -186,7 +186,7 @@ export const propertyBoss: CaseStudy = {
             },
             {
               title: "Following the money",
-              body: "The Invest page follows ₦1,000 from the investor into the building: units in the vault's own company, escrow at a custodian bank, and payments made straight to suppliers and builders once each stage is checked.",
+              body: "The Invest page follows ₦1,000 into the building: units in the vault's company, escrow at a custodian bank, and payments to suppliers once each stage is checked.",
             },
           ],
         },
@@ -207,7 +207,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Fees and returns are where trust is most easily lost. The calculator lets people slide, type or tap an amount and see at once the units it buys, the 5% facilitation fee and the total they will pay, with an example yearly and monthly payout labelled as an illustration rather than a promise.",
+            "Fees and returns are where trust is most easily lost. The calculator shows, for any amount, the units it buys, the 5% facilitation fee and the total, with an example payout labelled as an illustration, not a promise.",
           ],
         },
         {
@@ -221,7 +221,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Lock-up options follow the same rule: three plainly named choices, each stating what you give up and what you gain.",
+            "Lock-up options follow the same rule: three plain choices, each stating what you give up and gain.",
           ],
         },
         {
@@ -241,7 +241,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "Property Boss connects land, capital, construction and returns rather than stopping at listings. The home page explains that lifecycle in four steps, each with its fee shown upfront, while each audience has its own way in through the Platform menu.",
+            "The platform connects land, capital, construction and returns, not just listings. The home page explains that lifecycle in four steps, each fee shown upfront.",
           ],
         },
         {
@@ -255,7 +255,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "For investors, the Invest page sets out the life of an investment, from creating an account to the final payout, including what happens if a project goes wrong.",
+            "The Invest page sets out an investment's life, from sign-up to final payout, including what happens if a project goes wrong.",
           ],
         },
         {
@@ -275,7 +275,7 @@ export const propertyBoss: CaseStudy = {
         {
           type: "prose",
           paragraphs: [
-            "On a phone, the same content reflows into a single column: the comparison becomes a compact table, the calculator's amounts and yields become large tap targets, and customer care stays one tap away.",
+            "On a phone, everything reflows into one column: a compact comparison table, large tap targets in the calculator, and customer care one tap away.",
           ],
         },
         {

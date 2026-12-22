@@ -8,10 +8,15 @@
 export const hero = {
   meta: "Portfolio · 2026",
   availability: "Available for hire",
-  /** Oversized two-part title: "Product" / "/functional designer". */
-  title: { lead: "Product", trail: "/functional designer" },
-  description:
-    "Helping startups and brands build functional, scalable, and visually polished digital products.",
+  /**
+   * Editorial headline (owner direction, December 2026), replacing the former oversized
+   * "Product / functional designer": "Product [portrait] Designer / based in [Lagos] Lagos".
+   */
+  title: { lead: "Product", trail: "Designer", basedIn: "based in", city: "Lagos" },
+  /** Lagos, Nigeria: shown as a small detail beside the headline's strokes. */
+  coordinates: "6.5244° N, 3.3792° E",
+  /** Former line, shortened (owner's request for less text). */
+  description: "Functional, scalable and polished digital products for startups and brands.",
   primaryAction: { label: "Start a project", href: "/#contact" },
   /** Former site linked this to Behance; it now opens the work section on this page. */
   secondaryAction: { label: "View work", href: "/#work" },
@@ -35,49 +40,50 @@ export const about = {
 
 /**
  * Services (owner revision, December 2026): replaces the former "Skills & expertise" bars and
- * their scores. Five services, each shown with genuine work from the portfolio's own case
- * studies (components/home/Services.tsx). Descriptions written for this portfolio, not copied.
+ * their scores. Section 02, after About. Five services, each shown with genuine work from the
+ * portfolio's own case studies (components/home/Services.tsx). Copy written for this portfolio.
  */
 export const services = {
-  title: "Services",
-  intro:
-    "From a first idea to screens a team can build, five ways I help founders and teams shape digital products people understand and enjoy using.",
+  index: "(02) Services",
+  aside: "Five disciplines",
+  title: ["From problem ", "to prototype", "."],
+  intro: "Five ways I help teams shape products, each shown through real work.",
   items: [
     {
       id: "product-design",
       title: "Product Design",
       description:
-        "Taking a product from problem to interface: defining who it is for and what it must solve, then designing the brand, journeys and screens around those needs, through to a clickable prototype.",
+        "From problem to interface: who it's for and what it must solve, then the brand, journeys and screens, through to a clickable prototype.",
     },
     {
       id: "web-mobile",
       title: "Web & Mobile UX/UI Design",
       description:
-        "Landing pages, dashboards and mobile app interfaces with a clear hierarchy, where the most important information and actions stay easy to reach on every screen size.",
+        "Landing pages, dashboards and app screens with a clear hierarchy, so key information and actions stay within reach on any screen.",
     },
     {
       id: "audit-redesign",
       title: "UX Audit & Product Redesign",
       description:
-        "Working through an existing product, its requirements, technical constraints and the way people use it, then reworking its structure and key flows to remove friction without disrupting established workflows.",
+        "Reworking an existing product's structure and key flows within its requirements and constraints, removing friction without disrupting established workflows.",
     },
     {
       id: "design-systems",
       title: "Design Systems",
       description:
-        "Defining the typography, colour tokens and reusable patterns a product is built from, and keeping them consistent across platforms, so every new screen belongs to the whole.",
+        "Typography, colour tokens and reusable patterns, kept consistent across platforms so every new screen belongs.",
     },
     {
       id: "prototyping",
       title: "Prototyping",
       description:
-        "Clickable prototypes that turn designs into flows a team can walk through before anything is built, so ideas can be explored, reviewed and refined while changes are still easy.",
+        "Clickable prototypes a team can walk through before anything is built, while changes are still easy.",
     },
   ],
 } as const;
 
 export const toolkit = {
-  index: "(02) Toolkit",
+  index: "(03) Toolkit",
   aside: "Daily drivers",
   title: ["Tools that shape ", "the work", "."],
   tools: [
@@ -103,7 +109,7 @@ export const toolkit = {
 } as const;
 
 export const work = {
-  index: "(03) Selected work",
+  index: "(04) Selected work",
   aside: "2024 — 2026",
   title: ["A small body of ", "considered work", "."],
 } as const;
@@ -114,15 +120,14 @@ export const work = {
  * the supporting line is new copy describing who the letters come from.
  */
 export const testimonials = {
-  index: "(04) Testimonials",
+  index: "(05) Testimonials",
   eyebrow: "Kind words",
   title: ["Letters from ", "collaborators"],
-  intro:
-    "Notes from the founders and team leads I've designed alongside. Open an envelope to read the letter.",
+  intro: "From the founders and team leads I've designed alongside. Open one to read it.",
 };
 
 export const faq = {
-  index: "(05) FAQ",
+  index: "(06) FAQ",
   aside: "Common questions",
   title: ["Answers, ", "before you ask", "."],
   /** Former copy ended "Send it through the contact form."; this site has no form. */
@@ -156,7 +161,7 @@ export const faq = {
 } as const;
 
 export const contact = {
-  index: "(06) Contact",
+  index: "(07) Contact",
   aside: "Let's talk",
   title: ["Have an idea? ", "Let's build it."],
   /** Former copy began "Reach out via the form, or email me directly"; this site has no form. */

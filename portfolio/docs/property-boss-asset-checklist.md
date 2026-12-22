@@ -33,8 +33,8 @@
 7. **Carousel position, once approved:** Property Boss stays ninth unless you prefer it among
    the case studies.
 
-## Draft status
+## Review status
 
-Until approval, Property Boss stays "coming soon" on the homepage and Projects page (badge, no
-navigation, not in the next-project sequence). The draft page is reachable only at
-`/projects/property-boss`, carries a draft notice and is not indexed.
+Open for review (owner direction, December 2026): Property Boss opens from the homepage and
+Projects carousels and follows PaydayHub in the next-project sequence. Its content is still
+unconfirmed, so the page carries a draft notice and is not indexed until the owner approves it.

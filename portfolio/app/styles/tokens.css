@@ -24,6 +24,8 @@
   /* Typography */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  /* Editorial serif for the homepage hero (Instrument Serif, SIL Open Font License). */
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
   /* Fluid type scale: sizes interpolate between 375px and 1440px viewports */
   --text-display: clamp(2.75rem, 1.43rem + 5.63vw, 6.5rem);

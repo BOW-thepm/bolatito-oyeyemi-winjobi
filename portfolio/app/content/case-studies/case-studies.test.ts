@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { caseStudies, draftCaseStudies } from "~/content/projects";
+import { caseStudies } from "~/content/projects";
 import { caseStudyContent } from "./index";
 
 describe("case-study content", () => {
-  it("exists for every case-study project and draft, and nothing else", () => {
-    expect(Object.keys(caseStudyContent).sort()).toEqual(
-      [...caseStudies.map((p) => p.slug), ...draftCaseStudies].sort(),
-    );
+  it("exists for every case-study project and nothing else", () => {
+    expect(Object.keys(caseStudyContent).sort()).toEqual(caseStudies.map((p) => p.slug).sort());
   });
 
   it("gives every section a unique anchor", () => {

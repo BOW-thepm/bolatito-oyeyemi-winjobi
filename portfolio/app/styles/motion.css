@@ -41,6 +41,31 @@
     animation: rule-draw 1.4s var(--ease-in-out) both;
     animation-delay: calc(var(--intro-delay, 0s) + var(--rise-delay, 0s));
   }
+  /* Hero strokes: the same draw, along their own axis and from their own origin. */
+  .stroke-x,
+  .stroke-y {
+    animation: rule-draw 1.6s var(--ease-in-out) both;
+    animation-delay: calc(var(--intro-delay, 0s) + var(--rise-delay, 0s));
+  }
+  .stroke-y {
+    animation-name: stroke-draw-y;
+  }
+  /* Hero image frames open from their centre line as the words around them settle. */
+  .frame-open {
+    animation: frame-open 1.2s var(--ease-out) both;
+    animation-delay: calc(var(--intro-delay, 0s) + var(--rise-delay, 0s));
+  }
+}
+@keyframes stroke-draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes frame-open {
+  from {
+    clip-path: inset(0 50% round 999px);
+    opacity: 0;
+  }
 }
 
 /* Smart cursor (components/ui/SmartCursor.tsx). Fine pointers only; the native cursor stays. */
@@ -132,6 +157,19 @@
   }
   html.js [data-reveal].is-revealed .service-media > * {
     scale: 1;
+  }
+}
+
+/* Services stack (components/home/Services.tsx): a card recedes as others settle over it. */
+@media (min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  /* Earlier cards reserve the tabs below them, so the stack leaves the screen intact. */
+  .service-item {
+    margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--tab));
+  }
+  .service-card {
+    transform-origin: 50% 0;
+    scale: calc(1 - min(var(--depth, 0), 4) * 0.028);
+    transition: scale 0.18s linear;
   }
 }
 

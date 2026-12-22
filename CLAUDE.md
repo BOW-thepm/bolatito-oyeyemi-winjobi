@@ -54,9 +54,16 @@ approval.
 - Preserve about 80% of the former portfolio's content (repository root, `src/components`):
   Hero, About, Skills & expertise, Toolkit, Selected work, Testimonials, FAQ, Contact.
   Keep its wording; only minor adjustments (noted in `portfolio/app/content/home.ts`).
-- Keep the former hero concept: oversized "Product / functional designer".
-- **Typographic hero only** (owner's latest direction): no portrait and no project collage.
-  Meta row, availability, "Product" / "/functional designer", tagline, two actions, stats.
+- **Editorial hero** (owner direction, December 2026, replacing the former typographic hero):
+  Instrument Serif headline, regular and italic, "Product [portrait] Designer" (dominant) and
+  "based in [Lagos] Lagos", with two matching rounded frames (subtle purple border) set inside
+  the lines of type. Both frames use the owner's own photographs, as supplied
+  (`assets/images/hero/Copper-Haired Woman in Green Polo.webp` and
+  `assets/images/hero/image(20261222-214817).webp`, Lagos at night), cropped with
+  `object-fit: cover` (face and chin kept whole; bridge, lights and reflections kept). Never
+  replace them with AI or stock images. Thin strokes that stop at
+  chosen points, crosshairs, corner marks and one purple segment; no full grid. Keep the meta
+  row, availability, tagline, two actions and figures row.
 - **Selected work uses the React Bits `FlexCarousel` (JS + CSS, `ogl`) exactly as supplied
   by the owner**, not a recreation. It keeps the liquid-glass bending, card movement, drag,
   click-to-focus, captions and counter, with a non-WebGL fallback, keyboard and
@@ -70,7 +77,7 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   (MSC shown as "MSC"); Bubblr, PaydayHub and Property Boss use the owner's approved images as
   supplied (`bubblr/TV - 1(1).webp`, `paydayhub/paydayhub-thumbnail.webp`,
   `property-boss/property-boss-devices-in-cinematic-rocks.webp`, shown whole; Property Boss stays
-  coming soon while its case study is a draft), MSC a crop of its genuine export, all others owner-approved text-led covers. Under the card (owner revision): project
+  opens its case study, open for the owner's review), MSC a crop of its genuine export, all others owner-approved text-led covers. Under the card (owner revision): project
   name · year (`cardCaption()`), e.g. "Bubblr · 2026"; the name alone while the year is
   unconfirmed. The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
@@ -85,9 +92,13 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   Property Boss's). Hover opens with a mouse; tap, click, Enter or Space keeps one open; Escape
   closes; every quote stays readable by screen readers.
 - Services (owner revision, December 2026) replaces Skills & expertise: no scores, bars or
-  levels. Five numbered rows (`app/components/home/Services.tsx`, copy in `home.ts`), each with
-  genuine portfolio work (Bubblr, PaydayHub, MSC; the design-system panel is set from Bubblr's
-  documented tokens).
+  levels. Section **(02)**, after About (01), introduced like the other sections. Five numbered
+  cards (`app/components/home/Services.tsx`, copy in `home.ts`), each with genuine portfolio
+  work (Bubblr, PaydayHub, MSC; the design-system panel is set from Bubblr's documented
+  tokens). On larger screens the cards stack as the page scrolls (sticky, each settling a tab
+  below the last, earlier ones receding); on phones, short screens and with reduced motion they
+  are a plain list. Section order: About 01, Services 02, Toolkit 03, Selected work 04,
+  Testimonials 05, FAQ 06, Contact 07.
 - Smart cursor: fine pointers only, never replaces the native cursor.
 - Header: Home and Projects only. Footer: no About link.
 - Contact: the homepage's closing section only (heading, copy, email, Start a
@@ -133,17 +144,20 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie
   (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024),
-  Property Boss (Real Estate, 2026; the ninth project, added by the owner; case study in draft).
+  Property Boss (Real Estate, 2026; the ninth project, added by the owner; now a case study
+  open for review).
   Coming-soon cards show only cover, name, category, year and a Coming Soon badge. They are
   not clickable, have no descriptions, and use typography-led covers.
-- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr (proposed once
-  approved: PaydayHub → Property Boss → Bubblr).
-- Property Boss case study is a **draft** until the owner approves it (`draftCaseStudies` in
-  `projects.ts`): the project stays coming soon (badge, no navigation, not in the sequence); the
-  page is reachable only at `/projects/property-boss`, with a draft notice and noindex. Content:
+- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Property Boss → Bubblr.
+- Property Boss case study is **open for the owner's review** (owner direction, December 2026):
+  it opens from the carousel and is in the next-project sequence, but its content is unconfirmed
+  (`draftCaseStudies` in `projects.ts`), so the page keeps a draft notice and noindex until she
+  approves it. Content:
   `app/content/case-studies/property-boss.ts`, from the live product (propboss-web.vercel.app);
   captures in `app/assets/images/property-boss/live-site/`; open questions in
   `portfolio/docs/property-boss-asset-checklist.md`. No invented role, research or outcomes.
+- Text: keep it short (owner direction, December 2026). Proposed cuts to the verbatim Bubblr, MSC
+  and PaydayHub pages wait for approval in `portfolio/docs/content-reduction-proposal.md`.
 - No Lovable-hosted asset paths, no AI-generated imagery, no fabricated interfaces or
   screenshots, and no invented outcomes, metrics or testimonials.
 

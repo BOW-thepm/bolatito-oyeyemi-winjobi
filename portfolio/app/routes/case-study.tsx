@@ -11,15 +11,14 @@ import type { Route } from "./+types/case-study";
 
 export const meta = ({ params }: Route.MetaArgs) => {
   const project = getProject(params.slug);
-  // A draft for the owner's review: its page exists but is never indexed.
-  if (project && isDraftCaseStudy(project.slug))
-    return pageMeta({ title: project.title, path: `/projects/${project.slug}`, noindex: true });
   if (project?.status !== "case-study")
     return pageMeta({ title: "Not found", path: "/404", noindex: true });
   return pageMeta({
     title: project.title,
     description: getCaseStudy(project.slug)?.hero.summary,
     path: `/projects/${project.slug}`,
+    // Content awaiting the owner's confirmation is never indexed.
+    noindex: isDraftCaseStudy(project.slug),
   });
 };
 
@@ -27,11 +26,6 @@ export default function CaseStudy({ params }: Route.ComponentProps) {
   const project = getProject(params.slug);
 
   if (!project) return <NotFoundContent />;
-
-  // A draft for the owner's review, reachable by direct link only: the shared layout with its
-  // draft notice, and no next-project link (it is not in the sequence yet).
-  const draft = isDraftCaseStudy(project.slug) ? getCaseStudy(project.slug) : undefined;
-  if (draft) return <CaseStudyView study={draft} title={project.title} />;
 
   // Upcoming projects have no case-study page: send visitors to their card on /projects.
   // (On Vercel the same redirect also happens server-side, see vercel.json.)

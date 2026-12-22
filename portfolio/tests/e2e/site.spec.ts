@@ -387,7 +387,10 @@ test.describe("services", () => {
   }) => {
     await page.goto("/");
     const section = page.locator('section[aria-labelledby="services-title"]');
-    await expect(section.getByRole("heading", { level: 2 })).toHaveText("Services");
+    await expect(section).toContainText("(02) Services");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      "From problem to prototype.",
+    );
     const rows = section.locator("ol > li");
     await expect(rows).toHaveCount(5);
     await expect(section.getByRole("heading", { level: 3 })).toHaveText([
@@ -404,7 +407,7 @@ test.describe("services", () => {
   });
 });
 
-test.describe("Property Boss draft case study", () => {
+test.describe("Property Boss case study (open for review)", () => {
   test("is a marked, unindexed draft that carries Nnamdi Chidozie Nna's full testimonial", async ({
     page,
   }) => {
@@ -425,8 +428,8 @@ test.describe("Property Boss draft case study", () => {
     await envelope.scrollIntoViewIfNeeded();
     await envelope.click();
     await expect(envelope).toHaveAttribute("aria-expanded", "true");
-    // Not part of the next-project sequence while it is a draft.
-    await expect(page.locator("main")).not.toContainText("Next project");
+    // Part of the next-project sequence: Property Boss → Bubblr.
+    await expect(page.locator("main")).toContainText("Next project");
   });
 });
 
@@ -490,7 +493,7 @@ test.describe("homepage", () => {
     const headings = await page.locator("main h2").allTextContents();
     const expected = [
       /empathy/,
-      /Services/,
+      /to prototype/,
       /Tools that shape/,
       /considered work/,
       /Letters from collaborators/,
@@ -521,12 +524,20 @@ test.describe("homepage", () => {
     await work.getByRole("button", { name: "Next project" }).click();
     await expect(live).toHaveText("PaydayHub, 2 of 9");
 
-    // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
+    // Property Boss, the ninth project, opens its case study (open for the owner's review).
     await region.focus();
     await page.keyboard.press("End");
-    await expect(live).toHaveText("Property Boss, 2026, coming soon, 9 of 9");
+    await expect(live).toHaveText("Property Boss, 2026, 9 of 9");
     // Under the card: the project name and year.
     await expect(region.locator(".flex-carousel__title")).toHaveText("Property Boss · 2026");
+    await expect(
+      work.getByRole("link", { name: "View case study: Property Boss" }),
+    ).toHaveAttribute("href", "/projects/property-boss");
+
+    // Coming soon: labelled, no case-study link, and Enter does not enlarge it.
+    await page.keyboard.press("ArrowLeft");
+    await expect(live).toHaveText("RefuCare, 2024, coming soon, 8 of 9");
+    await expect(region.locator(".flex-carousel__title")).toHaveText("RefuCare · 2024");
     await expect(work.getByText("Coming soon", { exact: true }).last()).toBeVisible();
     await expect(work.getByRole("link", { name: /View case study/ })).toHaveCount(0);
     await page.keyboard.press("Enter");
@@ -561,7 +572,7 @@ test.describe("homepage", () => {
     await work.scrollIntoViewIfNeeded();
     await expect(work.locator(".flex-carousel")).toHaveCount(0);
     await expect(work.locator('li[aria-roledescription="slide"]')).toHaveCount(9);
-    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(4);
+    await expect(work.locator('li[aria-roledescription="slide"] a')).toHaveCount(5);
   });
 
   test("About / Education switch with clicks and arrow keys", async ({ page }) => {
