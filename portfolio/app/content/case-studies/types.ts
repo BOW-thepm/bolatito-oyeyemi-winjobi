@@ -98,6 +98,14 @@ export interface CaseStudy {
     eyebrow?: readonly string[];
     /** "story" only: the opening album under the summary. */
     album?: readonly AlbumSlide[];
+    /** "story" only: an opening video, shown whole in place of the album. */
+    video?: {
+      src: string;
+      poster: string;
+      width: number;
+      height: number;
+      label: string;
+    };
     /** "story" only: a photo shown dimmed behind the opening album's screens. */
     albumBackdrop?: Shot;
   };

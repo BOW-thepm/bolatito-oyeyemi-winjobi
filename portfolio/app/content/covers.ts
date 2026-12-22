@@ -1,6 +1,7 @@
 import bubblrArtwork from "~/assets/images/bubblr/TV - 1(1).webp";
 import mscH5 from "~/assets/images/msc-h5.webp";
 import paydayhubThumbnail from "~/assets/images/paydayhub/paydayhub-thumbnail.webp";
+import refucareMobileWeb from "~/assets/images/refucare/mobile-web.webp";
 import propertyBossDevices from "~/assets/images/property-boss/property-boss-devices-in-cinematic-rocks.webp";
 
 /**
@@ -47,7 +48,14 @@ export const covers: Record<string, Cover> = {
   "todo-plus-plus": { kind: "type", tone: "#e8b04a" },
   jeangenie: { kind: "type", tone: "#7c83f0" },
   feetz: { kind: "type", tone: "#ef7a4f" },
-  refucare: { kind: "type", tone: "#4fc28a" },
+  // Owner direction (December 2026): the image from RefuCare's former case-study opening, until
+  // she supplies a replacement. Shown whole on its own dark ground.
+  refucare: {
+    kind: "image",
+    src: refucareMobileWeb,
+    alt: "RefuCare in a mobile browser on two phones: the clinic finder and the home screen, “New to Canada?”.",
+    contain: "#08090b",
+  },
   "property-boss": {
     kind: "image",
     src: propertyBossDevices,

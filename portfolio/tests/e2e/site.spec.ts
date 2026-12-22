@@ -423,27 +423,22 @@ test.describe("Property Boss case study (open for review)", () => {
 });
 
 test.describe("RefuCare case study (open for review)", () => {
-  test("is an unindexed draft whose landing page tours itself inside a browser frame", async ({
-    page,
-  }) => {
+  test("is an unindexed draft that opens with its landing-page video", async ({ page }) => {
     await page.goto("/projects/refucare");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("RefuCare");
     await expect(page.locator("main")).toContainText("Draft for review");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
-    const viewport = page.getByRole("region", { name: "The RefuCare landing page, scrollable" });
-    await viewport.scrollIntoViewIfNeeded();
-    await expect(viewport.getByRole("img")).toHaveAttribute("alt", /Find your way to care/);
-    // It holds on the opening screen, then scrolls inside the frame by itself.
-    await expect
-      .poll(() => viewport.evaluate((el) => el.scrollTop), { timeout: 10_000 })
-      .toBeGreaterThan(40);
-    // Pause stops it; Replay returns to the top.
-    await page.getByRole("button", { name: "Pause the tour" }).click();
-    const paused = await viewport.evaluate((el) => el.scrollTop);
-    await page.waitForTimeout(600);
-    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(paused);
-    await page.getByRole("button", { name: "Replay the tour from the top" }).click();
-    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(0);
+    const video = page.locator("#overview video");
+    await expect(video).toHaveAttribute("aria-label", /RefuCare landing page/);
+    await expect(video).toHaveJSProperty("muted", true);
+    await expect(video).toHaveJSProperty("loop", true);
+    // Plays by itself on screen; the visitor can pause it and play it again.
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
+    await page.getByRole("button", { name: "Pause video" }).click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.getByRole("button", { name: "Play video" }).click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
+    await expect(page.getByRole("slider", { name: "Video position" })).toBeVisible();
     // Property Boss → RefuCare → Bubblr.
     await expect(
       page.getByRole("navigation", { name: "Next project" }).getByRole("link"),
@@ -453,11 +448,10 @@ test.describe("RefuCare case study (open for review)", () => {
   test("never plays by itself with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/projects/refucare");
-    const viewport = page.getByRole("region", { name: "The RefuCare landing page, scrollable" });
-    await viewport.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(3500);
-    expect(await viewport.evaluate((el) => el.scrollTop)).toBe(0);
-    await expect(page.getByRole("button", { name: "Play the tour", exact: true })).toBeVisible();
+    const video = page.locator("#overview video");
+    await page.waitForTimeout(1500);
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
   });
 });
 

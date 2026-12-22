@@ -7,42 +7,43 @@ not indexed by search engines until Bolatito approves its content (`draftCaseStu
 
 ## Sources
 
-- **Landing page:** the owner's full-page screenshot of the RefuCare website (supplied
-  December 2026), kept as supplied in `app/assets/images/refucare/original/`. The web copy
-  only removes the screenshot's own browser bar (`scripts/refucare_presentation.py`), because
-  the case study draws its own browser frame. The ten section headings listed on the page
-  were read from this screenshot.
+- **Landing page (full resolution):** the owner's Figma export, `Desktop - Landing page.png`
+  (1440 × 7750, supplied December 2026 in a ZIP that held only this file), kept as supplied
+  in `app/assets/images/refucare/original/`.
+- **Opening video:** `refucare/landing-page.mp4` (1440 × 900, 41 s, H.264, no sound, 1.5 MB)
+  and its poster, made from the export by `scripts/refucare_presentation.py`: the export's own
+  browser bar stays fixed while the page scrolls beneath it, resting on the hero and at the
+  footer. Frames are only cropped from the export; nothing is redrawn. No separate video was
+  supplied; the owner's own recording can replace this file.
+- **Earlier screenshot:** the 372-pixel screenshot (`original/refucare-landing-page.webp`) and
+  its copy (`landing-page.webp`) are kept but no longer shown.
 - **Overview, challenge and approach:** the former portfolio's RefuCare entry
   (`src/data/projects.ts` at the repository root), wording kept. Its outcome line ("strong
   validation from target users", "significantly faster") is **not** used: no results or
   figures are claimed.
-- **Mobile mockup (opening image):** the former portfolio's
-  `public/lovable-uploads/refucare-hero.png`, re-encoded only.
+- **Mobile mockup:** the former portfolio's `public/lovable-uploads/refucare-hero.png`,
+  re-encoded only. It is RefuCare's carousel card on the homepage and Projects page (owner
+  direction) until she supplies a replacement, and the "On a phone" section of the case study.
 - **Year and industry:** 2024, Healthcare, confirmed by the owner.
 - **Role:** "UI/UX design", as Sajad Haidary's testimonial states it. His letter stays on the
   homepage's testimonial wall and is not repeated on the case study.
 
-## The browser-frame presentation
+## The opening video
 
-The landing page runs inside a browser frame (`app/components/case-study/BrowserTour.tsx`):
-a real scrollable viewport that rests on the opening screen, scrolls by itself to the footer
-and offers a replay. Visitors can scroll it themselves at any time, which pauses the tour; it
-plays only while on screen and never starts by itself with reduced motion.
-
-**Limitation:** the screenshot is 372 × 2000 pixels. Its headings can be read but its body
-copy cannot, so the page is shown as an image rather than rebuilt in HTML (rebuilding it
-would mean inventing its text). It is sharp on phones but soft in the larger desktop frame.
-The live site (refucare.ca) did not answer from this environment.
+`app/components/case-study/CaseVideo.tsx`: shown whole at 16:10 (never cropped), muted and
+looping, playing by itself only while on screen; play / pause and a seek bar over its lower
+edge. With reduced motion it never starts by itself. The browser-frame tour
+(`BrowserTour.tsx`, the `browserTour` block) is no longer used on the page and is kept for
+reuse.
 
 ## Open questions for the owner
 
-1. **A full-resolution export** of the landing page (for example a Figma frame exported at
-   1440 px wide, PNG or WebP, top to footer) would make the desktop frame sharp. Dropping it
-   in place of `original/refucare-landing-page.webp` and rerunning the script is all it needs.
-   With the page's copy, the page could also be rebuilt as live HTML inside the frame.
-2. **Is refucare.ca the live address?** The frame shows it, as the screenshot's own address
-   bar does.
-3. **Role and scope:** what did you design (website, mobile web app, booking flows), with whom,
+1. **Your own video:** if you have a recording of the live site, it can replace
+   `landing-page.mp4` (same name, or update `refucare.ts`).
+2. **A replacement thumbnail** for the carousels, when you have one.
+3. **Is www.refucare.ca the live address?** The export's address bar shows it; the site did not
+   answer from this environment.
+4. **Role and scope:** what did you design (website, mobile web app, booking flows), with whom,
    and when?
-4. **Process, research and outcomes:** none are stated; add only what you can confirm.
-5. **Sajad Haidary's testimonial:** should it also appear on the case study?
+5. **Process, research and outcomes:** none are stated; add only what you can confirm.
+6. **Sajad Haidary's testimonial:** should it also appear on the case study?

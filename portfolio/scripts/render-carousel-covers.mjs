@@ -12,7 +12,9 @@
 //   images, used as supplied (app/assets/images/bubblr/TV - 1(1).webp,
 //   app/assets/images/paydayhub/paydayhub-thumbnail.webp and
 //   app/assets/images/property-boss/property-boss-devices-in-cinematic-rocks.webp, see
-//   app/content/carousel.ts).
+//   app/content/carousel.ts). Nor is RefuCare: its card is its case study's mobile mockup
+//   (app/assets/images/refucare/mobile-web.webp) until the owner supplies a replacement; its
+//   former text-led card, carousel/refucare.webp, is kept.
 //
 // The project name and year are shown under the card by the page.
 //
@@ -99,7 +101,7 @@ const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: W, height: H } });
 const only = process.argv.slice(2);
 for (const project of projects) {
-  if (["bubblr", "paydayhub", "property-boss"].includes(project.slug)) continue;
+  if (["bubblr", "paydayhub", "property-boss", "refucare"].includes(project.slug)) continue;
   if (only.length && !only.includes(project.slug)) continue;
   await tab.setContent(page(project));
   await tab.evaluate(() => document.fonts.ready);

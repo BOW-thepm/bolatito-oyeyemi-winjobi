@@ -163,11 +163,13 @@ squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
 - RefuCare case study is **open for the owner's review** (owner direction, December 2026), like
   Property Boss: draft notice and noindex until she approves it (`draftCaseStudies`). Content:
   `app/content/case-studies/refucare.ts`, from the former portfolio's RefuCare entry (no outcome
-  claims) and the owner's landing-page screenshot. The landing page runs inside a browser frame
-  (`components/case-study/BrowserTour.tsx`: holds on the opening screen, scrolls to the footer,
-  replay, pause; visitor scrolling pauses it; no autoplay with reduced motion). The screenshot is
-  372 px wide, so it is shown as an image, never rebuilt with invented copy; ask for a
-  full-resolution export. Open questions: `portfolio/docs/refucare-asset-checklist.md`.
+  claims) and the owner's full-page Figma export (`refucare/original/Desktop - Landing page.png`,
+  never edited). Its opening is the landing-page video (owner direction; `CaseVideo.tsx`: shown
+  whole, muted, looping, play / pause and seek, plays only on screen, no autoplay with reduced
+  motion), a scroll through that export made by `scripts/refucare_presentation.py`; the owner's
+  own recording may replace it. Its carousel card is the case study's mobile mockup
+  (`refucare/mobile-web.webp`) until she supplies a replacement. Open questions:
+  `portfolio/docs/refucare-asset-checklist.md`.
 - Typography (owner revision, December 2026): section headings, leads and case-study type were
   reduced slightly (`styles/tokens.css` and the home sections); the hero headline keeps its size.
 - Text: keep it short (owner direction, December 2026). Proposed cuts to the verbatim Bubblr, MSC

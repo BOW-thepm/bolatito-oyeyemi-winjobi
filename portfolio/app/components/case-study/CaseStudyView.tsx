@@ -74,6 +74,7 @@ export function CaseStudyView({ study, title }: { study: CaseStudy; title: strin
           eyebrow={study.hero.eyebrow ?? []}
           intro={study.hero.summary}
           action={study.hero.action}
+          video={study.hero.video}
           album={
             study.hero.album && {
               label: `${title} overview`,

@@ -1,4 +1,5 @@
-import landingPage from "~/assets/images/refucare/landing-page.webp";
+import landingVideo from "~/assets/images/refucare/landing-page.mp4";
+import landingPoster from "~/assets/images/refucare/landing-page-poster.webp";
 import mobileWeb from "~/assets/images/refucare/mobile-web.webp";
 import type { CaseStudy } from "./types";
 
@@ -6,19 +7,19 @@ import type { CaseStudy } from "./types";
  * RefuCare (DRAFT, awaiting the owner's approval, December 2026).
  *
  * Sources, and nothing else:
- * - The owner's full-page screenshot of the RefuCare landing page (December 2026), shown
- *   inside the browser frame; only its own browser bar is removed
+ * - The owner's full-page Figma export of the landing page, "Desktop - Landing page.png"
+ *   (1440 x 7750, December 2026), kept as supplied in refucare/original/. The opening video is
+ *   a scroll through it, top to footer, with only frames cropped from it
  *   (scripts/refucare_presentation.py). The section headings listed below are read from it.
  * - The former portfolio's RefuCare entry (src/data/projects.ts at the repository root):
  *   description, challenge, approach and tags, wording kept. Its outcome line ("strong
  *   validation", "significantly faster") is not used: no figures or results are claimed.
- * - The former portfolio's mobile mockup (public/lovable-uploads/refucare-hero.png).
+ * - The former portfolio's mobile mockup (public/lovable-uploads/refucare-hero.png), also
+ *   RefuCare's carousel card until the owner supplies a replacement.
  * - Year and industry confirmed by the owner (2024, Healthcare). The role, "UI/UX design", is
  *   as Sajad Haidary's testimonial states it (content/testimonials.ts).
  *
- * The screenshot is 372 pixels wide: its body copy cannot be read, so the page is not
- * rebuilt as HTML (that would mean inventing its text). Open questions:
- * docs/refucare-asset-checklist.md.
+ * Open questions: docs/refucare-asset-checklist.md.
  */
 export const refucare: CaseStudy = {
   slug: "refucare",
@@ -29,19 +30,16 @@ export const refucare: CaseStudy = {
     eyebrow: ["2024", "Healthcare"],
     summary:
       "Helping newcomers to Canada find, book and navigate clinics with ease, in an unfamiliar healthcare system.",
-    album: [
-      {
-        shots: [
-          {
-            src: mobileWeb,
-            alt: "RefuCare in a mobile browser on two phones: the clinic finder, with Book Now on each clinic, and the home screen, “New to Canada?”.",
-            width: 1536,
-            height: 1024,
-            kind: "photo",
-          },
-        ],
-      },
-    ],
+    // The landing page, scrolled from the hero to the footer: a recording made from the
+    // owner's full-page Figma export (scripts/refucare_presentation.py).
+    video: {
+      src: landingVideo,
+      poster: landingPoster,
+      width: 1440,
+      height: 900,
+      label:
+        "The RefuCare landing page in a browser, scrolling from the opening screen, “Find your way to care.”, through every section to the footer.",
+    },
   },
   draft:
     "Draft for review: role, contribution, timeline and content are awaiting Bolatito's confirmation.",
@@ -92,19 +90,6 @@ export const refucare: CaseStudy = {
       id: "landing-page",
       label: "The landing page",
       blocks: [
-        {
-          type: "browserTour",
-          url: "refucare.ca",
-          label: "The RefuCare landing page",
-          image: {
-            src: landingPage,
-            alt: "The full RefuCare landing page, from the opening screen, “Find your way to care.”, to the footer.",
-            width: 372,
-            height: 1979,
-          },
-          caption:
-            "The landing page from top to footer. Scroll inside the frame to explore it at your own pace.",
-        },
         { type: "prose", paragraphs: ["Its ten sections, in the order a visitor meets them:"] },
         {
           type: "bullets",
@@ -120,6 +105,22 @@ export const refucare: CaseStudy = {
             "Before you take the next step.",
             "Start with the care you need today.",
           ],
+        },
+      ],
+    },
+    {
+      id: "mobile",
+      label: "On a phone",
+      blocks: [
+        {
+          type: "media",
+          media: {
+            src: mobileWeb,
+            alt: "Two phones showing RefuCare in a mobile browser: the clinic finder and the home screen with appointment booking, emergency room and family doctor.",
+            width: 1536,
+            height: 1024,
+          },
+          caption: "The clinic finder and the home screen, in a mobile browser.",
         },
       ],
     },

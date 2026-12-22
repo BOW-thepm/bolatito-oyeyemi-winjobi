@@ -1,3 +1,4 @@
+import { CaseVideo, type CaseVideoSource } from "./CaseVideo";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Container } from "~/components/layout/Container";
@@ -283,6 +284,7 @@ export function StoryOpening({
   image,
   album,
   facts,
+  video,
   lowercaseTitle = false,
 }: {
   title: string;
@@ -291,6 +293,8 @@ export function StoryOpening({
   action?: { label: string; href: string };
   /** A single opening image, framed 16:9. */
   image?: Shot;
+  /** Or an opening video, shown whole. */
+  video?: CaseVideoSource;
   /** Or an opening album, in the same frame. */
   album?: { label: string; slides: readonly AlbumSlide[]; backdrop?: Shot };
   facts: CaseStudy["facts"];
@@ -336,6 +340,11 @@ export function StoryOpening({
               eager
               className="shadow-black/50 aspect-video object-cover shadow-2xl"
             />
+          )}
+          {video && (
+            <div className="mx-auto max-w-[68.375rem]">
+              <CaseVideo video={video} />
+            </div>
           )}
           {/* As wide as Bubblr's opening image (1094px), so both openings share one frame. */}
           {album && (
