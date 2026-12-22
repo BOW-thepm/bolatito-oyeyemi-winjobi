@@ -117,16 +117,21 @@
   transition-delay: 0.1s;
 }
 
-/* Skill bars fill from the left as the list is revealed. */
+/* Services: each row's visual unveils upwards and settles as the row is revealed. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] .skill-bar {
-    scale: 0 1;
-    transform-origin: left;
-    transition: scale 1.3s var(--ease-out);
-    transition-delay: calc(0.25s + var(--i, 0) * 0.08s);
+  html.js [data-reveal] .service-media {
+    clip-path: inset(18% 0 0 0 round var(--radius-media));
+    transition: clip-path 1.2s var(--ease-out) 0.15s;
   }
-  html.js [data-reveal].is-revealed .skill-bar {
-    scale: 1 1;
+  html.js [data-reveal] .service-media > * {
+    scale: 1.06;
+    transition: scale 1.6s var(--ease-out) 0.15s;
+  }
+  html.js [data-reveal].is-revealed .service-media {
+    clip-path: inset(0 0 0 0 round var(--radius-media));
+  }
+  html.js [data-reveal].is-revealed .service-media > * {
+    scale: 1;
   }
 }
 

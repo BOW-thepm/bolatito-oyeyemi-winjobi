@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import { TestimonialWall } from "~/components/testimonials/TestimonialWall";
 import { ButtonLink } from "~/components/ui/Button";
 import type { Block } from "~/content/case-studies/types";
+import { testimonialsFor } from "~/content/testimonials";
 import { cn } from "~/lib/cn";
 import { CaseMedia } from "./CaseMedia";
 import { Album, ShotImage, panel } from "./StoryOpening";
@@ -240,6 +242,9 @@ export function CaseBlock({ block }: { block: Block }) {
 
     case "album":
       return <Album label={block.label} slides={block.slides} />;
+
+    case "testimonials":
+      return <TestimonialWall items={testimonialsFor(block.project)} />;
 
     case "quote":
       return (

@@ -68,6 +68,8 @@ export type Block =
   | { type: "album"; label: string; slides: readonly AlbumSlide[] }
   /** A pull quote, shown as written (with its own quotation marks). */
   | { type: "quote"; text: string }
+  /** The project's letters from content/testimonials.ts, on the testimonial wall. */
+  | { type: "testimonials"; project: string }
   /** Figures as the owner states them: value and label. */
   | { type: "stats"; items: readonly { value: string; label: string }[] };
 

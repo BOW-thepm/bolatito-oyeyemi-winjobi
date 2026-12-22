@@ -13,8 +13,8 @@ import sajadHaidary from "~/assets/images/sajad-haidary.webp";
  * - Nnamdi Chidozie Nna: supplied by the owner (December 2026) for Property Boss.
  */
 
-/** Paper colours of the envelopes (see TestimonialWall). */
-export type LetterPaper = "cream" | "ivory" | "green" | "charcoal" | "lavender";
+/** Accent gradient behind each envelope's front panel (see TestimonialWall). */
+export type LetterTone = "blue" | "violet" | "ember" | "emerald" | "amber";
 
 export interface Testimonial {
   /** Stable id, used for anchors and the open state. */
@@ -28,8 +28,8 @@ export interface Testimonial {
   project?: string;
   /** Photo of the person, shown in the signature. */
   avatar?: string;
-  /** Optional visual accent: the envelope's paper and the mark on its seal and stamp. */
-  accent?: { paper?: LetterPaper; mark?: string };
+  /** Optional accent gradient of the envelope; the wall cycles through them when omitted. */
+  tone?: LetterTone;
 }
 
 export const testimonials: readonly Testimonial[] = [
@@ -43,7 +43,7 @@ export const testimonials: readonly Testimonial[] = [
     company: "RefuCare",
     project: "refucare",
     avatar: sajadHaidary,
-    accent: { paper: "cream", mark: "RC" },
+    tone: "blue",
   },
   {
     id: "adebosipo-badiru",
@@ -55,7 +55,7 @@ export const testimonials: readonly Testimonial[] = [
     company: "PaydayHub Online",
     project: "paydayhub",
     avatar: adebosipoBadiru,
-    accent: { paper: "charcoal", mark: "PH" },
+    tone: "violet",
   },
   {
     id: "nnamdi-chidozie-nna",
@@ -67,7 +67,7 @@ export const testimonials: readonly Testimonial[] = [
     role: "Founder & Chief Executive Officer",
     company: "PropertyBoss",
     project: "property-boss",
-    accent: { paper: "green", mark: "PB" },
+    tone: "ember",
   },
 ];
 

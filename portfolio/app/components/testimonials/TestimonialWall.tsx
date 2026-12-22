@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import type { LetterPaper, Testimonial } from "~/content/testimonials";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import type { LetterTone, Testimonial } from "~/content/testimonials";
 import { cn } from "~/lib/cn";
 
 /*
- * The testimonial wall: each testimonial is a closed envelope on a staggered wall. Opening one
- * lifts its flap and slides the letter up out of it, in the page flow, so an open letter never
- * covers anything (the content below moves down instead).
+ * The testimonial wall: each testimonial is a closed digital envelope, a rounded folder with a
+ * dark, sculpted front panel over a coloured gradient, with the letter tucked in behind the
+ * panel. Opening one slides the letter up out of it. The letter grows in the page flow, so an
+ * open letter never covers anything (the content below moves down instead).
  *
  * - Mouse: hovering opens it (after a short pause, so passing over does nothing) and leaving
  *   puts the letter back, unless it was opened deliberately.
@@ -15,95 +16,38 @@ import { cn } from "~/lib/cn";
  *   the button states whether it is open (aria-expanded).
  * - Reduced motion: no transitions, the letter simply appears.
  *
- * The content (quotes, names, colours, marks) comes from content/testimonials.ts.
+ * The content (quotes, names, tones) comes from content/testimonials.ts.
  */
 
-interface PaperColours {
-  /** Front of the envelope, its side and bottom folds, the flap and the inside. */
-  paper: string;
-  side: string;
-  bottom: string;
-  flap: string;
-  inner: string;
-  /** Text on the envelope. */
-  ink: string;
-  muted: string;
-  /** Wax seal, stamp and accents on the letter. */
-  wax: string;
-  waxInk: string;
-}
-
-const papers: Record<LetterPaper, PaperColours> = {
-  cream: {
-    paper: "#ece1c8",
-    side: "#f1e8d3",
-    bottom: "#e4d7b9",
-    flap: "#e8dcc0",
-    inner: "#bfae8a",
-    ink: "#2a2218",
-    muted: "#5a4c38",
-    wax: "#5c3f8e",
-    waxInk: "#f1e8d3",
+/** Accent gradients, each a soft highlight over a two-colour sweep. */
+const tones: Record<LetterTone, { fill: string; dot: string }> = {
+  blue: {
+    fill: "radial-gradient(90% 120% at 15% 0%, rgb(170 214 255 / 0.85), transparent 60%), linear-gradient(120deg, #3f7bf2 0%, #5a86f0 45%, #3354d6 100%)",
+    dot: "#7fa9ff",
   },
-  ivory: {
-    paper: "#f3eee3",
-    side: "#f7f3ea",
-    bottom: "#ebe4d6",
-    flap: "#efe9dc",
-    inner: "#c9bfab",
-    ink: "#221f1a",
-    muted: "#544d42",
-    wax: "#7a2e2e",
-    waxInk: "#f7f3ea",
+  violet: {
+    fill: "radial-gradient(90% 120% at 85% 0%, rgb(226 208 255 / 0.8), transparent 60%), linear-gradient(120deg, #6a3fd0 0%, #a06ce0 50%, #5b3cc4 100%)",
+    dot: "#b49cff",
   },
-  green: {
-    paper: "#1f3b30",
-    side: "#234236",
-    bottom: "#1b3529",
-    flap: "#264739",
-    inner: "#10221a",
-    ink: "#efe6d1",
-    muted: "#bdc8b8",
-    wax: "#c9a65e",
-    waxInk: "#1b3529",
+  ember: {
+    fill: "radial-gradient(80% 120% at 80% 10%, rgb(255 205 214 / 0.85), transparent 55%), linear-gradient(120deg, #e2362a 0%, #f0533c 40%, #d94a8c 100%)",
+    dot: "#ff8a7a",
   },
-  charcoal: {
-    paper: "#29292f",
-    side: "#2e2e35",
-    bottom: "#25252a",
-    flap: "#323239",
-    inner: "#151519",
-    ink: "#ece6da",
-    muted: "#adaab5",
-    wax: "#b49cff",
-    waxInk: "#1d1730",
+  emerald: {
+    fill: "radial-gradient(90% 120% at 20% 0%, rgb(190 255 225 / 0.75), transparent 60%), linear-gradient(120deg, #11845e 0%, #2bb383 50%, #0f6b5a 100%)",
+    dot: "#5fd7a8",
   },
-  lavender: {
-    paper: "#b8abd6",
-    side: "#c1b5dd",
-    bottom: "#ae9fcf",
-    flap: "#c6bbe2",
-    inner: "#8576ad",
-    ink: "#1f182d",
-    muted: "#3b3150",
-    wax: "#2e2347",
-    waxInk: "#e9e3f6",
+  amber: {
+    fill: "radial-gradient(90% 120% at 80% 0%, rgb(255 236 190 / 0.85), transparent 60%), linear-gradient(120deg, #e08a1e 0%, #f2b23a 50%, #d0622a 100%)",
+    dot: "#f6c56a",
   },
 };
 
-/** Papers used in turn when a testimonial names none. */
-const paperCycle: readonly LetterPaper[] = ["cream", "charcoal", "green", "lavender", "ivory"];
-/** Resting tilt of each envelope, in degrees, in turn. */
-const tilts = [-2, 1.5, -1, 2, -1.5, 1];
+/** Tones used in turn when a testimonial names none. */
+const toneCycle: readonly LetterTone[] = ["blue", "violet", "ember", "emerald", "amber"];
 
-/** Fine paper grain (SVG noise), laid over the paper colours. */
-const grain =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E\")";
-
-const paperFill = (colour: string): CSSProperties => ({
-  backgroundColor: colour,
-  backgroundImage: grain,
-});
+/** Colour of the front panel (and of the folder's tab). */
+const PANEL = "#232328";
 
 const initials = (name: string) =>
   name
@@ -133,7 +77,11 @@ export function TestimonialWall({
   return (
     <ul
       className={cn(
-        "flex flex-wrap items-start justify-center gap-x-8 gap-y-14 lg:gap-x-10",
+        // One centred column of equal folders until there is room for two, side by side.
+        "mx-auto grid max-w-[76rem] items-start gap-x-16 gap-y-12 sm:gap-y-16 [&>li]:mx-auto [&>li]:w-full [&>li]:max-w-[36rem]",
+        // A lone letter (one only, or the last of an odd number) sits centred.
+        items.length > 1 &&
+          "lg:grid-cols-2 lg:[&>li:last-child:nth-child(odd)]:col-span-2 lg:[&>li:last-child:nth-child(odd)]:w-[calc(50%-2rem)]",
         className,
       )}
     >
@@ -144,6 +92,7 @@ export function TestimonialWall({
             key={t.id}
             testimonial={t}
             index={i}
+            staggered={items.length > 1}
             open={open}
             onToggle={() => {
               window.clearTimeout(timer.current);
@@ -176,6 +125,7 @@ export function TestimonialWall({
 function Envelope({
   testimonial: t,
   index,
+  staggered,
   open,
   onToggle,
   onClose,
@@ -183,16 +133,16 @@ function Envelope({
 }: {
   testimonial: Testimonial;
   index: number;
+  staggered: boolean;
   open: boolean;
   onToggle: () => void;
   onClose: () => void;
   onHover: (entering: boolean) => void;
 }) {
-  const c = papers[t.accent?.paper ?? paperCycle[index % paperCycle.length]!];
-  const mark = t.accent?.mark ?? initials(t.company);
+  const tone = tones[t.tone ?? toneCycle[index % toneCycle.length]!];
   const letterId = `letter-${t.id}`;
-  const tilt = tilts[index % tilts.length]!;
-  const motion = "duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] motion-reduce:transition-none";
+  const motion =
+    "duration-[650ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Escape" && open) onClose();
@@ -205,128 +155,202 @@ function Envelope({
       id={`testimonial-${t.id}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && onHover(false)}
-      className="group relative isolate flex w-full max-w-[26rem] flex-col-reverse sm:w-[calc(50%-1rem)] sm:max-md:nth-[2n]:mt-12 lg:w-[calc((100%-5rem)/3)] lg:nth-[3n]:mt-6 lg:nth-[3n+2]:mt-16"
+      className={cn("group relative isolate", staggered && "lg:nth-[2n]:mt-24")}
     >
-      {/* The envelope (first in reading order: its button, then the letter). */}
+      {/* Contact shadow under the envelope. */}
       <div
-        style={{ rotate: open ? "0deg" : `${tilt}deg`, perspective: "1400px" }}
+        aria-hidden
         className={cn(
-          "relative z-10 aspect-[16/10] transition-[rotate,translate] group-hover:-translate-y-1.5",
-          open && "-translate-y-1.5",
+          "absolute inset-x-[8%] -bottom-4 h-10 rounded-[50%] bg-[rgb(0_0_0/0.6)] blur-2xl transition-opacity",
+          open ? "opacity-100" : "opacity-70",
+          motion,
+        )}
+      />
+
+      {/* Outer bezel, lifting slightly on hover and while open. */}
+      <div
+        className={cn(
+          "relative rounded-[2rem] bg-[#16161a] p-[7px] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9),inset_0_0_0_1px_rgb(255_255_255/0.07)] transition-transform group-hover:-translate-y-1",
+          open && "-translate-y-1",
           motion,
         )}
       >
-        {/* Soft contact shadow on the wall. */}
-        <div
-          aria-hidden
-          className={cn(
-            "absolute inset-x-[6%] -bottom-3 h-6 rounded-[50%] bg-[rgb(0_0_0/0.55)] blur-xl transition-opacity group-hover:opacity-90",
-            open ? "opacity-90" : "opacity-60",
-            motion,
-          )}
-        />
-
-        {/* Body: inside, the letter's tail when open, the front pocket and its folds. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 overflow-hidden rounded-[6px] shadow-[0_18px_40px_-22px_rgb(0_0_0/0.9)]"
-        >
-          <div className="absolute inset-0" style={paperFill(c.inner)} />
+        <div className="relative overflow-hidden rounded-[1.6rem]">
+          {/* The coloured back of the envelope, with a soft gloss along its top edge. */}
           <div
+            aria-hidden
             className={cn(
-              "absolute inset-x-[5%] top-0 h-1/2 transition-opacity",
-              open ? "opacity-100" : "opacity-0",
-              motion,
+              "absolute inset-0 transition-transform duration-[1400ms] ease-(--ease-out) group-hover:scale-[1.06] motion-reduce:transition-none",
+              open && "scale-[1.06]",
             )}
-            style={paperFill("#f6f1e6")}
+            style={{ background: tone.fill }}
           />
-          <div className="absolute inset-0 [filter:drop-shadow(0_-1px_1px_rgb(0_0_0/0.18))]">
-            <div
-              className="absolute inset-0"
-              style={{ ...paperFill(c.side), clipPath: "polygon(0 0, 52% 55%, 0 100%)" }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{ ...paperFill(c.side), clipPath: "polygon(100% 0, 48% 55%, 100% 100%)" }}
-            />
-          </div>
-          <div className="absolute inset-0 [filter:drop-shadow(0_-2px_2px_rgb(0_0_0/0.18))]">
-            <div
-              className="absolute inset-0"
-              style={{ ...paperFill(c.bottom), clipPath: "polygon(0 100%, 50% 44%, 100% 100%)" }}
-            />
-          </div>
-
-          {/* Sender mark, bottom left. */}
-          <div className="absolute bottom-[8%] left-[6%] max-w-[52%]" style={{ color: c.ink }}>
-            <p
-              className="text-[0.625rem] font-medium tracking-[0.22em] uppercase"
-              style={{ color: c.muted }}
-            >
-              From
-            </p>
-            <p className="mt-1 font-display text-[clamp(0.95rem,1.4vw,1.1rem)] leading-tight font-semibold">
-              {t.name}
-            </p>
-            <p className="mt-0.5 text-[0.75rem] leading-snug" style={{ color: c.muted }}>
-              {t.company}
-            </p>
-          </div>
-
-          {/* Stamp with its postmark, bottom right. */}
-          <div className="absolute right-[6%] bottom-[9%] rotate-[4deg]">
-            <div
-              className="grid h-[3.4rem] w-[2.8rem] place-items-center border-[3px] border-dotted p-0.5"
-              style={{ borderColor: c.paper, backgroundColor: c.wax }}
-            >
-              <span
-                className="grid size-full place-items-center border font-display text-[0.8rem] font-semibold tracking-wide"
-                style={{ borderColor: c.waxInk, color: c.waxInk }}
-              >
-                {mark}
-              </span>
-            </div>
-            <span
-              className="absolute -top-2 -left-4 size-10 rounded-full border opacity-60"
-              style={{ borderColor: c.muted }}
-            />
-          </div>
-        </div>
-
-        {/* Flap: closed over the pocket, lifted open (behind the letter) when opened. */}
-        <div
-          aria-hidden
-          style={{ transformStyle: "preserve-3d", rotate: open ? "x 180deg" : "x 0deg" }}
-          className={cn("absolute inset-x-0 top-0 h-[58%] origin-top transition-[rotate]", motion)}
-        >
-          <div className="absolute inset-0 [filter:drop-shadow(0_3px_3px_rgb(0_0_0/0.28))] backface-hidden">
-            <div
-              className="absolute inset-0 rounded-t-[6px]"
-              style={{ ...paperFill(c.flap), clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
-            />
-            {/* Wax seal on the flap's point: it breaks away as the flap lifts. */}
-            <span
-              className="absolute top-full left-1/2 grid size-[3.25rem] -translate-1/2 place-items-center rounded-[48%_52%_50%_47%] font-display text-[0.85rem] font-bold tracking-wide shadow-[inset_0_-3px_6px_rgb(0_0_0/0.35),inset_0_2px_3px_rgb(255_255_255/0.25),0_3px_6px_rgb(0_0_0/0.35)]"
-              style={{
-                backgroundColor: c.wax,
-                backgroundImage:
-                  "radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.28), transparent 55%)",
-                color: c.waxInk,
-              }}
-            >
-              <span
-                className="grid size-[2.3rem] place-items-center rounded-full border"
-                style={{ borderColor: `color-mix(in oklab, ${c.waxInk} 45%, transparent)` }}
-              >
-                {mark}
-              </span>
-            </span>
-          </div>
-          {/* Inside of the flap, seen once it is open. */}
           <div
-            className="absolute inset-0 rotate-x-180 backface-hidden"
-            style={{ ...paperFill(c.inner), clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,rgb(255_255_255/0.28),transparent)]"
           />
+
+          {/* The letters inside: two tucked behind, and the one that slides out. */}
+          <div className="relative px-[9%] pt-12 sm:pt-14">
+            <div aria-hidden className="absolute inset-x-[7%] bottom-0 h-24">
+              <span className="absolute bottom-0 left-0 h-full w-[46%] -rotate-[5deg] rounded-t-[12px] bg-[#e9eaef] shadow-[0_-4px_14px_-6px_rgb(0_0_0/0.35)]" />
+              <span className="absolute right-0 bottom-0 h-[92%] w-[46%] rotate-[6deg] rounded-t-[12px] bg-[#eef0f4] shadow-[0_-4px_14px_-6px_rgb(0_0_0/0.35)]" />
+            </div>
+
+            <div
+              className={cn(
+                "relative rounded-t-[14px] bg-[#f7f7f9] text-[#18181c] shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.45)] transition-transform",
+                open ? "translate-y-0" : "translate-y-3 group-hover:translate-y-0",
+                motion,
+              )}
+            >
+              <div
+                className={cn(
+                  "grid transition-[grid-template-rows]",
+                  open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                  motion,
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <figure
+                    id={letterId}
+                    className={cn(
+                      "px-6 pt-7 pb-2 transition-[translate,opacity] sm:px-9 sm:pt-9",
+                      open
+                        ? "translate-y-0 opacity-100 delay-150"
+                        : "translate-y-6 opacity-0 duration-300!",
+                      motion,
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className="block font-display text-[3rem] leading-[0.6] font-semibold"
+                      style={{ color: tone.dot }}
+                    >
+                      “
+                    </span>
+                    <blockquote className="mt-4 space-y-4 text-[0.9375rem] leading-[1.75] text-[#26262c] sm:text-base">
+                      {t.quote.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3 border-t border-[#18181c]/12 pt-4">
+                      {t.avatar ? (
+                        <img
+                          src={t.avatar}
+                          alt=""
+                          width={160}
+                          height={160}
+                          loading="lazy"
+                          className="size-10 shrink-0 rounded-full object-cover"
+                        />
+                      ) : (
+                        <span
+                          aria-hidden
+                          className="grid size-10 shrink-0 place-items-center rounded-full bg-[#18181c] font-display text-[0.8rem] font-semibold text-[#f7f7f9]"
+                        >
+                          {initials(t.name)}
+                        </span>
+                      )}
+                      <span className="min-w-0">
+                        <span className="block font-display text-[0.95rem] font-semibold">
+                          {t.name}
+                        </span>
+                        <span className="block text-[0.8125rem] leading-snug text-[#4a4a55]">
+                          {t.role}, {t.company}
+                        </span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+              {/* The top of the letter, seen peeking out while the envelope is closed. */}
+              <div aria-hidden className="space-y-2.5 px-6 pt-5 pb-16 sm:px-8">
+                <span className="block h-1.5 w-[58%] rounded-full bg-[#18181c]/10" />
+                <span className="block h-1.5 w-[42%] rounded-full bg-[#18181c]/10" />
+              </div>
+            </div>
+          </div>
+
+          {/* The dark front panel, with its sculpted tab along the top edge. */}
+          <div
+            aria-hidden
+            className="relative z-10 -mt-14 [filter:drop-shadow(0_-10px_16px_rgb(0_0_0/0.32))]"
+          >
+            <div className="-mb-px flex items-end">
+              <div
+                className="h-8 w-[46%] rounded-tl-[1.4rem] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]"
+                style={{ backgroundColor: PANEL }}
+              />
+              <svg
+                viewBox="0 0 64 32"
+                preserveAspectRatio="none"
+                className="h-8 w-16 shrink-0"
+                style={{ color: PANEL }}
+              >
+                <path d="M0 0 C 26 0, 30 32, 64 32 L 0 32 Z" fill="currentColor" />
+              </svg>
+            </div>
+            <div className="rounded-tr-[1.4rem] bg-[linear-gradient(to_bottom,#232328,#1d1d22)] px-6 pb-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] sm:px-7">
+              <div className="-mt-6 flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-[#9a9aa5] uppercase">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: tone.dot }} />
+                    {t.company}
+                  </p>
+                  <p className="mt-2 font-display text-[1.3125rem] leading-tight font-medium tracking-[-0.01em] text-[#f4f4f6]">
+                    {t.name}
+                  </p>
+                  <p className="mt-1 text-[0.875rem] leading-snug text-[#a3a3ad]">{t.role}</p>
+                </div>
+                <span className="mt-1 flex gap-1">
+                  <span className="size-1 rounded-full bg-[#d8d8de]" />
+                  <span className="size-1 rounded-full bg-[#d8d8de]" />
+                  <span className="size-1 rounded-full bg-[#d8d8de]" />
+                </span>
+              </div>
+              <div className="mt-10 flex items-center justify-between gap-4">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.8125rem] transition-colors",
+                    open
+                      ? "border-[#f4f4f6]/25 bg-[#f4f4f6]/8 text-[#f4f4f6]"
+                      : "border-[#f4f4f6]/12 text-[#c9c9d1] group-hover:border-[#f4f4f6]/25 group-hover:text-[#f4f4f6]",
+                    motion,
+                  )}
+                >
+                  {open ? "Close letter" : "Read letter"}
+                  <svg
+                    viewBox="0 0 16 16"
+                    className={cn("size-3.5 transition-transform", open && "rotate-180", motion)}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path
+                      d="M8 12.5v-9M4 7.5l4-4 4 4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                {t.avatar ? (
+                  <img
+                    src={t.avatar}
+                    alt=""
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    className="size-8 rounded-full object-cover ring-2 ring-[#1d1d22]"
+                  />
+                ) : (
+                  <span className="grid size-8 place-items-center rounded-full bg-[#f4f4f6] font-display text-[0.6875rem] font-semibold text-[#18181c]">
+                    {initials(t.name)}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
         <button
@@ -335,77 +359,12 @@ function Envelope({
           aria-controls={letterId}
           onClick={onToggle}
           onKeyDown={onKeyDown}
-          className="absolute inset-0 z-20 cursor-pointer rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="absolute inset-0 z-20 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <span className="sr-only">
             Letter from {t.name}, {t.role}, {t.company}
           </span>
         </button>
-      </div>
-
-      {/* The letter: lifts out of the envelope as it opens. Always readable by screen readers. */}
-      <div
-        className={cn(
-          "relative z-20 grid transition-[grid-template-rows]",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-          motion,
-        )}
-      >
-        <div className="min-h-0 overflow-hidden px-[5%] pt-3">
-          <figure
-            id={letterId}
-            className={cn(
-              "rounded-t-[4px] px-6 pt-6 pb-7 text-[#221e18] shadow-[0_-6px_24px_-12px_rgb(0_0_0/0.6)] transition-transform sm:px-7",
-              open ? "translate-y-0" : "translate-y-1/3",
-              motion,
-            )}
-            style={paperFill("#f6f1e6")}
-          >
-            <div className="flex items-center justify-between gap-4 border-b border-[#221e18]/15 pb-3">
-              <p className="text-[0.6875rem] font-medium tracking-[0.2em] text-[#4f473b] uppercase">
-                {t.company}
-              </p>
-              <span
-                aria-hidden
-                className="font-display text-[2.25rem] leading-[0.5]"
-                style={{ color: `color-mix(in oklab, ${c.wax} 85%, #221e18)` }}
-              >
-                “
-              </span>
-            </div>
-            <blockquote className="mt-4 space-y-3 text-[0.9375rem] leading-[1.65]">
-              {t.quote.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </blockquote>
-            <figcaption className="mt-6 flex items-center gap-3 border-t border-[#221e18]/15 pt-4">
-              {t.avatar ? (
-                <img
-                  src={t.avatar}
-                  alt=""
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  className="size-10 shrink-0 rounded-full object-cover"
-                />
-              ) : (
-                <span
-                  aria-hidden
-                  className="grid size-10 shrink-0 place-items-center rounded-full font-display text-[0.8rem] font-semibold"
-                  style={{ backgroundColor: c.wax, color: c.waxInk }}
-                >
-                  {initials(t.name)}
-                </span>
-              )}
-              <span className="min-w-0">
-                <span className="block font-display text-[0.95rem] font-semibold">{t.name}</span>
-                <span className="block text-[0.8125rem] leading-snug text-[#4f473b]">
-                  {t.role}, {t.company}
-                </span>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
       </div>
     </li>
   );

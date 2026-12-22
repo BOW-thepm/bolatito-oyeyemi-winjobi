@@ -1,6 +1,6 @@
 /**
  * Homepage content carried over from the former portfolio (src/components at the repository
- * root): HeroSection, AboutSection, SkillBars, ToolsSection, ProjectsSection,
+ * root): HeroSection, AboutSection, SkillBars (now Services), ToolsSection, ProjectsSection,
  * TestimonialsSection, FaqSection and ContactSection. Wording is kept as written; the few
  * adjustments are noted beside the field.
  */
@@ -33,16 +33,46 @@ export const about = {
   processLabel: "See process",
 } as const;
 
-export const skills = {
-  title: "Skills & expertise",
-  aside: "(Proficiency)",
+/**
+ * Services (owner revision, December 2026): replaces the former "Skills & expertise" bars and
+ * their scores. Five services, each shown with genuine work from the portfolio's own case
+ * studies (components/home/Services.tsx). Descriptions written for this portfolio, not copied.
+ */
+export const services = {
+  title: "Services",
+  intro:
+    "From a first idea to screens a team can build, five ways I help founders and teams shape digital products people understand and enjoy using.",
   items: [
-    { name: "UI Design", level: 90, description: "Expert" },
-    { name: "UX Research", level: 85, description: "Advanced" },
-    { name: "Prototyping", level: 88, description: "Expert" },
-    { name: "Visual Design", level: 92, description: "Expert" },
-    { name: "User Testing", level: 80, description: "Skilled" },
-    { name: "Wireframing", level: 95, description: "Expert" },
+    {
+      id: "product-design",
+      title: "Product Design",
+      description:
+        "Taking a product from problem to interface: defining who it is for and what it must solve, then designing the brand, journeys and screens around those needs, through to a clickable prototype.",
+    },
+    {
+      id: "web-mobile",
+      title: "Web & Mobile UX/UI Design",
+      description:
+        "Landing pages, dashboards and mobile app interfaces with a clear hierarchy, where the most important information and actions stay easy to reach on every screen size.",
+    },
+    {
+      id: "audit-redesign",
+      title: "UX Audit & Product Redesign",
+      description:
+        "Working through an existing product, its requirements, technical constraints and the way people use it, then reworking its structure and key flows to remove friction without disrupting established workflows.",
+    },
+    {
+      id: "design-systems",
+      title: "Design Systems",
+      description:
+        "Defining the typography, colour tokens and reusable patterns a product is built from, and keeping them consistent across platforms, so every new screen belongs to the whole.",
+    },
+    {
+      id: "prototyping",
+      title: "Prototyping",
+      description:
+        "Clickable prototypes that turn designs into flows a team can walk through before anything is built, so ideas can be explored, reviewed and refined while changes are still easy.",
+    },
   ],
 } as const;
 

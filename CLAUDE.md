@@ -62,7 +62,7 @@ approval.
   click-to-focus, captions and counter, with a non-WebGL fallback, keyboard and
   screen-reader access, reduced-motion support and no rendering while off screen.
   Owner's config (keep exactly): `preset="liquid" intro="rise" cardHeight={0.5} gap={12}
-  squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
+squeeze={0.2} focusOnClick captions` in a 100% × 560px box. The source files in
   `app/components/react-bits/FlexCarousel/` must not be edited (they are excluded from
   Prettier); the portfolio wrapper is `app/components/project/WorkFlexCarousel.tsx`.
   Coming-soon projects never open the focus view or navigate. Card images
@@ -70,17 +70,24 @@ approval.
   (MSC shown as "MSC"); Bubblr, PaydayHub and Property Boss use the owner's approved images as
   supplied (`bubblr/TV - 1(1).webp`, `paydayhub/paydayhub-thumbnail.webp`,
   `property-boss/property-boss-devices-in-cinematic-rocks.webp`, shown whole; Property Boss stays
-  coming soon), MSC a crop of its genuine export, all others owner-approved text-led covers. Under the card (owner revision): project
+  coming soon while its case study is a draft), MSC a crop of its genuine export, all others owner-approved text-led covers. Under the card (owner revision): project
   name · year (`cardCaption()`), e.g. "Bubblr · 2026"; the name alone while the year is
   unconfirmed. The Projects page uses the same carousel
   (owner revision: it replaces the circular ring).
 - Splash screen once per session, with a reduced-motion alternative, never blocking the site.
-- Testimonials (owner revision, December 2026): "Kind words / Letters from collaborators", an
-  envelope wall (`app/components/testimonials/TestimonialWall.tsx`, reusable, data-driven), never
-  a slider, carousel or plain card grid. Letters live in `app/content/testimonials.ts`, verbatim
-  (paragraphs as supplied); `testimonialsFor(slug)` gives a project's letters (Nnamdi Chidozie
-  Nna's is Property Boss's). Hover opens with a mouse; tap, click, Enter or Space keeps one open;
-  Escape closes; every quote stays readable by screen readers.
+- Testimonials (owner revision, December 2026): "Kind words / Letters from collaborators", a
+  wall of digital envelopes (`app/components/testimonials/TestimonialWall.tsx`, reusable,
+  data-driven): rounded folders with a dark sculpted front panel over an accent gradient, the
+  letter sliding up from behind it, two per row on desktop. Never paper, stamps or postal
+  envelopes, and never a slider, carousel or plain card grid. Letters live in
+  `app/content/testimonials.ts`, verbatim (paragraphs as supplied); `testimonialsFor(slug)` gives
+  a project's letters (the `testimonials` case-study block shows them; Nnamdi Chidozie Nna's is
+  Property Boss's). Hover opens with a mouse; tap, click, Enter or Space keeps one open; Escape
+  closes; every quote stays readable by screen readers.
+- Services (owner revision, December 2026) replaces Skills & expertise: no scores, bars or
+  levels. Five numbered rows (`app/components/home/Services.tsx`, copy in `home.ts`), each with
+  genuine portfolio work (Bubblr, PaydayHub, MSC; the design-system panel is set from Bubblr's
+  documented tokens).
 - Smart cursor: fine pointers only, never replaces the native cursor.
 - Header: Home and Projects only. Footer: no About link.
 - Contact: the homepage's closing section only (heading, copy, email, Start a
@@ -126,10 +133,17 @@ approval.
   them as verified facts.
 - Confirmed coming-soon details: Todo++ (Product Design / Hardware, 2024), JeanGenie
   (Fashion / Ecommerce, 2024), Feetz (E-commerce, 2025), RefuCare (Healthcare, 2024),
-  Property Boss (Real Estate, 2026; the ninth project, added by the owner).
+  Property Boss (Real Estate, 2026; the ninth project, added by the owner; case study in draft).
   Coming-soon cards show only cover, name, category, year and a Coming Soon badge. They are
   not clickable, have no descriptions, and use typography-led covers.
-- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr.
+- Next-project sequence: Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr (proposed once
+  approved: PaydayHub → Property Boss → Bubblr).
+- Property Boss case study is a **draft** until the owner approves it (`draftCaseStudies` in
+  `projects.ts`): the project stays coming soon (badge, no navigation, not in the sequence); the
+  page is reachable only at `/projects/property-boss`, with a draft notice and noindex. Content:
+  `app/content/case-studies/property-boss.ts`, from the live product (propboss-web.vercel.app);
+  captures in `app/assets/images/property-boss/live-site/`; open questions in
+  `portfolio/docs/property-boss-asset-checklist.md`. No invented role, research or outcomes.
 - No Lovable-hosted asset paths, no AI-generated imagery, no fabricated interfaces or
   screenshots, and no invented outcomes, metrics or testimonials.
 

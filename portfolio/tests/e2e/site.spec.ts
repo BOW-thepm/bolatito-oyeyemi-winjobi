@@ -16,6 +16,7 @@ const pages = [
   { path: "/projects/paydayhub", title: /^PaydayHub — / },
   { path: "/projects/cosmic-defender", title: /^Cosmic Defender — / },
   { path: "/projects/msc", title: /^Medicare Supply Chain \(MSC\) — / },
+  { path: "/projects/property-boss", title: /^Property Boss — / },
   { path: "/styleguide", title: /^Style guide — / },
 ];
 
@@ -380,6 +381,55 @@ test.describe("splash", () => {
   });
 });
 
+test.describe("services", () => {
+  test("lists five numbered services with real work and no proficiency scores", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const section = page.locator('section[aria-labelledby="services-title"]');
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText("Services");
+    const rows = section.locator("ol > li");
+    await expect(rows).toHaveCount(5);
+    await expect(section.getByRole("heading", { level: 3 })).toHaveText([
+      "Product Design",
+      "Web & Mobile UX/UI Design",
+      "UX Audit & Product Redesign",
+      "Design Systems",
+      "Prototyping",
+    ]);
+    for (const [i, n] of ["01", "02", "03", "04", "05"].entries())
+      await expect(rows.nth(i)).toContainText(n);
+    await expect(page.getByRole("meter")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Skills & expertise");
+  });
+});
+
+test.describe("Property Boss draft case study", () => {
+  test("is a marked, unindexed draft that carries Nnamdi Chidozie Nna's full testimonial", async ({
+    page,
+  }) => {
+    await page.goto("/projects/property-boss");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Property Boss");
+    await expect(page.locator("main")).toContainText("Draft for review");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+    const section = page.locator("#testimonial");
+    const envelope = section.getByRole("button", { name: /^Letter from Nnamdi Chidozie Nna,/ });
+    await expect(envelope).toHaveAttribute("aria-expanded", "false");
+    await expect(section).toContainText("Founder & Chief Executive Officer, PropertyBoss");
+    await expect(section).toContainText(
+      "Working with Bolatito on the product design for PropertyBoss Africa Limited has been an absolute pleasure. From the outset, she showed professionalism, deep expertise, and a proactive hands-on approach to every stage of our design process.",
+    );
+    await expect(section).toContainText(
+      "She brought thoughtful solutions to the table to make navigating PropertyBoss seamless for our users. Any team looking for a dedicated, sharp, and user-focused product designer would be lucky to have her.",
+    );
+    await envelope.scrollIntoViewIfNeeded();
+    await envelope.click();
+    await expect(envelope).toHaveAttribute("aria-expanded", "true");
+    // Not part of the next-project sequence while it is a draft.
+    await expect(page.locator("main")).not.toContainText("Next project");
+  });
+});
+
 test.describe("testimonial wall", () => {
   test("each letter opens from its envelope and closes again", async ({ page }, info) => {
     await page.goto("/");
@@ -440,7 +490,7 @@ test.describe("homepage", () => {
     const headings = await page.locator("main h2").allTextContents();
     const expected = [
       /empathy/,
-      /Skills & expertise/,
+      /Services/,
       /Tools that shape/,
       /considered work/,
       /Letters from collaborators/,

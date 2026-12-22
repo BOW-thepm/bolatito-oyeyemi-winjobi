@@ -126,6 +126,16 @@ export const comingSoon = projects.filter(
 /** Next-project sequence for case-study pages (approved): Bubblr → MSC → Cosmic Defender → PaydayHub → Bubblr. */
 export const caseStudySequence = ["bubblr", "msc", "cosmic-defender", "paydayhub"] as const;
 
+/**
+ * Case studies drafted for the owner's review. Their project stays "coming soon" everywhere a
+ * visitor can find it (card, badge, no navigation, no next-project link); the draft page is
+ * reachable only by its direct address, marked as a draft and not indexed, until the owner
+ * approves it and the project becomes a case study.
+ */
+export const draftCaseStudies: readonly string[] = ["property-boss"];
+
+export const isDraftCaseStudy = (slug: string) => draftCaseStudies.includes(slug);
+
 export function getProject(slug: string | undefined): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }

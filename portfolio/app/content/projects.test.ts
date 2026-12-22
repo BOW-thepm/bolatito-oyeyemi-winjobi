@@ -3,6 +3,7 @@ import {
   caseStudies,
   caseStudySequence,
   comingSoon,
+  draftCaseStudies,
   cardCaption,
   displayMeta,
   getNextCaseStudy,
@@ -86,8 +87,17 @@ describe("project content", () => {
     expect(projectAnchor("feetz")).toBe("project-feetz");
   });
 
-  it("prerenders case studies but never coming-soon pages", () => {
+  it("prerenders case studies and drafts for review, but no other coming-soon pages", () => {
     for (const p of caseStudies) expect(prerenderPaths).toContain(`/projects/${p.slug}`);
-    for (const p of comingSoon) expect(prerenderPaths).not.toContain(`/projects/${p.slug}`);
+    expect(draftCaseStudies).toEqual(["property-boss"]);
+    for (const p of comingSoon)
+      expect(prerenderPaths.includes(`/projects/${p.slug}`)).toBe(
+        draftCaseStudies.includes(p.slug),
+      );
+  });
+
+  it("keeps a draft case study coming soon and out of the next-project sequence", () => {
+    expect(getProject("property-boss")?.status).toBe("coming-soon");
+    expect(caseStudySequence).not.toContain("property-boss");
   });
 });
